@@ -21,7 +21,7 @@ function inspect(p) {
 }
 for(const c of rig.clipDefaults())for(let i=0;i<c.frames;i++)inspect(rig.poseAt(c,i,{}));
 console.log('Verified all built-in poses.');
-const cases=[['samples/Wave-Kick.glb'],['samples/Kick.bvh'],['checks/motion.gltf','checks/motion.bin'],...process.argv.slice(2).map(f=>[f])];
+const cases=[['samples/Wave-Kick.glb'],['samples/Run.glb'],['samples/Kick.bvh'],['checks/motion.gltf','checks/motion.bin'],...process.argv.slice(2).map(f=>[f])];
 for(const files of cases){
   const src=await rig.parseMotionFiles(files.map(diskItem));
   assert.deepEqual(rig.missingJoints(src.map),[]);

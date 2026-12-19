@@ -1,5 +1,13 @@
 // Compact line icons drawn in a 24-unit grid.
 const lines={
+  sheet:'M4 3h6v6H4zM14 3h6v6h-6zM4 13h6v7H4zM13 20l1-4 6-6 2 2-6 6z',
+  keys:'M2 5h5m8 0h7M7 5l4-4 4 4-4 4zM2 13h11m8 0h1m-9 0 4-4 4 4-4 4zM2 20h2m7 0h11M4 20l3.5-3.5L11 20l-3.5 3.5z',
+  diamond:'M12 3l9 9-9 9-9-9z',
+  pipette:'M16 3l5 5M14 5l5 5M4 20l1-5L16 4l4 4L9 19z',
+  fill:'M3 13l9-9 8 8-9 9zM5 2l9 9M18 19l2-3 2 3a2 2 0 0 1-4 0M4 13h14',
+  erase:'M3 14 14 3l7 7-10 10H8zm5-5 7 7M10 20h11',
+  paste:'M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5',
+  move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',
   undo:'M9 5 3 11l6 6 M4 11h10a6 6 0 0 1 6 6v2',
   redo:'m15 5 6 6-6 6 M20 11H10a6 6 0 0 0-6 6v2',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 4 2.83c-1 .45-1 1-1 2 M12 17h.01',

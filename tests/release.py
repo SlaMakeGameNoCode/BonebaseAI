@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 import base64, json, sys
 
 ROOT=Path(__file__).resolve().parents[1]
-release=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'build/Khop2D-1.1.zip')
+release=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'build/Khop2D-1.2.zip')
 with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
     folder=Path(d)
     with ZipFile(release) as z:
@@ -18,6 +18,9 @@ with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
             path.write_bytes(z.read(name))
     assert (folder/'Khop2D.html').read_bytes()==(ROOT/'Khop2D.html').read_bytes()
     samples=folder/'samples'
+    example=json.loads((samples/'Salute.khop').read_text('utf-8'))
+    assert example['project']['active']=='salute' and example['version']==2
+    assert not example['assets'] and len(example['project']['clips'][-1]['tracks'])==6
     assert len(list((samples/'Parts').glob('*.png')))==17
     with ZipFile(samples/'Guardian.parts.zip') as kit:
         for p in (samples/'Parts').glob('*.png'):
@@ -62,6 +65,27 @@ with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
         expect(page.locator('#clips [data-clip]')).to_have_count(7)
         page.click('[data-do="first"]')
         assert page.locator('#scene').evaluate('c=>c.toDataURL()')==first
+        page.set_input_files('#projectInput',samples/'Salute.khop')
+        page.wait_for_selector('[data-clip=salute]')
+        page.click('[data-do=first]')
+        page.click('[data-do=tracks]')
+        expect(page.locator('.trackCell.keyed')).to_have_count(33)
+        page.click('[data-track=upperR] [data-step="8"]')
+        assert page.input_value('#keyValue0')=='-52'
+        page.click('[data-do=cancelModal]')
+        page.click('[data-do=sheet]')
+        page.set_input_files('#sheetFile',samples/'Guardian-sheet.png')
+        expect(page.locator('.sheetCell.changed')).to_have_count(17)
+        page.click('#acceptModal')
+        page.click('[data-do=tracks]')
+        expect(page.locator('.trackCell.keyed')).to_have_count(33)
+        page.click('[data-do=cancelModal]')
+        page.set_input_files('#motionInput',samples/'Run.glb')
+        page.click('#sourceSide')
+        page.fill('#sourceFrames','10')
+        page.click('#acceptModal')
+        expect(page.locator('#strip button')).to_have_count(10)
+        assert page.input_value('#yaw')=='90'
         assert not errors,errors
         browser.close()
-        print('PASS',browser_name,'offline from ZIP, GLB, drag whole kit onto blank rig, save and reload 17 images + 7 clips.',flush=True)
+        print('PASS',browser_name,'offline from ZIP, 17 images + 7 clips, 33 sample keys preserved across sheet import and GLB run at 90 degrees.',flush=True)

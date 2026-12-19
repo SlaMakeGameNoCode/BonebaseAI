@@ -130,8 +130,12 @@ function poseAt(clip,frame,rig){
       for(const k in p)p[k]=sub(p[k],drift);
     }
     extras(p,t,clip.kind);
-  } else p=builtin(clip.kind,t);
-  const cfg=rig.shape;
+  } else if(clip.kind==='pose')p={...clip.fixedPose};
+  else p=builtin(clip.kind,t);
+  let cfg=rig.shape;
+  if(cfg&&clip.kind==='pose'&&clip.fixedShape){
+    cfg=Object.fromEntries(Object.entries(cfg).map(([key,value])=>[key,value/clip.fixedShape[key]]));
+  }
   if(cfg){
     const shift=mul(p.hips,cfg.legs-1);
     for(const key of ['hips','chest','neck','head','top','tail'])p[key]=add(p[key],shift);
@@ -145,6 +149,7 @@ function poseAt(clip,frame,rig){
     for(const key of ['chest','neck','head','top','tail',...sides.flatMap(s=>['shoulder','elbow','hand','tip','blade'].map(k=>k+s))])
       p[key]=add(p[key],rise);
   }
+  if(clip.tracks)applyTracks(p,clip,frame);
   if(clip.edits) {
     const mods=clip.edits[frame];
     if(mods)for(const [key,delta] of Object.entries(mods))if(p[key])p[key]=add(p[key],delta);

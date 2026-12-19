@@ -1,7 +1,8 @@
-let modalAccept=null,modalClean=null,modalBusy=false;
+let modalAccept=null,modalClean=null,modalBusy=false,modalKeys=null,modalDirty=false;
 function closeModal(){
   $('modal').close();$('modal').replaceChildren();modalAccept=null;activeModalTick=null;
-  modalClean?.();modalClean=null;modalBusy=false;
+  modalClean?.();modalClean=null;modalBusy=false;modalKeys=null;modalDirty=false;
+  $('modal').className='';
 }
 function modal(title,body,acceptText='',accept=null,width=470){
   if($('modal').open)closeModal();
@@ -19,6 +20,7 @@ async function acceptModal(){
     const result=await accept();
     if(result!==false&&accept===modalAccept)closeModal();
     if(typeof result==='string')toast(result);
+    return result!==false;
   }catch(err){reportError(err)}
   finally{modalBusy=false;if(button)button.disabled=false}
 }
@@ -123,14 +125,15 @@ async function batchDialog(files){
 function clipDialog(){
   const c=current(),external=c.kind==='import';
   modal('Chỉnh động tác',textField('clipName','Tên',c.name)+numberField('clipFrames','Số khung',c.frames,2,240)+numberField('clipRate','Khung / giây',c.fps,1,60)+
-    numberField('trimStart','Bắt đầu (%)',Math.round(c.start*100),0,99)+numberField('trimEnd','Kết thúc (%)',Math.round(c.end*100),1,100)+
+    (c.kind==='pose'?'':numberField('trimStart','Bắt đầu (%)',Math.round(c.start*100),0,99)+numberField('trimEnd','Kết thúc (%)',Math.round(c.end*100),1,100))+
     numberField('clipAngle','Góc cộng thêm',c.yaw||0,-180,180)+checkField('reverse','Phát ngược',c.reverse)+
     (external?checkField('stationary','Chạy tại chỗ',c.stationary)+checkField('cyclic','Bỏ khung cuối bị lặp',c.cyclic):'')+
     '<div class="row" style="margin-top:16px">'+btn('cloneClip','Nhân đôi','copy')+(S.clips.length>1?btn('removeClip','Gỡ động tác','trash','danger'):'')+'</div>'+
     '<p class="message">Khi đổi số khung, những khung bạn đã sửa được chuyển theo tỷ lệ thời gian. Giảm số khung có thể làm hai tư thế trùng nhau.</p>','Áp dụng',()=>{
-      const frames=numeric('clipFrames'),fps=numeric('clipRate'),start=numeric('trimStart')/100,end=numeric('trimEnd')/100,yaw=numeric('clipAngle');
+      const frames=numeric('clipFrames'),fps=numeric('clipRate'),start=c.kind==='pose'?0:numeric('trimStart')/100,end=c.kind==='pose'?1:numeric('trimEnd')/100,yaw=numeric('clipAngle');
       checkOk(start<end,'Thời điểm kết thúc phải sau thời điểm bắt đầu.');
       change(()=>{
+        if(!!c.reverse!==$('reverse').checked)reverseCorrections(c);
         c.name=plainLabel($('clipName').value,c.name);c.start=start;c.end=end;c.fps=fps;c.reverse=$('reverse').checked;c.yaw=yaw;
         if(external){c.stationary=$('stationary').checked;c.cyclic=$('cyclic').checked}
         setFrames(c,frames);

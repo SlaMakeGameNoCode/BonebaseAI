@@ -198,7 +198,7 @@ function refreshStrip(){
     const ctx=canvas.getContext('2d');const plan=renderPlan(sub,clip,i);
     if(plan.layers.length)ctx.putImageData(renderImage(plan),0,0);
     else drawWire(canvas,plan.raw,S.camera.yaw);
-    button.classList.toggle('edited',!!clip.edits?.[i]);
+    button.classList.toggle('edited',!!clip.edits?.[i]||Object.values(clip.tracks||{}).some(row=>row.some(key=>key.frame===i)));
   }
   syncFrameBar();
 }

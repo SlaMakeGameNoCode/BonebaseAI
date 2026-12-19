@@ -6,9 +6,10 @@ async function importDialog(files){
   modal('Gắn chuyển động vào hình 2D','<div class="dialogGrid"><div><h3>'+escapeHTML(source.label)+'</h3>'+
     selectField('sourceClip','Động tác',choices,0)+
     selectField('sourceAxis','Trục đứng',{'auto':'Tự nhận','y':'Y','z':'Z'},'auto')+
-    '<canvas id="importPreview" class="previewBox" width="570" height="350"></canvas><p id="matchInfo" class="muted"></p>'+
+    '<canvas id="importPreview" title="Kéo ngang để xoay góc nhìn" class="previewBox" width="570" height="350"></canvas><p id="matchInfo" class="muted"></p>'+
+    '<div class="importAngle"><label for="sourceYaw">Góc nhìn chung</label><input type="range" id="sourceYaw" min="-180" max="180" value="'+S.camera.yaw+'"><button id="sourceSide" title="Về góc ngang 90°"></button></div>'+
     numberField('sourceFps','Khung / giây',12,1,60)+numberField('sourceFrames','Số khung',clamp(Math.round(source.animations[0].duration*12),2,240),2,240)+
-    checkField('sourceFixed','Giữ nhân vật tại chỗ',true)+
+    checkField('sourceFixed','Giữ nhân vật tại chỗ',true)+checkField('sourceCycle','Bỏ khung cuối bị lặp',false)+
     (source.animations.length>1?checkField('importAll','Nhập cả '+source.animations.length+' động tác',false):'')+
     '</div><div><h3>Ghép khớp</h3><p class="muted">Dấu * là khớp cần có. Bạn có thể sửa từng cặp mà máy đoán chưa đúng.</p>'+
     '<div class="mapBox">'+jointChoices+'</div><p class="muted">Phải và trái tính theo cơ thể nhân vật.</p></div></div>','Thêm động tác',()=>{
@@ -17,9 +18,11 @@ async function importDialog(files){
       checkOk(S.clips.length+ids.length<=70,'Mỗi dự án có thể lưu tới 70 động tác. Hãy chọn một động tác.');
       const items=ids.map(id=>{
         const c=importClip(source,id,source.map,$('sourceAxis').value,fps);
-        if(id===index)c.frames=n;c.stationary=$('sourceFixed').checked;return c;
+        if(id===index)c.frames=n;
+        c.stationary=$('sourceFixed').checked;c.cyclic=loopChoices.get(id)??repeats(c);return c;
       });
       change(()=>{
+        S.camera.yaw=+$('sourceYaw').value;
         S.clips.push(...items);S.active=items[ids.indexOf(index)].id;V.frame=0;V.editPose=false;V.tab='rig';setPlay(true);
         if($('sourceFixed').checked)S.camera=fitAll(S,S.clips);
       });
@@ -30,23 +33,39 @@ async function importDialog(files){
     el.innerHTML=opts;el.value=source.map[el.dataset.joint];
     el.onchange=()=>{source.map[el.dataset.joint]=Number(el.value);update()};
   }
-  let preview=null,previewCam=null,previewTime=-1;
+  const loopChoices=new Map(),angle=$('sourceYaw'),surface=$('importPreview');
+  let preview=null,previewCam=null,previewTime=-1,rotate=null;
+  function repeats(c){
+    const a=c.samples[0],b=c.samples.at(-1);
+    return a.every((v,i)=>Math.abs(b[i]-v-(c.stationary&&i%3!==1?b[i%3]-a[i%3]:0))<.025);
+  }
+  function viewAngle(){
+    badge('sourceSide',angle.value+'°');rangeFill(angle);
+    if(previewCam)previewCam.yaw=+angle.value;
+  }
+  angle.oninput=viewAngle;
+  $('sourceSide').onclick=()=>{angle.value=90;viewAngle()};
+  surface.onpointerdown=e=>{
+    if(e.button!==0)return;
+    rotate=[e.clientX,+angle.value];surface.setPointerCapture(e.pointerId);
+  };
+  surface.onpointermove=e=>{
+    if(!rotate)return;
+    angle.value=Math.round(mod(rotate[1]+(e.clientX-rotate[0])*1.25+180,360)-180);
+    viewAngle();
+  };
+  surface.onpointerup=surface.onlostpointercapture=surface.onpointercancel=()=>rotate=null;
   function update(){
     const index=+$('sourceClip').value;
     for(const e of $$('[data-joint]'))e.parentNode.classList.toggle('missing',REQUIRED.includes(e.dataset.joint)&&+e.value<0);
     const missing=missingJoints(source.map);
     badge('matchInfo','Khớp chính '+(REQUIRED.length-missing.length)+'/'+REQUIRED.length+' · Bộ xương và ảnh 2D');
     try{
-      const anim=source.animations[index],read=motionAdapter(source,source.map,$('sourceAxis').value);
-      const heights=[];
-      for(let i=0;i<15;i++) {const pose=read(anim.at(i/14));heights.push(pose.ankleL[1],pose.ankleR[1])}
-      const floor=Math.min(...heights);
-      preview=t=>{
-        const p=read(anim.at(t)),offset=[p.hips[0],floor-3,p.hips[2]];
-        for(const k in p)p[k]=sub(p[k],offset);
-        return extras(p,t,'import');
-      };
+      preview=importClip(source,index,source.map,$('sourceAxis').value,12);
+      preview.stationary=$('sourceFixed').checked;
+      $('sourceCycle').checked=loopChoices.get(index)??repeats(preview);
       previewCam={...S.camera,x:0,y:0,scale:.86};
+      viewAngle();
       $('modalMessage').hidden=true;$('acceptModal').disabled=false;
     }catch(e){
       preview=null;$('acceptModal').disabled=true;
@@ -58,18 +77,20 @@ async function importDialog(files){
     $('sourceFrames').value=clamp(Math.round(a.duration*(+$('sourceFps').value||12)),2,240);
   }
   $('sourceClip').onchange=()=>{syncCount();update()};$('sourceAxis').onchange=update;$('sourceFps').onchange=syncCount;
+  $('sourceCycle').onchange=()=>loopChoices.set(+$('sourceClip').value,$('sourceCycle').checked);
+  $('sourceFixed').onchange=update;
   update();
   const left=newCanvas(260,320);
   activeModalTick=time=>{
     if(!preview||time-previewTime<56)return;previewTime=time;
     try{
       const n=clamp(+$('sourceFrames').value||2,2,240),fps=clamp(+$('sourceFps').value||12,1,60);
-      const f=Math.floor(time/1000*fps)%n,t=f/(n-1),pose=preview(t);
+      preview.frames=Math.round(n);preview.cyclic=$('sourceCycle').checked;
+      const f=Math.floor(time/1000*fps)%preview.frames,pose=poseAt(preview,f,{});
       const cv=$('importPreview'),ctx=cv.getContext('2d');ctx.clearRect(0,0,570,350);ctx.imageSmoothingEnabled=false;
-      drawWire(left,pose,S.camera.yaw);ctx.drawImage(left,0,15);
-      const raw=JOINTS.flatMap(k=>pose[k]);
+      drawWire(left,pose,previewCam.yaw);ctx.drawImage(left,0,15);
       const subProject={...S,camera:previewCam,size:96};
-      const mapped=frameCanvas(subProject,{kind:'import',frames:2,start:0,end:1,samples:[raw,raw]},0);
+      const mapped=frameCanvas(subProject,preview,f);
       ctx.drawImage(mapped,270,25,300,300);
       ctx.strokeStyle='#515b6a';ctx.beginPath();ctx.moveTo(265,20);ctx.lineTo(265,330);ctx.stroke();
     }catch(err){preview=null;toast(err.message,true);$('acceptModal').disabled=true}
@@ -133,7 +154,10 @@ function helpDialog(){
     '<li><b>Gắn mảnh ảnh.</b> Kéo ảnh PNG vào bộ phận, hoặc chọn Gắn ảnh 2D để ghép nhiều tệp theo tên. Có thể dùng các tên head, chest, upperR, lowerR, thighL, legL, footL, weaponR. Nút Vẽ cho phép sửa ngay trên từng mảnh.</li>'+
     '<li><b>Căn cho đúng.</b> Trong ô ảnh bên phải, kéo A đến điểm gắn và B theo hướng xương. Ví dụ, A ở cán kiếm, B ở mũi kiếm. Chọn Giữ độ dài cho kiếm và Co theo xương cho tay chân.</li>'+
     '<li><b>Dùng lại bộ đã căn.</b> Bấm Xuất ảnh → Bộ ảnh gốc. Thả tệp .parts.zip vào dự án khác để gắn bộ hình và giữ chuyển động. Sau khi vẽ lại, có thể chọn parts.json cùng các PNG đã sửa và các PNG còn lại.</li>'+
-    '<li><b>Thử động tác.</b> Chọn Chạy, Chém hoặc Nhập động tác từ GLB, glTF kèm BIN hay BVH của người hai chân. Trong Bộ xương, có thể chỉnh tỷ lệ hoặc kéo khớp một khung.</li>'+
+    '<li><b>Bảng vẽ (B).</b> Vẽ, tẩy, tô và hút màu ngay trên các ô. Mỗi nét chỉ nằm trong ô bắt đầu. Thử Chạy và Chém ở bên phải rồi bấm Dùng bộ hình. Tải PNG lưu bảng không có lưới. Nạp PNG dùng bảng cùng kích thước và thứ tự ô.</li>'+
+    '<li><b>Thử động tác.</b> Nhập GLB, glTF kèm BIN hoặc BVH của người hai chân. Kéo ngang trong hình xem trước để xoay góc nhìn chung. Trong Bộ xương, bạn có thể chỉnh tỷ lệ hoặc kéo khớp riêng một khung.</li>'+
+    '<li><b>Mốc xương (K).</b> Chọn một hàng và một khung. Kéo chấm xanh hoặc nhập góc để đặt mốc. Các khung giữa hai mốc tự thay đổi. Kéo hình thoi để đổi thời điểm. Dùng Ctrl + C và Ctrl + V để chép mốc, Delete để bỏ mốc.</li>'+
+    '<li><b>Tạo động tác.</b> Dừng ở tư thế muốn dùng rồi bấm dấu + cạnh Nhập động tác. Đặt các mốc và bấm Tạo động tác. Khi đầu hoặc cuối không có mốc, xương trở về tư thế gốc. Bật Nối cuối với đầu để chuyển liền qua vòng tiếp theo.</li>'+
     '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
     '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+
     '<h3>Phím tắt</h3><div class="helpKeys"><span><kbd>Space</kbd> Phát / dừng</span><span><kbd>←</kbd> <kbd>→</kbd> Qua từng khung</span>'+

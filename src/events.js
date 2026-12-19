@@ -33,6 +33,9 @@ function doAction(intent){
     case 'replace':$('imageInput').dataset.target=p.id;$('imageInput').click();break;
     case 'stock':stockDialog();break;
     case 'paint':paintDialog();break;
+    case 'sheet':sheetDialog();break;
+    case 'tracks':tracksDialog();break;
+    case 'makeMotion':newMotionDialog();break;
     case 'visible':change(()=>p.hidden=!p.hidden);break;
     case 'flipPart':change(()=>p.mirror=!p.mirror);break;
     case 'duplicatePart':newPartDialog(true);break;
@@ -252,6 +255,7 @@ async function dropFiles(e){
 function keyPress(e){
   const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
   if($('modal').open){
+    if(modalKeys){modalKeys(e,key,ctrl);return}
     if($('paintPad')&&ctrl&&['z','y'].includes(key)){e.preventDefault();$(key==='y'||e.shiftKey?'inkRedo':'inkUndo').click();return}
     if(key==='enter'&&e.target.tagName==='INPUT'){e.preventDefault();acceptModal()}return;
   }
@@ -261,7 +265,7 @@ function keyPress(e){
   }
   if(e.target.closest('[data-part]')&&key==='enter'){choosePart(e.target.closest('[data-part]').dataset.part);return}
   const intent=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',o:'open',s:'save',e:'export'}[key]):
-    ({' ':'play',arrowleft:'prev',arrowright:'next',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
+    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
   if(intent&&!e.altKey){e.preventDefault();if(e.target.id==='projectName')e.target.blur();doAction(intent)}
   if(key==='escape'){
     if(V.editPose){V.editPose=false;inspector();drawStage()}
@@ -270,7 +274,7 @@ function keyPress(e){
   }
 }
 function mountEvents(){
-  window.addEventListener('beforeunload',e=>{if(V.dirty){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('beforeunload',e=>{if(V.dirty||modalDirty){e.preventDefault();e.returnValue=''}});
   document.addEventListener('click',guarded(e=>{
     const btn=e.target.closest('[data-do]'),row=e.target.closest('.partRow'),chip=e.target.closest('[data-clip]'),cell=e.target.closest('[data-frame]');
     if(row){

@@ -18,7 +18,7 @@ const current=()=>S.clips.find(c=>c.id===S.active)||S.clips[0];
 const selected=()=>S.parts.find(p=>p.id===V.selected)||S.parts[0];
 const undoStack=[],redoStack=[];
 function snapshot(){
-  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,edits:c.edits?structuredClone(c.edits):undefined})),
+  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,edits:c.edits?structuredClone(c.edits):undefined,tracks:c.tracks?structuredClone(c.tracks):undefined})),
     parts:S.parts.map(p=>({...p}))},selected:V.selected,frame:V.frame};
 }
 function markDirty(yes=true){
@@ -57,7 +57,8 @@ const canvasBlob=can=>new Promise((resolve,reject)=>can.toBlob(x=>x?resolve(x):r
 function saveProject(){
   const assets=Object.create(null);
   for(const p of S.parts)if(p.asset?.startsWith('image-')&&!assets[p.asset])assets[p.asset]=ART.get(p.asset).canvas.toDataURL('image/png');
-  const json=JSON.stringify({format:'Khop2D',version:1,project:S,assets});
+  const version=S.clips.some(c=>c.kind==='pose'||c.tracks)?2:1;
+  const json=JSON.stringify({format:'Khop2D',version,project:S,assets});
   download(new Blob([json],{type:'application/json'}),slug(S.name)+'.khop');
   markDirty(false);toast('Đã tạo tệp dự án .khop gồm hình và chuyển động.');
 }
@@ -79,7 +80,7 @@ function validateParts(parts,validImage){
   }
 }
 function validateProject(saved){
-  checkOk(saved?.format==='Khop2D'&&saved?.version===1,'Tệp không đúng định dạng Khớp 2D phiên bản 1.');
+  checkOk(saved?.format==='Khop2D'&&[1,2].includes(saved?.version),'Tệp không đúng định dạng dự án Khớp 2D.');
   const pr=saved.project;
   checkOk(pr&&Number.isInteger(pr.size)&&pr.size>=16&&pr.size<=512);
   pr.name=plainLabel(pr.name,'Nhân vật');
@@ -91,11 +92,12 @@ function validateProject(saved){
   checkOk(new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
   validateParts(pr.parts,id=>id.startsWith('image-')?safeId(id)&&Object.hasOwn(saved.assets,id):ART.has(id));
   for(const c of pr.clips){
-    checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import'].includes(c.kind));
+    checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import','pose'].includes(c.kind));
     c.name=plainLabel(c.name);
     check(c,['fps'],1,60);check(c,['frames'],2,240);check(c,['start','end'],0,1);
     checkOk(c.end>c.start&&Number.isInteger(c.frames)&&Number.isInteger(c.fps));
     if(c.yaw!=null)check(c,['yaw'],-360,360);
+    validateTracks(c);
     if(c.kind==='import')checkOk(Array.isArray(c.samples)&&c.samples.length>=2&&c.samples.length<=800&&c.samples.every(a=>Array.isArray(a)&&a.length===JOINTS.length*3&&a.every(x=>validNumber(x,-1e6,1e6))));
     if(c.edits)for(const [i,mods] of Object.entries(c.edits)){
       checkOk(/^\d+$/.test(i)&&Number(i)<c.frames);
@@ -158,6 +160,7 @@ async function replacePart(file,id){
 }
 function setFrames(c,value){
   const n=clamp(Math.round(value||c.frames),2,240);
+  if(c.tracks)c.tracks=resizeTracks(c.tracks,c.frames,n);
   if(c.edits){
     const adjusted={};
     for(const [k,mods] of Object.entries(c.edits)){

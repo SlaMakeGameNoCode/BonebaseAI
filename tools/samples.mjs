@@ -1,5 +1,5 @@
-// Two original skeletal clips for offline import, comparison and tests. No mesh needed.
-import {mkdirSync,writeFileSync} from 'node:fs';
+// Original skeletal clips for offline import, comparison and tests. No mesh needed.
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {join} from 'node:path';
 const path=fileURLToPath(new URL('../samples/',import.meta.url)),tmp=fileURLToPath(new URL('../checks/',import.meta.url));
@@ -63,10 +63,13 @@ for(const [name,channels] of Object.entries(keys)){
 const bin=Buffer.concat(data);
 pack.buffers.push({byteLength:bin.length});
 const u32=n=>{const buf=Buffer.alloc(4);buf.writeUInt32LE(n);return buf};
-const str=JSON.stringify(pack);
-const json=Buffer.from(str.padEnd(Math.ceil(Buffer.byteLength(str)/4)*4,' '));
-const glb=Buffer.concat([Buffer.from('glTF'),u32(2),u32(28+bin.length+json.length),u32(json.length),Buffer.from('JSON'),json,u32(bin.length),Buffer.from('BIN\0'),bin]);
-writeFileSync(join(path,'Wave-Kick.glb'),glb);
+function writeGlb(name,bytes){
+  const raw=Buffer.from(JSON.stringify(pack));
+  const json=Buffer.concat([raw,Buffer.alloc((4-raw.length%4)%4,32)]);
+  const glb=Buffer.concat([Buffer.from('glTF'),u32(2),u32(28+bytes.length+json.length),u32(json.length),Buffer.from('JSON'),json,u32(bytes.length),Buffer.from('BIN\0'),bytes]);
+  writeFileSync(join(path,name),glb);
+}
+writeGlb('Wave-Kick.glb',bin);
 pack.buffers[0].uri='motion.bin';
 writeFileSync(join(tmp,'motion.gltf'),JSON.stringify(pack));
 writeFileSync(join(tmp,'motion.bin'),bin);
@@ -91,4 +94,24 @@ for(let i=0;i<11;i++){
   text.push(values.join(' '));
 }
 writeFileSync(join(path,'Kick.bvh'),text.join('\n')+'\n');
+// Record the original running cycle as local joint translations. Its final
+// sample closes the cycle, so a looping import should skip that duplicate.
+const motionSource=readFileSync(new URL('../src/motion.js',import.meta.url),'utf8');
+const run=new Function(motionSource+'\nreturn t=>builtin("run",t);')();
+const poses=Array.from({length:61},(_,i)=>run(i/60));
+const runKeys=['hips','chest','neck','head',...['R','L'].flatMap(s=>['shoulder','elbow','hand','hip','knee','ankle','toe'].map(k=>k+s))];
+const parents=joints.map((_,id)=>joints.findIndex(parent=>parent.children?.includes(id)));
+const cycle={name:'Run',channels:[],samplers:[]};
+data.length=0;pack.animations=[cycle];pack.accessors=[];pack.bufferViews=[];
+const times=track(poses.map((_,i)=>i/80),1);
+for(const [node,k] of runKeys.entries()){
+  const parent=runKeys[parents[node]];
+  const values=poses.flatMap(p=>p[k].map((v,axis)=>(v-(parent?p[parent][axis]:0))*.025));
+  joints[node].translation=values.slice(0,3);
+  const index=cycle.samplers.push({input:times,output:track(values,3),interpolation:'LINEAR'})-1;
+  cycle.channels.push({sampler:index,target:{node,path:'translation'}});
+}
+const running=Buffer.concat(data);
+pack.buffers=[{byteLength:running.length}];
+writeGlb('Run.glb',running);
 console.log('Wrote samples for '+joints.length+' skeletal joints.');

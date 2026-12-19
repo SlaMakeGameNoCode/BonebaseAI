@@ -231,6 +231,200 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
 @media(max-height:820px){:root{--time:160px;--bar:54px;--foot:25px;--gap:7px}.clipHead{height:41px}.playHead{height:40px}.group{padding-top:10px;padding-bottom:11px}.range{min-height:30px}.stageHead{height:39px}.stageFoot{height:36px}.wardrobe{height:54px}.partRow{height:35px}.tabHead,.panelHead{height:43px}.partGroup{padding-top:8px}.dropSlot{padding:5px}.legend{margin:5px 0}.wardrobe canvas{height:41px;width:41px}}
 @media(max-width:1050px){:root{--side:193px;--right:236px;--gap:5px}.top{gap:2px;padding:0 8px}.brand{padding-right:0}#projectName{width:130px}.nfield{margin-right:3px}.stageHead{padding:0 4px}.stageHead .tools button{font-size:0;gap:0}.stageFoot{padding-left:6px;padding-right:4px}.stageFoot label span{display:none}.partRow{gap:6px;padding-left:3px}.field{grid-template-columns:66px 1fr}.stageHead button.icon{width:27px}.playHead{padding:3px}.range{grid-template-columns:58px 1fr 44px}.partName{font-size:12px}#frameReadout{margin-left:4px}.playHead .icon{width:24px}#mini canvas{width:67px;height:65px}.clipHead>button{font-size:0;gap:0}.tabHead button{font-size:12px}.wardrobe{margin-left:7px;margin-right:7px}}
 @media(max-height:660px){:root{--time:141px;--bar:46px;--foot:21px}#mini canvas{height:65px;width:70px}.stageFoot,.stageHead{height:34px}.playHead,.clipHead{height:37px}#strip{padding-bottom:5px}}
+
+.studioLinks,.historyPair,.transport{display:flex;align-items:center;gap:4px}
+.studioLinks{padding:3px;background:#1e2832;border:1px solid #33434e;border-radius:9px}
+.studioLinks button{height:29px;color:#d9f3ef;gap:7px;padding:0 12px;font-weight:600}
+.studioLinks button svg{color:var(--mint)}
+.studioLinks button:hover{background:#2e464b}
+.studio{height:min(935px,96vh);max-height:96vh;max-width:min(96vw,1510px);--check:conic-gradient(#272f3c 25%,#303946 0 50%,#272f3c 0 75%,#303946 0)}
+.studio .modalBody{overflow:hidden;position:relative;flex:1;min-height:0;padding:0}
+.studio .modalHead,.studio .modalFoot{padding:10px 17px;gap:12px}
+.studio .modalHead h2{font-size:16px}
+.studio .modalHead .historyPair{border-left:1px solid var(--line2);padding-left:12px}
+.studio .modalFoot small{flex:0 1 auto;min-width:0}
+.studio .modalFoot button{flex-shrink:0}
+.studio .modalBody h3{color:var(--fg);margin:0;font-size:14px}
+.studio .modalBody .message{position:absolute;bottom:8px;left:12px;max-width:75%;margin:0;z-index:7;background:#24323b;box-shadow:0 4px 14px #0006}
+.studio .modalBody .message.error{background:#44282e}
+.studio .modalBody button{font-size:12px;flex-shrink:0}
+.studio .modalBody .icon{height:30px;width:30px}
+.studio .modalBody .toolLabel{height:30px;padding:0 9px}
+.studio .modalBody input[type=number]{width:60px;min-width:0;text-align:center}
+.studio .modalBody select{min-width:0;padding:5px 8px}
+.studio .modalBody button.play{border-radius:50%;color:#102a26;background:var(--mint)}
+.studio .modalBody button.play:hover{background:#adffe6}
+.transport{padding:3px 0}
+.transport input{min-width:36px}
+#studioFrame{margin:0 7px;min-width:54px;text-align:center;color:#caece6;white-space:nowrap}
+.sheetStudio{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(295px,29vw,421px)}
+.sheetEditor,.sheetMonitor{min-width:0;min-height:0;display:grid;grid-template-columns:minmax(0,1fr)}
+.studio .modalBody .row button{flex:0 0 auto}
+.studio .modalBody .row select{flex:0 1 auto}
+.studio .transport input[type=range]{width:0;flex:1 1 auto}
+.sheetEditor{grid-template-rows:auto 1fr auto;border-right:1px solid var(--line2)}
+.sheetMonitor{grid-template-rows:auto minmax(96px,1fr) auto auto auto;padding:11px 16px 14px;gap:9px}
+.sheetMonitor #sheetClip{max-width:55%}
+.sheetStage{min-height:0;position:relative;background:var(--check);background-size:20px 20px;border-radius:8px;border:1px solid var(--line2);display:grid;place-items:center;container-type:size}
+#sheetPreview{width:min(100cqh,100cqw);max-height:100%;aspect-ratio:1}
+#sheetSource{position:absolute;left:8px;bottom:8px;width:clamp(62px,24%,94px);border:1px solid #465360;border-radius:6px;background:#111721d6;image-rendering:auto}
+.sheetColorRow{border-top:1px solid var(--line);padding-top:10px}
+#sheetChanges{font-size:11px;color:var(--mint)}
+#sheetColor{width:38px;height:29px;padding:0 2px;cursor:pointer}
+#sheetSwatches{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;padding-bottom:3px}
+#sheetSwatches button{height:clamp(16px,2.7vh,27px);padding:0;border-radius:4px;border:1px solid #ffffff25}
+#sheetSwatches button.chosen{outline:2px solid #eef8ff;outline-offset:1px}
+.sheetTools,.sheetInfo{padding:9px 13px;gap:5px}
+.sheetTools button{padding:0 8px;height:30px}
+#sheetName{color:var(--mint);max-width:20%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sheetPixel{margin-left:5px;color:var(--muted)}
+#atlasFit{width:55px;padding:0 3px;font-variant-numeric:tabular-nums}
+#atlasWindow{position:relative;min-height:0;display:flex;justify-content:safe center;align-items:safe center;overflow:auto;background:#10141c;border-block:1px solid var(--line);overscroll-behavior:contain}
+#atlasBoard{position:relative;flex:none;isolation:isolate}
+#sheetPad,#sheetOverlay{width:100%;height:100%;position:absolute;inset:0}
+#sheetPad{touch-action:none;cursor:crosshair;z-index:1}
+#sheetOverlay{pointer-events:none;z-index:2}
+.sheetCell{position:absolute;box-shadow:0 0 0 1px #394353}
+.sheetCell>span{position:absolute;bottom:calc(100% + 2px);left:0;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:var(--tileLabel);color:#adb8ca;line-height:1.1}
+.sheetCell.focus{box-shadow:0 0 0 1.5px var(--mint)}
+.sheetCell.focus>span{color:var(--mint)}
+.sheetCell.changed>span:before{content:"";display:inline-block;vertical-align:2px;width:5px;height:5px;margin:0 4px 0 1px;border-radius:50%;background:var(--orange)}
+.sheetGuides,.pixelNet{display:none;position:absolute;inset:0}
+.withGrid .pixelNet{display:block;background:linear-gradient(to right,#07101a42 1px,transparent 1px),linear-gradient(to bottom,#07101a42 1px,transparent 1px);background-size:var(--pitch) var(--pitch)}
+.withPins .sheetGuides{display:block;overflow:hidden}
+.sheetGuides .pin{position:absolute;transform:translate(-50%,-50%);border:1px solid #0b111b}
+.tinyTiles .sheetCell>span{display:none}
+#brushMark{position:absolute;z-index:4;pointer-events:none;border:1px solid white;box-shadow:0 0 0 1px #040912}
+#sheetBacking{position:absolute;inset:0;z-index:0;pointer-events:none}
+#sheetBacking>i{position:absolute;background:var(--check);background-size:16px 16px}
+@media(max-width:1190px){
+ .studioLinks button{font-size:12px;padding:0 6px;gap:4px}
+ .top .vline{margin:0 2px}
+ .sheetTools,.sheetInfo{padding:7px 9px;gap:3px}
+ .sheetTools button{padding:0 6px}
+ .sheetMonitor{padding:9px 11px}
+ .sheetInfo .number{display:none}
+}
+@media(max-width:1060px){
+ .studioLinks button svg{display:none}
+ .studioLinks button{padding:0 7px}
+ .studio .modalHead,.studio .modalFoot{padding:7px 10px}
+ .sheetStudio{grid-template-columns:minmax(0,1fr) 278px}
+ #sheetChanges{font-size:10px}
+ .sheetInfo .toolLabel svg{display:none}
+}
+@media(max-height:730px){
+ .studio .modalHead,.studio .modalFoot{padding:6px 13px}
+ .sheetInfo,.sheetTools{padding-block:5px}
+ .sheetMonitor{padding-block:6px;gap:5px}
+ .sheetColorRow{padding-top:6px}
+ #sheetSwatches{gap:4px}
+}
+
+/* Motion import */
+#importPreview{touch-action:none;cursor:ew-resize;max-height:clamp(136px,26vh,245px);margin:7px 0}
+.importAngle{display:flex;align-items:center;gap:12px;min-height:37px;color:#c1ccdc}
+#sourceYaw{min-width:50px}
+#sourceSide{width:52px;background:#222c38;border-color:var(--line2);height:27px}
+#matchInfo{margin-bottom:5px}
+/* Bone editor */
+.newMotion{display:grid;grid-template-columns:144px 1fr;gap:16px;align-items:center}
+#motionStill{width:144px;border-radius:7px;background:#282f3d}
+.trackStudio{display:grid;grid-template-rows:minmax(260px,53%) auto minmax(92px,1fr);height:100%;min-height:0}
+.trackTop{display:grid;grid-template-columns:clamp(205px,18vw,260px) minmax(0,1fr) clamp(306px,25vw,365px);min-height:0}
+.motionSource,.trackInspector{display:flex;flex-direction:column;gap:9px;padding:14px;min-width:0;min-height:0;overflow:auto}
+.motionSource{border-right:1px solid var(--line2);background:#191f28;overflow:hidden}
+.motionSource .row{justify-content:space-between;gap:5px}
+#keySource{min-height:60px;width:100%;height:100%;object-fit:contain;image-rendering:auto}
+#viewLabel{font-size:11px;text-align:center}
+.poseArea{display:flex;justify-content:center;align-items:center;position:relative;container-type:size;min-height:0;min-width:0;background-color:#11161e;background-image:radial-gradient(#2b3746 1px,transparent 1px);background-size:16px 16px}
+.poseBoard{position:relative;width:min(100cqh - 14px,100cqw - 14px);aspect-ratio:1;border:1px solid #526070;background:var(--check);background-size:18px 18px}
+#keyPixels,#keyOverlay{position:absolute;inset:0;width:100%;height:100%}
+#keyOverlay{touch-action:none;cursor:crosshair;image-rendering:auto;outline:none}
+#keyOverlay:active{cursor:grabbing}
+#poseBadge,#poseTip,#poseFit{pointer-events:none;position:absolute;border:1px solid #354357;background:#171e29ec;color:#d3e3e8;border-radius:6px;font-size:11px;line-height:16px}
+#poseBadge{left:10px;top:10px;padding:4px 7px;max-width:38%;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
+#poseTip{bottom:9px;padding:3px 8px;left:9px}
+#poseFit{right:10px;top:10px;pointer-events:auto}
+#poseFit.cut{color:var(--orange);border-color:#99714e}
+#poseFit:hover{background:#283648}
+.trackInspector{border-left:1px solid var(--line2);gap:9px;padding:13px 16px}
+#trackBadge{border-radius:5px;padding:2px 8px;background:#29313e;color:#d3dfed;font-size:12px}
+#trackBadge.marked{background:#503e2b;color:#ffca85}
+.axes{padding:3px 0}
+.axis,.curveControl{display:grid;align-items:center;gap:8px;min-height:35px;color:#c3d0df}
+.axis{grid-template-columns:68px minmax(0,1fr) 60px}
+.axis input[type=range]{width:100%}
+.axis input[type=number]{font-variant-numeric:tabular-nums;padding:4px 3px}
+.curveControl{grid-template-columns:104px minmax(0,1fr);border-top:1px solid var(--line);padding-top:8px}
+.keyActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 31px;gap:6px}
+.keyActions button{white-space:nowrap}
+#clearExact{font-size:11px;color:var(--orange)}
+.trackToolbox{display:flex;align-items:center;gap:17px;border-block:1px solid var(--line2);height:48px;background:#1e2530;padding:0 13px}
+.trackToolbox .transport{width:clamp(260px,31%,422px)}
+.trackToolbox .check{white-space:nowrap;margin:0;font-size:12px;gap:6px}
+.keyNav,.scaleKeys{display:flex;align-items:center;gap:3px}
+.keyNav{border-inline:1px solid var(--line2);padding-inline:10px}
+#keyCount{font-size:12px;min-width:55px;text-align:center;color:#c6d1e3}
+#keyScroll{position:relative;overflow:auto;overscroll-behavior:contain;min-height:0;min-width:0;background:#131821;outline:0;scrollbar-gutter:stable;--labels:170px;--row:27px}
+#keyTable{position:relative;width:max-content;min-width:100%;user-select:none;--cellW:36px;--n:12;touch-action:none}
+#keyRows{width:max-content}
+.trackLine,.trackRuler{display:grid;grid-template-columns:var(--labels) repeat(var(--n),var(--cellW));height:var(--row);--tag:#8eb7b2}
+.trackLine.right{--tag:#ffb370}
+.trackLine.left{--tag:#77c9f8}
+.trackLine:nth-child(even){background:#171d27}
+.trackLine.picked{background:#203735}
+.trackRuler{background:#222a37;position:sticky;top:0;z-index:4;height:28px}
+.studio .modalBody .trackCaption,.studio .modalBody .columnHead,.studio .modalBody .trackCell{padding:0;height:100%;min-width:0;border:0;border-radius:0;border-right:1px solid #2a3441;border-bottom:1px solid #27303d;font-size:12px;box-shadow:none}
+.studio .modalBody .trackCaption{display:flex;align-items:center;justify-content:flex-start;position:sticky;left:0;z-index:3;gap:9px;padding:0 12px;border-right:1px solid #435063;background:#202733;color:#c1ccdc;font-weight:500;white-space:nowrap}
+.trackCaption i{display:block;border-radius:2px;width:6px;height:12px;background:var(--tag)}
+.trackCaption small{margin-left:auto;color:#ffbc72;font-size:11px}
+.studio .modalBody .picked .trackCaption{background:#27423f;color:#84edce;font-weight:650}
+.studio .modalBody .trackRuler .trackCaption{background:#242e3a;font-weight:620;color:var(--fg)}
+.trackRuler .trackCaption small{color:#a8b8cc}
+.studio .modalBody .columnHead{position:relative;background:#222a37;color:#b7c5d6;font-variant-numeric:tabular-nums}
+.studio .modalBody .columnHead.current{background:var(--mint);color:#11241f;font-weight:700}
+.studio .modalBody .columnHead.exact:after{content:"";position:absolute;right:1px;top:2px;border:3px solid #ffa454;border-radius:50%}
+.studio .modalBody .trackCell{position:relative;background:transparent;cursor:pointer;outline:none}
+.studio .modalBody .trackCell:hover,.studio .modalBody .trackCaption:hover,.studio .modalBody .columnHead:not(.current):hover{background:#354454}
+.studio .modalBody .trackCell.current{box-shadow:inset 0 0 0 1.5px var(--mint);background:#31514d}
+.trackCell:before{content:"";display:block;width:4px;height:4px;border-radius:50%;background:#46515e}
+.trackCell.linked:before{border-radius:0;width:100%;height:2px;background:#846949}
+.trackCell.keyed:before{width:10px;height:10px;transform:rotate(45deg);border-radius:1px;background:#ffbf72;box-shadow:0 0 0 1px #362713;z-index:1}
+.trackCell.keyed.hold:before{transform:none}
+.trackCell.keyed{cursor:grab!important}
+.trackCell.keyed.current:before{background:#ffe1a6}
+#keyCursor,#keyDragTo{position:absolute;z-index:2;top:28px;bottom:0;pointer-events:none;width:var(--cellW);background:#6ee1c412;border-inline:1px solid #5bc5ad64}
+#keyDragTo{background:#ebab483b;border-color:#edbf6e}
+#keyDragTo.conflict{background:#ff58582e;border-color:#ff6c6c}
+.studio .modalBody .tight .columnHead{font-size:10px}
+@media(max-height:825px){
+ .trackStudio{grid-template-rows:minmax(266px,52%) auto minmax(92px,1fr)}
+ .trackInspector{gap:6px;padding:10px 14px}
+ .axes{padding:0}.axis{min-height:32px}.curveControl{padding-top:5px}
+ .trackToolbox{height:43px}
+ #keyScroll{--row:25px}
+}
+@media(max-width:1190px){
+ .trackTop{grid-template-columns:198px minmax(0,1fr) 288px}
+ .motionSource{padding:11px 8px}
+ .motionSource .toolLabel{padding:0 5px}
+ .trackToolbox{gap:10px;padding:0 8px}
+ .trackInspector{padding-inline:11px}
+ .trackInspector .keyActions .toolLabel{padding-inline:3px;gap:4px}
+ #keyScroll{--labels:151px}
+ #poseTip{font-size:10px}
+}
+@media(max-height:685px){
+ .trackStudio{grid-template-rows:252px auto minmax(90px,1fr)}
+ .trackInspector{gap:4px;padding-block:7px}
+ .axis{min-height:29px}
+ .curveControl{padding:2px 0;border:0}
+ .trackToolbox{height:39px}
+ .trackInspector .keyActions .toolLabel,.trackInspector .keyActions .icon{height:27px}
+ .motionSource{padding-block:6px;gap:4px}
+ #keyScroll{--row:23px}
+}
 </style>
 </head>
 <body>
@@ -239,6 +433,11 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
   <span class="vline"></span>
   <div class="nameBlock"><input aria-label="Tên dự án" id="projectName" maxlength="55" spellcheck="false"><span id="dirty" title="Chưa lưu vào tệp"></span></div>
   <div class="tools"><button data-do="undo" class="icon" title="Hoàn tác (Ctrl + Z)" data-i="undo"></button><button data-do="redo" class="icon" data-i="redo" title="Làm lại (Ctrl + Y)"></button></div>
+  <div class="flex"></div>
+  <div class="studioLinks">
+    <button data-do="sheet" data-i="sheet" title="Vẽ tất cả bộ phận và xem chuyển động (B)">Bảng vẽ</button>
+    <button data-do="tracks" data-i="keys" title="Chỉnh từng xương theo thời gian (K)">Mốc xương</button>
+  </div>
   <div class="flex"></div>
   <button class="icon" data-i="help" data-do="help" title="Hướng dẫn và phím tắt (?)"></button>
   <span class="vline"></span>
@@ -289,7 +488,7 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
     </div>
   </section>
   <section class="panel timeline">
-    <div class="clipHead"><div id="clips"></div><button data-do="import" data-i="import" class="tint" title="Nhập chuyển động 3D từ GLB, glTF hoặc BVH">Nhập động tác</button></div>
+    <div class="clipHead"><div id="clips"></div><button data-do="makeMotion" data-i="plus" class="icon" title="Tạo động tác mới từ tư thế đang xem"></button><button data-do="import" data-i="import" class="tint" title="Nhập chuyển động 3D từ GLB, glTF hoặc BVH">Nhập động tác</button></div>
     <div class="playHead">
       <button class="icon" data-do="first" data-i="first" title="Về đầu"></button>
       <button class="icon" data-do="prev" data-i="prev" title="Khung trước (←)"></button>
@@ -310,7 +509,7 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
    <div id="inspectorBody"></div>
  </aside>
 </main>
-<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.1</span></footer>
+<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.2</span></footer>
 <input type="file" id="imageInput" accept=".png,.webp,.jpg,.jpeg" hidden>
 <input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg,.zip,.json" multiple hidden>
 <input type="file" id="projectInput" accept=".khop,.json" hidden>
@@ -453,8 +652,12 @@ function poseAt(clip,frame,rig){
       for(const k in p)p[k]=sub(p[k],drift);
     }
     extras(p,t,clip.kind);
-  } else p=builtin(clip.kind,t);
-  const cfg=rig.shape;
+  } else if(clip.kind==='pose')p={...clip.fixedPose};
+  else p=builtin(clip.kind,t);
+  let cfg=rig.shape;
+  if(cfg&&clip.kind==='pose'&&clip.fixedShape){
+    cfg=Object.fromEntries(Object.entries(cfg).map(([key,value])=>[key,value/clip.fixedShape[key]]));
+  }
   if(cfg){
     const shift=mul(p.hips,cfg.legs-1);
     for(const key of ['hips','chest','neck','head','top','tail'])p[key]=add(p[key],shift);
@@ -468,6 +671,7 @@ function poseAt(clip,frame,rig){
     for(const key of ['chest','neck','head','top','tail',...sides.flatMap(s=>['shoulder','elbow','hand','tip','blade'].map(k=>k+s))])
       p[key]=add(p[key],rise);
   }
+  if(clip.tracks)applyTracks(p,clip,frame);
   if(clip.edits) {
     const mods=clip.edits[frame];
     if(mods)for(const [key,delta] of Object.entries(mods))if(p[key])p[key]=add(p[key],delta);
@@ -481,6 +685,135 @@ function projectPose(p,yaw,tilt){
     out[key]=[x,-y*Math.cos(a)+z*Math.sin(a),z*Math.cos(a)+y*Math.sin(a)];
   }
   return out;
+}
+
+// tracks
+// A track is a rotation around a joint in a fixed reference view. Apply
+// descendants first so the parent carries the whole chain, including props.
+// The camera used for display or export can then change independently.
+const TRACKS={
+  root:['Gốc · Di chuyển','hips','hips',[]],
+  belt:['Hông','hips','chest',[]],
+  chest:['Thân','hips','neck',['chest','neck','head','top','tail',...sides.flatMap(s=>['shoulder','elbow','hand','tip','blade'].map(k=>k+s))]],
+  head:['Đầu','neck','top',['head','top']],
+  scarf:['Khăn','neck','tail',['tail']]
+};
+for(const s of sides){
+  for(const [id,children] of [
+    ['upper',['elbow','hand','tip','blade']],['lower',['hand','tip','blade']],
+    ['palm',['tip','blade']],['weapon',['blade']],
+    ['thigh',['knee','ankle','toe']],['leg',['ankle','toe']],['foot',['toe']]
+  ])TRACKS[id+s]=[...BONES[id+s].slice(0,3),children.map(k=>k+s)];
+}
+const TRACK_IDS=Object.keys(TRACKS);
+const CURVES={smooth:'Êm dần',linear:'Đều',hold:'Giữ nguyên',jump:'Đổi ngay'};
+const neutralKey=(frame,curve='smooth')=>({frame,v:[0,0,0],curve});
+function readTrack(keys,frame,frames,loop=false){
+  if(!keys?.length)return neutralKey(frame);
+  let low=0,high=keys.length;
+  while(low<high){
+    const mid=(low+high)>>1;
+    if(keys[mid].frame<frame)low=mid+1;else high=mid;
+  }
+  const next=keys[low],prev=keys[low-1];
+  if(next?.frame===frame)return {...next,v:next.v.slice()};
+  const a=prev||(loop?{...keys.at(-1),frame:keys.at(-1).frame-frames}:neutralKey(0,next.curve));
+  const b=next||(loop?{...keys[0],frame:keys[0].frame+frames}:neutralKey(frames-1));
+  if(frame===b.frame)return {...b,v:b.v.slice()};
+  const t=clamp((frame-a.frame)/(b.frame-a.frame),0,1);
+  const u=a.curve==='hold'?0:a.curve==='jump'?(t>0?1:0):a.curve==='linear'?t:smooth(t);
+  return {frame,v:lerp3(a.v,b.v,u),curve:a.curve};
+}
+function putTrackKey(tracks,id,key){
+  const row=tracks[id]??(tracks[id]=[]);
+  const i=row.findIndex(k=>k.frame>=key.frame);
+  if(i<0)row.push(key);else if(row[i].frame===key.frame)row[i]=key;else row.splice(i,0,key);
+}
+function eraseTrackKey(tracks,id,frame){
+  if(!tracks[id])return;
+  tracks[id]=tracks[id].filter(k=>k.frame!==frame);
+  if(!tracks[id].length)delete tracks[id];
+}
+function resizeTracks(tracks,oldFrames,newFrames){
+  const result={};
+  for(const [id,keys] of Object.entries(tracks)){
+    for(const k of keys)putTrackKey(result,id,{...k,frame:Math.round(k.frame*(newFrames-1)/(oldFrames-1))});
+  }
+  return result;
+}
+function reverseCorrections(c){
+  const last=c.frames-1,opposite=mode=>mode==='hold'?'jump':mode==='jump'?'hold':mode;
+  if(c.edits)c.edits=Object.fromEntries(Object.entries(c.edits).map(([f,mods])=>[last-Number(f),mods]));
+  for(const [id,row] of Object.entries(c.tracks||{})){
+    // Implicit end points need an explicit value when reversing two
+    // different curves at the edge of a non-looping motion.
+    const keys=row.slice();
+    if(!c.wrapTracks){
+      if(keys[0].frame>0)keys.unshift(neutralKey(0,keys[0].curve));
+      if(keys.at(-1).frame<last)keys.push(neutralKey(last,keys.at(-1).curve));
+    }
+    c.tracks[id]=keys.map((k,i)=>({...k,frame:last-k.frame,curve:opposite(keys.at(i-1).curve)})).reverse();
+  }
+}
+function trackViewOf(project,clip){
+  return {yaw:project.camera.yaw+(clip.yaw||0),tilt:project.camera.tilt,flip:project.camera.flip};
+}
+function applyTracks(p,clip,frame){
+  if(!clip.tracks||!Object.keys(clip.tracks).length)return p;
+  const {yaw,tilt,flip}=clip.trackView,dir=flip?-1:1;
+  const view=projectPose(p,yaw,tilt),nodes=Object.keys(view);
+  for(const key of nodes)view[key][0]*=dir;
+  const moved=new Set();
+  for(let k=TRACK_IDS.length-1;k>=0;k--){
+    const id=TRACK_IDS[k],keys=clip.tracks[id];if(!keys?.length)continue;
+    const {v}=readTrack(keys,frame,clip.frames,clip.wrapTracks);
+    if(!v.some(x=>x!==0))continue;
+    if(id==='root'){
+      for(const key of nodes){view[key]=add(view[key],v);moved.add(key)}
+      continue;
+    }
+    const [,base,,children]=TRACKS[id],pivot=view[base];
+    const [turn,tip,twist]=v.map(x=>x*DEG);
+    const a=Math.cos(turn),b=Math.sin(turn),c=Math.cos(tip),d=Math.sin(tip),e=Math.cos(twist),f=Math.sin(twist);
+    for(const key of id==='belt'?nodes:children){
+      if(key===base)continue;
+      const [x,y,z]=sub(view[key],pivot);
+      const y1=y*c-z*d,z1=y*d+z*c,x2=x*e+z1*f,z2=z1*e-x*f;
+      view[key]=add(pivot,[x2*a-y1*b,x2*b+y1*a,z2]);
+      moved.add(key);
+    }
+  }
+  const ca=Math.cos(tilt*DEG),sa=Math.sin(tilt*DEG);
+  for(const key of moved){
+    const [x,y,z]=view[key];
+    p[key]=yaw3([x*dir,-y*ca+z*sa,y*sa+z*ca],-yaw*DEG);
+  }
+  return p;
+}
+function validateTracks(clip){
+  const why='Mốc xương trong tệp dự án không hợp lệ.';
+  const {tracks,trackView}=clip;
+  if(tracks!=null){
+    checkOk(tracks&&typeof tracks==='object'&&!Array.isArray(tracks)&&trackView&&
+      validNumber(trackView.yaw,-540,540)&&validNumber(trackView.tilt,-75,75)&&typeof trackView.flip==='boolean',why);
+    checkOk(clip.wrapTracks==null||typeof clip.wrapTracks==='boolean',why);
+    for(const [id,keys] of Object.entries(tracks)){
+      checkOk(Object.hasOwn(TRACKS,id)&&Array.isArray(keys)&&keys.length>0&&keys.length<=clip.frames,why);
+      let last=-1;
+      for(const key of keys){
+        checkOk(key&&Number.isInteger(key.frame)&&key.frame>last&&key.frame<clip.frames&&
+          Object.hasOwn(CURVES,key.curve)&&Array.isArray(key.v)&&key.v.length===3&&key.v.every(n=>validNumber(n,-360,360)),why);
+        last=key.frame;
+      }
+    }
+  }
+  if(clip.kind==='pose'){
+    if(clip.fixedShape!=null)checkOk(['arms','legs','shoulders','torso'].every(key=>validNumber(clip.fixedShape[key],.2,3)),why);
+    const names=[...JOINTS,'tail','bladeR','bladeL'];
+    checkOk(clip.fixedPose&&Object.keys(clip.fixedPose).length===names.length&&names.every(id=>{
+      const v=clip.fixedPose[id];return Array.isArray(v)&&v.length===3&&v.every(n=>validNumber(n,-1e6,1e6));
+    }),'Tư thế nền bị thiếu khớp hoặc không hợp lệ.');
+  }
 }
 
 // art
@@ -1499,7 +1832,7 @@ const current=()=>S.clips.find(c=>c.id===S.active)||S.clips[0];
 const selected=()=>S.parts.find(p=>p.id===V.selected)||S.parts[0];
 const undoStack=[],redoStack=[];
 function snapshot(){
-  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,edits:c.edits?structuredClone(c.edits):undefined})),
+  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,edits:c.edits?structuredClone(c.edits):undefined,tracks:c.tracks?structuredClone(c.tracks):undefined})),
     parts:S.parts.map(p=>({...p}))},selected:V.selected,frame:V.frame};
 }
 function markDirty(yes=true){
@@ -1538,7 +1871,8 @@ const canvasBlob=can=>new Promise((resolve,reject)=>can.toBlob(x=>x?resolve(x):r
 function saveProject(){
   const assets=Object.create(null);
   for(const p of S.parts)if(p.asset?.startsWith('image-')&&!assets[p.asset])assets[p.asset]=ART.get(p.asset).canvas.toDataURL('image/png');
-  const json=JSON.stringify({format:'Khop2D',version:1,project:S,assets});
+  const version=S.clips.some(c=>c.kind==='pose'||c.tracks)?2:1;
+  const json=JSON.stringify({format:'Khop2D',version,project:S,assets});
   download(new Blob([json],{type:'application/json'}),slug(S.name)+'.khop');
   markDirty(false);toast('Đã tạo tệp dự án .khop gồm hình và chuyển động.');
 }
@@ -1560,7 +1894,7 @@ function validateParts(parts,validImage){
   }
 }
 function validateProject(saved){
-  checkOk(saved?.format==='Khop2D'&&saved?.version===1,'Tệp không đúng định dạng Khớp 2D phiên bản 1.');
+  checkOk(saved?.format==='Khop2D'&&[1,2].includes(saved?.version),'Tệp không đúng định dạng dự án Khớp 2D.');
   const pr=saved.project;
   checkOk(pr&&Number.isInteger(pr.size)&&pr.size>=16&&pr.size<=512);
   pr.name=plainLabel(pr.name,'Nhân vật');
@@ -1572,11 +1906,12 @@ function validateProject(saved){
   checkOk(new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
   validateParts(pr.parts,id=>id.startsWith('image-')?safeId(id)&&Object.hasOwn(saved.assets,id):ART.has(id));
   for(const c of pr.clips){
-    checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import'].includes(c.kind));
+    checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import','pose'].includes(c.kind));
     c.name=plainLabel(c.name);
     check(c,['fps'],1,60);check(c,['frames'],2,240);check(c,['start','end'],0,1);
     checkOk(c.end>c.start&&Number.isInteger(c.frames)&&Number.isInteger(c.fps));
     if(c.yaw!=null)check(c,['yaw'],-360,360);
+    validateTracks(c);
     if(c.kind==='import')checkOk(Array.isArray(c.samples)&&c.samples.length>=2&&c.samples.length<=800&&c.samples.every(a=>Array.isArray(a)&&a.length===JOINTS.length*3&&a.every(x=>validNumber(x,-1e6,1e6))));
     if(c.edits)for(const [i,mods] of Object.entries(c.edits)){
       checkOk(/^\d+$/.test(i)&&Number(i)<c.frames);
@@ -1639,6 +1974,7 @@ async function replacePart(file,id){
 }
 function setFrames(c,value){
   const n=clamp(Math.round(value||c.frames),2,240);
+  if(c.tracks)c.tracks=resizeTracks(c.tracks,c.frames,n);
   if(c.edits){
     const adjusted={};
     for(const [k,mods] of Object.entries(c.edits)){
@@ -1653,6 +1989,14 @@ function setFrames(c,value){
 // icons
 // Compact line icons drawn in a 24-unit grid.
 const lines={
+  sheet:'M4 3h6v6H4zM14 3h6v6h-6zM4 13h6v7H4zM13 20l1-4 6-6 2 2-6 6z',
+  keys:'M2 5h5m8 0h7M7 5l4-4 4 4-4 4zM2 13h11m8 0h1m-9 0 4-4 4 4-4 4zM2 20h2m7 0h11M4 20l3.5-3.5L11 20l-3.5 3.5z',
+  diamond:'M12 3l9 9-9 9-9-9z',
+  pipette:'M16 3l5 5M14 5l5 5M4 20l1-5L16 4l4 4L9 19z',
+  fill:'M3 13l9-9 8 8-9 9zM5 2l9 9M18 19l2-3 2 3a2 2 0 0 1-4 0M4 13h14',
+  erase:'M3 14 14 3l7 7-10 10H8zm5-5 7 7M10 20h11',
+  paste:'M8 5H4v16h16V5h-4M8 3h8v4H8zM8 12h8M8 16h5',
+  move:'M12 2v20M2 12h20M9 5l3-3 3 3M9 19l3 3 3-3M5 9l-3 3 3 3M19 9l3 3-3 3',
   undo:'M9 5 3 11l6 6 M4 11h10a6 6 0 0 1 6 6v2',
   redo:'m15 5 6 6-6 6 M20 11H10a6 6 0 0 0-6 6v2',
   help:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M9 9a3 3 0 1 1 4 2.83c-1 .45-1 1-1 2 M12 17h.01',
@@ -1900,7 +2244,7 @@ function refreshStrip(){
     const ctx=canvas.getContext('2d');const plan=renderPlan(sub,clip,i);
     if(plan.layers.length)ctx.putImageData(renderImage(plan),0,0);
     else drawWire(canvas,plan.raw,S.camera.yaw);
-    button.classList.toggle('edited',!!clip.edits?.[i]);
+    button.classList.toggle('edited',!!clip.edits?.[i]||Object.values(clip.tracks||{}).some(row=>row.some(key=>key.frame===i)));
   }
   syncFrameBar();
 }
@@ -2005,10 +2349,11 @@ function tick(time){
 }
 
 // dialogs
-let modalAccept=null,modalClean=null,modalBusy=false;
+let modalAccept=null,modalClean=null,modalBusy=false,modalKeys=null,modalDirty=false;
 function closeModal(){
   $('modal').close();$('modal').replaceChildren();modalAccept=null;activeModalTick=null;
-  modalClean?.();modalClean=null;modalBusy=false;
+  modalClean?.();modalClean=null;modalBusy=false;modalKeys=null;modalDirty=false;
+  $('modal').className='';
 }
 function modal(title,body,acceptText='',accept=null,width=470){
   if($('modal').open)closeModal();
@@ -2026,6 +2371,7 @@ async function acceptModal(){
     const result=await accept();
     if(result!==false&&accept===modalAccept)closeModal();
     if(typeof result==='string')toast(result);
+    return result!==false;
   }catch(err){reportError(err)}
   finally{modalBusy=false;if(button)button.disabled=false}
 }
@@ -2130,14 +2476,15 @@ async function batchDialog(files){
 function clipDialog(){
   const c=current(),external=c.kind==='import';
   modal('Chỉnh động tác',textField('clipName','Tên',c.name)+numberField('clipFrames','Số khung',c.frames,2,240)+numberField('clipRate','Khung / giây',c.fps,1,60)+
-    numberField('trimStart','Bắt đầu (%)',Math.round(c.start*100),0,99)+numberField('trimEnd','Kết thúc (%)',Math.round(c.end*100),1,100)+
+    (c.kind==='pose'?'':numberField('trimStart','Bắt đầu (%)',Math.round(c.start*100),0,99)+numberField('trimEnd','Kết thúc (%)',Math.round(c.end*100),1,100))+
     numberField('clipAngle','Góc cộng thêm',c.yaw||0,-180,180)+checkField('reverse','Phát ngược',c.reverse)+
     (external?checkField('stationary','Chạy tại chỗ',c.stationary)+checkField('cyclic','Bỏ khung cuối bị lặp',c.cyclic):'')+
     '<div class="row" style="margin-top:16px">'+btn('cloneClip','Nhân đôi','copy')+(S.clips.length>1?btn('removeClip','Gỡ động tác','trash','danger'):'')+'</div>'+
     '<p class="message">Khi đổi số khung, những khung bạn đã sửa được chuyển theo tỷ lệ thời gian. Giảm số khung có thể làm hai tư thế trùng nhau.</p>','Áp dụng',()=>{
-      const frames=numeric('clipFrames'),fps=numeric('clipRate'),start=numeric('trimStart')/100,end=numeric('trimEnd')/100,yaw=numeric('clipAngle');
+      const frames=numeric('clipFrames'),fps=numeric('clipRate'),start=c.kind==='pose'?0:numeric('trimStart')/100,end=c.kind==='pose'?1:numeric('trimEnd')/100,yaw=numeric('clipAngle');
       checkOk(start<end,'Thời điểm kết thúc phải sau thời điểm bắt đầu.');
       change(()=>{
+        if(!!c.reverse!==$('reverse').checked)reverseCorrections(c);
         c.name=plainLabel($('clipName').value,c.name);c.start=start;c.end=end;c.fps=fps;c.reverse=$('reverse').checked;c.yaw=yaw;
         if(external){c.stationary=$('stationary').checked;c.cyclic=$('cyclic').checked}
         setFrames(c,frames);
@@ -2386,6 +2733,833 @@ function paintDialog(){
   requestAnimationFrame(layout);
 }
 
+// studio
+// Both workspaces edit a draft. The main project gets one undo step on Apply.
+function toolButton(id,label,glyph,caption='',cls=''){
+  return '<button id="'+id+'" type="button" class="'+(caption?'toolLabel':'icon')+' '+cls+'" title="'+escapeHTML(label)+'" aria-label="'+escapeHTML(label)+'">'+icon(glyph,16)+caption+'</button>';
+}
+function toggleTool(el,on){
+  el.classList.toggle('active',!!on);
+  el.setAttribute('aria-pressed',!!on);
+}
+function studioDialog(kind,title,html,applyLabel,apply,hint){
+  modal(title,html,applyLabel,apply,1470);
+  const box=$('modal');box.className='studio '+kind;
+  const footer=box.querySelector('.modalFoot');
+  footer.insertAdjacentHTML('afterbegin','<small id="studioHint">'+hint+'</small><span class="flex"></span>');
+  const bar=box.querySelector('.modalHead');
+  bar.insertAdjacentHTML('beforeend','<span class="historyPair">'+
+    toolButton('studioUndo','Hoàn tác (Ctrl + Z)','undo')+toolButton('studioRedo','Làm lại (Ctrl + Y)','redo')+'</span>');
+  bar.insertBefore(bar.lastElementChild,bar.querySelector('.flex'));
+  $('studioUndo').disabled=$('studioRedo').disabled=true;
+  $('acceptModal').disabled=true;
+}
+function studioHistory(restore){
+  const past=[],future=[];
+  let budget=0;
+  function sync(){
+    $('studioUndo').disabled=!past.length;$('studioRedo').disabled=!future.length;
+    modalDirty=past.length>0||truncated;
+    $('acceptModal').disabled=!modalDirty;
+    $('modalMessage').hidden=true;
+  }
+  function record(before,after,weight=1){
+    past.push({before,after,weight});budget+=weight;future.length=0;
+    while(past.length>1&&(past.length>80||budget>24000000)){
+      budget-=past.shift().weight;truncated=true;
+    }
+    sync();
+  }
+  let truncated=false;
+  function travel(from,to,forward){
+    if(!from.length)return;
+    const item=from.pop();to.push(item);
+    budget+=(forward?1:-1)*item.weight;restore(forward?item.after:item.before);sync();
+  }
+  $('studioUndo').onclick=()=>travel(past,future,false);
+  $('studioRedo').onclick=()=>travel(future,past,true);
+  return record;
+}
+function studioShortcut(e,key,ctrl){
+  const editing=['TEXTAREA','SELECT','INPUT'].includes(e.target.tagName)&&e.target.type!=='range';
+  if(ctrl&&key==='s'){
+    e.preventDefault();
+    if(e.target.tagName==='INPUT')e.target.blur();
+    if(!$('acceptModal').disabled)acceptModal().then(applied=>{if(applied)saveProject()});
+    else if(!modalDirty)saveProject();
+    return true;
+  }
+  if(editing)return true;
+  if(ctrl&&(key==='z'||key==='y')){
+    e.preventDefault();$(key==='y'||e.shiftKey?'studioRedo':'studioUndo').click();return true;
+  }
+  return false;
+}
+function transportBar(){
+  return '<div class="transport">'+toolButton('studioPrev','Khung trước (←)','prev')+
+    toolButton('studioPlay','Phát hoặc dừng (Space)','play','','play')+
+    toolButton('studioNext','Khung sau (→)','next')+'<span id="studioFrame" class="number"></span>'+
+    '<input id="studioSeek" type="range" min="0" step="1" aria-label="Chọn khung"></div>';
+}
+function player(startClip,initial,autoplay,render){
+  let clip=startClip,frame=clamp(initial,0,clip.frames-1),playing=autoplay,last=0,carry=0;
+  const slider=$('studioSeek');
+  function update(){
+    slider.max=clip.frames-1;slider.value=frame;rangeFill(slider);
+    badge('studioFrame',(frame+1)+' / '+clip.frames);
+    render(frame);
+  }
+  function setPlay(on){
+    playing=on;last=performance.now();carry=0;
+    $('studioPlay').innerHTML=icon(on?'pause':'play',15);
+    $('studioPlay').setAttribute('aria-label',on?'Tạm dừng':'Phát');
+    $('studioPlay').title=(on?'Tạm dừng':'Phát')+' (Space)';
+  }
+  function seek(to,pause=true){
+    if(pause)setPlay(false);
+    frame=clamp(to|0,0,clip.frames-1);update();
+  }
+  function switchClip(next,at=0){clip=next;seek(at,false);last=performance.now();carry=0}
+  slider.oninput=()=>seek(+slider.value);
+  slider.onpointerdown=()=>setPlay(false);
+  $('studioPrev').onclick=()=>seek(mod(frame-1,clip.frames));
+  $('studioNext').onclick=()=>seek(mod(frame+1,clip.frames));
+  $('studioPlay').onclick=()=>{setPlay(!playing);update()};
+  activeModalTick=time=>{
+    if(!playing||document.hidden)return;
+    carry+=clamp(time-last,0,240)*clip.fps/1000;last=time;
+    if(carry>=1){
+      const steps=Math.floor(carry);carry-=steps;
+      frame=(frame+steps)%clip.frames;update();
+    }
+  };
+  setPlay(playing);
+  return {get frame(){return frame},get playing(){return playing},setPlay,seek,switchClip,update};
+}
+function playbackKeys(e,key){
+  const id=({' ':'studioPlay',arrowleft:'studioPrev',arrowright:'studioNext'})[key];
+  if(!id)return false;
+  e.preventDefault();$(id).click();return true;
+}
+function previewPixels(canvas,plan){
+  if(canvas.width!==plan.size)canvas.width=canvas.height=plan.size;
+  canvas.getContext('2d').putImageData(renderImage(plan),0,0);
+}
+function pixelHex(c){
+  return '#'+[c&255,(c>>8)&255,(c>>16)&255].map(n=>n.toString(16).padStart(2,'0')).join('');
+}
+function hexPixel(col){
+  return (parseInt(col.slice(1,3),16)|parseInt(col.slice(3,5),16)<<8|parseInt(col.slice(5),16)<<16|0xff000000)>>>0;
+}
+
+// sheet
+// One PNG with fixed, non-overlapping paint areas. Captions, guides and the
+// checkerboard are HTML overlays and never become part of the artwork.
+function paintLayout(parts){
+  const stock=kit('ember'),cells=[],rows=[];
+  const defaults=parts.length>=5&&parts.slice(0,5).every((p,i)=>p.id===stock[i].id);
+  let y=0,width=0;
+  for(let i=0;i<parts.length;){
+    const first=i===0&&defaults,count=first?5:6;
+    const row=parts.slice(i,i+count).map((p,j)=>{
+      const art=ART.get(p.asset),reference=art||ART.get(stock.find(v=>v.bone===p.bone)?.asset);
+      return {i:i+j,p,art,w0:reference?.w||24,h0:reference?.h||24};
+    });
+    // Both starter outfits share the same layout. Align the weapons at
+    // their grips, so a short axe and a long sword can share one slot.
+    const h=Math.max(first?31:21,...row.map(c=>c.h0));
+    let x=0;
+    for(const c of row){
+      // Widen only the affected item in mixed-resolution sets.
+      const cw=Math.max(first?29:24,c.w0);
+      const top=c.p.id==='weaponR'?h-c.h0:Math.floor((h-c.h0)/2);
+      Object.assign(c,{x:x+1,y:y+5,w:cw,h,left:Math.floor((cw-c.w0)/2),top});
+      cells.push(c);x+=cw+2;
+    }
+    rows.push({row,width:x});width=Math.max(width,x);
+    y+=h+7;i+=row.length;
+  }
+  for(const row of rows)for(const c of row.row)c.x+=Math.floor((width-row.width)/2);
+  return {width,height:y,cells};
+}
+function sheetDialog(){
+  const {width,height,cells}=paintLayout(S.parts);
+  checkOk(width*height<=16000000&&Math.max(width,height)<=8192,'Bảng vượt 16 triệu điểm ảnh hoặc 8192 px một cạnh. Hãy dùng Vẽ cho từng mảnh lớn.');
+  const tools=[['draw','Vẽ','edit','B'],['erase','Tẩy','erase','E'],['fill','Tô vùng','fill','G'],['sample','Hút màu','pipette','I']];
+  const picker=tools.map(([id,text,glyph,key])=>'<button data-sheet-tool="'+id+'" title="'+text+' ('+key+')" aria-label="'+text+'">'+icon(glyph,16)+'<span>'+text+'</span></button>').join('');
+  const html='<div class="sheetStudio"><section class="sheetEditor"><div class="sheetTools row">'+picker+
+    '<span class="vline"></span><select id="sheetSize" aria-label="Cỡ bút">'+options({1:'1 px',2:'2 px',3:'3 px',5:'5 px',8:'8 px'},1)+'</select>'+
+    '<span class="flex"></span>'+toolButton('sheetPins','Hiện mốc gắn A và B','bones','Mốc')+
+    toolButton('sheetGrid','Hiện lưới điểm ảnh','grid')+'</div>'+
+    '<div id="atlasWindow"><div id="atlasBoard"><div id="sheetBacking"></div><canvas id="sheetPad"></canvas><div id="sheetOverlay"></div><i id="brushMark" hidden></i></div></div>'+
+    '<div class="sheetInfo row"><b id="sheetName"></b><span class="number" id="sheetPixel"></span><span class="flex"></span>'+
+    toolButton('atlasOut','Thu nhỏ','minus')+'<button id="atlasFit" title="Vừa cửa sổ">Vừa</button>'+toolButton('atlasIn','Phóng to','plus')+
+    '<span class="vline"></span>'+toolButton('sheetRead','Nạp lại bảng PNG cùng kích thước','open','Nạp PNG')+
+    toolButton('sheetSave','Tải bảng gốc dạng PNG','download','Tải PNG')+'<input type="file" id="sheetFile" accept=".png" hidden></div></section>'+
+    '<section class="sheetMonitor"><div class="row"><h3>Xem trực tiếp</h3><span class="flex"></span>'+
+    '<select aria-label="Chọn động tác" id="sheetClip">'+options(Object.fromEntries(S.clips.map(c=>[c.id,c.name])),S.active)+'</select></div>'+
+    '<div class="sheetStage"><canvas id="sheetPreview"></canvas><canvas id="sheetSource" width="176" height="174"></canvas></div>'+
+    transportBar()+'<div class="sheetColorRow row"><label for="sheetColor">Màu bút</label><input type="color" value="#ff7150" id="sheetColor">'+
+    '<span class="number" id="sheetHex">#FF7150</span><span class="flex"></span><small id="sheetChanges"></small></div>'+
+    '<div id="sheetSwatches"></div></section></div>';
+  studioDialog('atlasStudio','Bảng vẽ · '+cells.length+' bộ phận',html,'Dùng bộ hình',apply,
+    'Chuột phải để tẩy · Alt để lấy màu · Lăn chuột để phóng · Giữ chuột giữa để di chuyển');
+  const draft={...S,parts:S.parts.map(p=>({...p}))},pad=$('sheetPad'),overlay=$('sheetOverlay'),board=$('atlasBoard'),area=$('atlasWindow');
+  const ctx=pad.getContext('2d',{willReadFrequently:true});
+  pad.width=width;pad.height=height;
+  let clip=current(),active=cells.find(c=>c.p.id===V.selected)||cells[0],mode='draw',stroke=null,pan=null,grid=false,pins=false;
+  let zoom=1,pixel=1,busy=false;
+  const touched=new Set(),colors=new Set();
+  for(const cell of cells){
+    const {p,w,h,x,y,left,top,art}=cell;
+    cell.id='draft-'+uid();
+    cell.data=new Uint32Array(w*h);
+    if(art){
+      for(let r=0;r<art.h;r++)cell.data.set(art.pixels.subarray(r*art.w,(r+1)*art.w),(r+top)*w+left);
+      for(const color of art.pixels){
+        if((color>>>24)&&colors.size<25)colors.add(pixelHex(color));
+        if(colors.size>=25)break;
+      }
+    }
+    cell.original=cell.data.slice();
+    const label=p.name.replace(/ phải$/,' P').replace(/ trái$/,' T');
+    const node=document.createElement('div');node.className='sheetCell';node.dataset.sheetPart=p.id;
+    node.title=p.name;node.innerHTML='<span>'+escapeHTML(label)+'</span><i class="pixelNet"></i><div class="sheetGuides"></div>';
+    overlay.appendChild(node);cell.node=node;
+    cell.background=document.createElement('i');$('sheetBacking').appendChild(cell.background);
+    for(const pt of ['a','b']){
+      const mark=document.createElement('b');mark.className='pin'+(pt==='b'?' end':'');mark.textContent=pt.toUpperCase();
+      mark.style.left=100*(p[pt+'x']+left)/w+'%';mark.style.top=100*(p[pt+'y']+top)/h+'%';
+      node.lastChild.appendChild(mark);
+    }
+    writeCell(cell);
+  }
+  const preview=player(clip,V.frame,true,frame=>{
+    const plan=renderPlan(draft,clip,frame);
+    previewPixels($('sheetPreview'),plan);
+    drawWire($('sheetSource'),plan.raw,S.camera.yaw*.55+12);
+  });
+  const record=studioHistory(state=>{
+    for(const [index,pixels] of state){cells[index].data=pixels.slice();publish(cells[index],false)}
+    focusCell(cells[state[0][0]]);preview.update();
+  });
+  function focusCell(cell){
+    if(!cell)return;
+    active.node?.classList.remove('focus');active=cell;cell.node.classList.add('focus');
+    badge('sheetName',cell.p.name+(cell.p.hidden?' · đang ẩn':''));
+    badge('sheetPixel',cell.w+' × '+cell.h+' px');
+  }
+  function writeCell(c){
+    ctx.putImageData(new ImageData(new Uint8ClampedArray(c.data.buffer),c.w,c.h),c.x,c.y);
+  }
+  function publish(c,draw=true){
+    writeCell(c);
+    const changed=c.data.some((v,i)=>v!==c.original[i]);
+    c.node.classList.toggle('changed',changed);
+    if(changed){
+      touched.add(c);
+      const next={...c.p,asset:c.id,ax:c.p.ax+c.left,bx:c.p.bx+c.left,ay:c.p.ay+c.top,by:c.p.by+c.top};
+      ART.set(c.id,{id:c.id,w:c.w,h:c.h,pixels:c.data,box:[0,0,c.w,c.h]});
+      draft.parts[c.i]=next;
+    }else{
+      touched.delete(c);draft.parts[c.i]={...c.p};
+    }
+    badge('sheetChanges',touched.size?'Đã sửa '+touched.size+' mảnh':'');
+    if(draw)preview.update();
+  }
+  function commit(before){
+    const changed=before.filter(([i,data])=>cells[i].data.some((v,n)=>v!==data[n]));
+    if(!changed.length)return;
+    const after=changed.map(([i])=>[i,cells[i].data.slice()]);
+    record(changed,after,changed.reduce((n,item)=>n+item[1].length*2,0));
+  }
+  function apply(){
+    if(busy)return false;
+    finish();
+    if(!touched.size)return;
+    const next=S.parts.slice();
+    let total=0;
+    for(const c of cells){
+      if(!touched.has(c)){if(c.art)total+=c.art.w*c.art.h;continue}
+      const p={...c.p};
+      if(!c.data.some(v=>v>>>24)){p.asset=null;next[c.i]=p;continue}
+      // Retain the original size when a repaint stays within the original
+      // rectangle. Expand and shift both pins together for new silhouettes.
+      const growth=c.data.some((v,i)=>v>>>24&&(i%c.w<c.left||i%c.w>=c.left+c.w0||Math.floor(i/c.w)<c.top||Math.floor(i/c.w)>=c.top+c.h0));
+      const w=growth?c.w:c.w0,h=growth?c.h:c.h0;
+      checkOk(w<=4096&&h<=4096&&w*h<=4194304,'Mảnh sau khi vẽ vượt giới hạn kích thước.');
+      const canvas=newCanvas(w,h);
+      canvas.getContext('2d',{willReadFrequently:true}).drawImage(pad,c.x+(growth?0:c.left),c.y+(growth?0:c.top),w,h,0,0,w,h);
+      total+=w*h;
+      if(growth){p.ax+=c.left;p.bx+=c.left;p.ay+=c.top;p.by+=c.top}
+      p.asset=makeArt('image-'+uid(),canvas).id;next[c.i]=p;
+    }
+    checkOk(total<=24000000,'Tổng số điểm ảnh vượt giới hạn của dự án.');
+    change(()=>{
+      S.parts=next;V.selected=active.p.id;V.tab='part';V.editPose=false;
+      if(!cells.some(c=>c.art)){V.bones=false;S.camera=fitAll(S,S.clips)}
+    });
+    return 'Đã cập nhật '+touched.size+' mảnh trên '+S.clips.length+' động tác.';
+  }
+  function layout(){
+    const fit=Math.min((area.clientWidth-24)/width,(area.clientHeight-22)/height);
+    pixel=clamp(fit*zoom,.05,72);
+    board.style.width=width*pixel+'px';board.style.height=height*pixel+'px';
+    board.style.setProperty('--pitch',pixel+'px');
+    board.style.setProperty('--tileLabel',clamp(pixel*3,9,12)+'px');
+    board.classList.toggle('withGrid',grid&&pixel>=4);
+    board.classList.toggle('withPins',pins);
+    board.classList.toggle('tinyTiles',pixel<2.6);
+    for(const c of cells){
+      Object.assign(c.node.style,{left:c.x*pixel+'px',top:c.y*pixel+'px',width:c.w*pixel+'px',height:c.h*pixel+'px'});
+      c.background.style.cssText=c.node.style.cssText;
+    }
+    badge('atlasFit',Math.round(zoom*100)+'%');
+  }
+  function zoomAt(factor,clientX,clientY){
+    const old=board.getBoundingClientRect();
+    const center=area.getBoundingClientRect();
+    const x=clientX??(center.left+center.width/2),y=clientY??(center.top+center.height/2);
+    const u=(x-old.left)/old.width,v=(y-old.top)/old.height;
+    zoom=clamp(zoom*factor,.6,96);layout();
+    const after=board.getBoundingClientRect();
+    area.scrollLeft+=after.left+u*after.width-x;area.scrollTop+=after.top+v*after.height-y;
+  }
+  function setMode(value){
+    mode=value;
+    for(const el of $$('[data-sheet-tool]'))toggleTool(el,el.dataset.sheetTool===mode);
+  }
+  function setColor(hex){
+    $('sheetColor').value=hex;badge('sheetHex',hex.toUpperCase());
+    for(const el of $$('#sheetSwatches button'))el.classList.toggle('chosen',el.title===hex);
+    if(mode==='sample'||mode==='erase')setMode('draw');
+  }
+  function point(e){
+    const b=pad.getBoundingClientRect();
+    return [Math.floor((e.clientX-b.left)*width/b.width),Math.floor((e.clientY-b.top)*height/b.height)];
+  }
+  function cellAt(x,y){return cells.find(c=>x>=c.x&&x<c.x+c.w&&y>=c.y&&y<c.y+c.h)}
+  function marker(c,x,y){
+    const el=$('brushMark'),n=+$('sheetSize').value;
+    el.hidden=!c;if(!c)return;
+    const x1=Math.max(c.x,x-Math.floor(n/2)),y1=Math.max(c.y,y-Math.floor(n/2));
+    const x2=Math.min(c.x+c.w,x+Math.ceil(n/2)),y2=Math.min(c.y+c.h,y+Math.ceil(n/2));
+    Object.assign(el.style,{left:x1*pixel+'px',top:y1*pixel+'px',width:(x2-x1)*pixel+'px',height:(y2-y1)*pixel+'px'});
+  }
+  function fill(c,x,y,color){
+    const data=c.data,w=c.w,i=y*w+x,previous=data[i];
+    if(previous===color)return;
+    const stack=[i];data[i]=color;
+    function add(i){if(data[i]===previous){data[i]=color;stack.push(i)}}
+    while(stack.length){
+      const n=stack.pop();
+      if(n%w)add(n-1);if(n%w<w-1)add(n+1);
+      if(n>=w)add(n-w);if(n+w<data.length)add(n+w);
+    }
+  }
+  function draw(x,y){
+    const {c,n,color}=stroke;
+    if(cellAt(x,y)!==c){stroke.prev=null;return}
+    const [u,v]=stroke.prev||[x,y],steps=Math.max(1,Math.abs(u-x),Math.abs(v-y));
+    for(let j=0;j<=steps;j++){
+      const a=Math.round(mix(u,x,j/steps))-c.x-Math.floor(n/2);
+      const b=Math.round(mix(v,y,j/steps))-c.y-Math.floor(n/2);
+      for(let k=Math.max(0,b);k<Math.min(c.h,b+n);k++){
+        c.data.fill(color,k*c.w+Math.max(0,a),k*c.w+Math.min(c.w,a+n));
+      }
+    }
+    stroke.prev=[x,y];publish(c);
+  }
+  function finish(){
+    if(stroke)commit([[stroke.c.i,stroke.before]]);
+    stroke=null;pan=null;
+  }
+  pad.oncontextmenu=e=>e.preventDefault();
+  pad.onpointerdown=e=>{
+    e.preventDefault();if(busy||stroke||pan)return;
+    if(e.button===1||e.shiftKey){
+      pan=[area.scrollLeft,area.scrollTop,e.clientX,e.clientY];pad.setPointerCapture(e.pointerId);return;
+    }
+    const [x,y]=point(e),c=cellAt(x,y);if(!c)return;
+    focusCell(c);
+    const i=(y-c.y)*c.w+x-c.x;
+    if((mode==='sample'||e.altKey)&&e.button!==2){if(c.data[i]>>>24)setColor(pixelHex(c.data[i]));return}
+    const before=c.data.slice(),color=mode==='erase'||e.button===2?0:hexPixel($('sheetColor').value);
+    if(mode==='fill'&&e.button!==2){
+      fill(c,x-c.x,y-c.y,color);publish(c);commit([[c.i,before]]);return;
+    }
+    pad.setPointerCapture(e.pointerId);
+    stroke={c,n:+$('sheetSize').value,color,before};draw(x,y);
+  };
+  pad.onpointermove=e=>{
+    if(pan){area.scrollLeft=pan[0]+pan[2]-e.clientX;area.scrollTop=pan[1]+pan[3]-e.clientY;return}
+    const [x,y]=point(e),c=cellAt(x,y);marker(c,x,y);
+    if(stroke)draw(x,y);
+  };
+  pad.onpointerleave=()=>$('brushMark').hidden=true;
+  pad.onpointerup=pad.onpointercancel=pad.onlostpointercapture=finish;
+  area.addEventListener('wheel',e=>{
+    e.preventDefault();if(!stroke&&!pan)zoomAt(e.deltaY<0?1.28:1/1.28,e.clientX,e.clientY);
+  },{passive:false});
+  $('atlasIn').onclick=()=>zoomAt(1.4);$('atlasOut').onclick=()=>zoomAt(1/1.4);
+  $('atlasFit').onclick=()=>{zoom=1;layout();area.scrollLeft=area.scrollTop=0};
+  $('sheetGrid').onclick=()=>{grid=!grid;toggleTool($('sheetGrid'),grid);layout()};
+  $('sheetPins').onclick=()=>{pins=!pins;toggleTool($('sheetPins'),pins);layout()};
+  $('sheetClip').onchange=()=>{clip=S.clips.find(c=>c.id===$('sheetClip').value);preview.switchClip(clip)};
+  $('sheetColor').oninput=()=>setColor($('sheetColor').value);
+  for(const el of $$('[data-sheet-tool]'))el.onclick=()=>setMode(el.dataset.sheetTool);
+  for(const hex of ['#f7f5ed','#1b142a','#ff7150','#ffc961','#7bf0c6','#75b9ff','#b288fa','#f57bb9'])colors.add(hex);
+  for(const hex of colors){
+    const btn=document.createElement('button');btn.title=hex;btn.style.backgroundColor=hex;btn.setAttribute('aria-label','Màu '+hex);
+    btn.onclick=()=>setColor(hex);$('sheetSwatches').append(btn);
+  }
+  $('sheetSave').onclick=guarded(async()=>download(await canvasBlob(pad),slug(S.name)+'_parts_'+width+'x'+height+'.png'));
+  $('sheetRead').onclick=()=>$('sheetFile').click();
+  $('sheetFile').onchange=guarded(async e=>{
+    const file=e.target.files[0];e.target.value='';if(!file)return;
+    checkOk(file.size<=64000000,'Ảnh bảng cần nhỏ hơn 64 MB.');
+    let bmp;busy=true;
+    try{
+      bmp=await createImageBitmap(file);
+      if(!pad.isConnected)return;
+      checkOk(bmp.width===width&&bmp.height===height,'Bảng hiện tại cần ảnh '+width+' × '+height+' px. Bấm Tải PNG để lấy đúng mẫu.');
+      const tmp=newCanvas(width,height).getContext('2d',{willReadFrequently:true});tmp.drawImage(bmp,0,0);
+      const before=[];
+      for(const c of cells){
+        const data=new Uint32Array(tmp.getImageData(c.x,c.y,c.w,c.h).data.buffer);
+        if(!data.some((p,i)=>p!==c.data[i]))continue;
+        before.push([c.i,c.data]);c.data=data;publish(c,false);
+      }
+      if(before.length){commit(before);focusCell(cells[before[0][0]]);preview.update()}
+      else toast('Bảng vừa nạp trùng với các mảnh đang vẽ.');
+    }finally{bmp?.close();busy=false}
+  });
+  modalKeys=(e,key,ctrl)=>{
+    if(stroke||pan){if(ctrl)e.preventDefault();return}
+    if(studioShortcut(e,key,ctrl)||playbackKeys(e,key))return;
+    const tool=tools.find(row=>row[3].toLowerCase()===key);
+    if(tool&&!ctrl&&!e.altKey){e.preventDefault();setMode(tool[0])}
+  };
+  const observer=new ResizeObserver(layout);observer.observe(area);
+  modalClean=()=>{observer.disconnect();for(const c of cells)ART.delete(c.id);collectImages()};
+  setMode('draw');setColor('#ff7150');focusCell(active);layout();preview.update();
+}
+
+// dopesheet
+// The timeline works on the selected clip only. Imported samples and the
+// underlying procedural motion remain immutable when adding or moving keys.
+function newMotionDialog(){
+  checkOk(S.clips.length<70,'Mỗi dự án có thể lưu tối đa 70 động tác.');
+  const src=current(),frame=V.frame,pose=poseAt(src,frame,S);
+  modal('Tạo động tác từ tư thế này',
+    '<div class="newMotion"><canvas id="motionStill"></canvas><div>'+textField('actionName','Tên','Động tác mới')+
+    numberField('actionLength','Số khung',16,2,240)+numberField('actionRate','Khung / giây',12,1,60)+'</div></div>'+
+    '<p class="message">Dùng khung '+(frame+1)+' của '+escapeHTML(src.name)+' làm tư thế ban đầu. Đặt mốc cho các xương rồi bấm Tạo động tác để thêm vào dự án.</p>',
+    'Đặt mốc xương',()=>{
+      const clip={kind:'pose',id:uid(),name:plainLabel($('actionName').value,'Động tác mới'),
+        fixedPose:pose,fixedShape:{...S.shape},frames:numeric('actionLength'),fps:numeric('actionRate'),start:0,end:1,yaw:src.yaw||0};
+      tracksDialog(clip);
+    },565);
+  previewPixels($('motionStill'),renderPlan(S,src,frame));$('actionName').select();
+}
+function tracksDialog(created=null){
+  const clip={...(created||current())},start=created?0:V.frame;
+  clip.tracks=structuredClone(clip.tracks||{});
+  clip.trackView=clip.trackView||trackViewOf(S,clip);
+  clip.wrapTracks=!!clip.wrapTracks;
+  clip.edits=structuredClone(clip.edits||{});
+  let id=selected().bone;
+  const project={...S,camera:{...S.camera},clips:created?[...S.clips,clip]:S.clips.map(c=>c.id===clip.id?clip:c)};
+  const base={...clip,tracks:null,edits:null};
+  const param=i=>'<div class="axis"><label for="keyValue'+i+'"></label><input type="range" id="keySlide'+i+'">'+
+    '<input type="number" id="keyValue'+i+'"></div>';
+  const markup='<div class="trackStudio"><div class="trackTop">'+
+    '<section class="motionSource"><div class="row"><h3>Tư thế gốc</h3><span class="flex"></span><small class="badge">'+clip.fps+' fps</small></div>'+
+    '<canvas id="keySource" width="332" height="296"></canvas>'+
+    '<div class="row">'+toolButton('keyShowBones','Hiện hoặc ẩn bộ xương (X)','bones','Xương')+
+    toolButton('keyShowGhost','So với hình gốc (O)','onion','Bóng gốc')+'</div>'+
+    '<small id="viewLabel"></small></section>'+
+    '<section class="poseArea"><div class="poseBoard"><canvas id="keyPixels"></canvas><canvas tabindex="0" id="keyOverlay" aria-label="Chọn và kéo xương để đặt mốc"></canvas></div>'+
+    '<span id="poseBadge"></span>'+toolButton('poseFit','Căn lại khung của dự án cho mọi động tác','fit','Căn khung')+
+    '<div id="poseTip"></div></section>'+
+    '<section class="trackInspector"><div class="row"><h3 id="trackTitle"></h3><span class="flex"></span><span id="trackBadge"></span></div>'+
+    '<div class="axes">'+[0,1,2].map(param).join('')+'</div>'+
+    '<label class="curveControl"><span>Đến mốc sau</span><select id="keyCurve">'+options(CURVES,'smooth')+'</select></label>'+
+    '<div class="keyActions">'+toolButton('keyAdd','Ghi mốc tại khung này (K)','diamond','Đặt mốc','tint')+
+    toolButton('keyZero','Đưa xương về tư thế gốc tại khung này','reset','Về gốc','secondary')+
+    toolButton('keyDelete','Xóa mốc đang chọn (Delete)','trash','','danger')+'</div>'+
+    '<div class="keyActions">'+toolButton('keyCopy','Sao chép mốc của xương đang chọn (Ctrl + C)','copy','Chép mốc')+
+    toolButton('keyPaste','Dán mốc đã chép (Ctrl + V)','paste','Dán mốc')+
+    toolButton('resetRow','Xóa tất cả mốc của xương này, có thể hoàn tác','reset')+'</div>'+
+    '<button id="clearExact" hidden title="Bỏ các hiệu chỉnh riêng của khung này">Bỏ sửa riêng ở khung này</button>'+
+    '</section></div>'+
+    '<div class="trackToolbox">'+transportBar()+
+    '<div class="keyNav">'+toolButton('keyPrev','Về mốc trước ([)','prev')+'<span id="keyCount"></span>'+toolButton('keyNext','Tới mốc sau (])','next')+'</div>'+
+    checkField('keyWrap','Nối cuối với đầu',clip.wrapTracks)+'<span class="flex"></span>'+
+    '<div class="scaleKeys">'+toolButton('keysSmaller','Thu hẹp cột','minus')+toolButton('keysFit','Hiện cả động tác','fit')+toolButton('keysWider','Mở rộng cột','plus')+'</div></div>'+
+    '<div id="keyScroll" tabindex="0"><div id="keyTable"><div class="trackRuler" id="keyRuler"><div class="trackCaption">Xương <small>· '+clip.frames+' khung</small></div></div>'+
+    '<div id="keyRows"></div><div id="keyCursor"></div><div id="keyDragTo" hidden></div></div></div></div>';
+  studioDialog('keyStudio','Mốc xương · '+clip.name,markup,created?'Tạo động tác':'Áp dụng',apply,
+    'Chọn ô và kéo xương để đặt mốc · Nháy đúp để thêm · Kéo hình thoi để dời mốc · Chuột phải để xóa mốc');
+  const grid=$('keyScroll'),table=$('keyTable'),cv=$('keyOverlay'),ruler=$('keyRuler'),rows=$('keyRows');
+  const slider=i=>$('keySlide'+i),field=i=>$('keyValue'+i);
+  const isRoot=()=>id==='root';
+  const keys=()=>clip.tracks[id]||[];
+  const keyAt=(name,f)=>clip.tracks[name]?.find(k=>k.frame===f);
+  const valueAt=(f=clock.frame)=>readTrack(keys(),f,clip.frames,clip.wrapTracks);
+  const rowFor=name=>rows.querySelector('[data-track="'+name+'"]');
+  let copied=null,showBones=true,ghost=false,drag=null,scrub=null,inputStart=null,plan,step=0,lastFrame=-1,selectedRow,lastId,manualZoom=false;
+  const record=studioHistory(restore);
+  const clock=player(clip,start,false,render);
+  function state(){
+    return {id,frame:clock.frame,tracks:structuredClone(clip.tracks),wrap:clip.wrapTracks,
+      edits:structuredClone(clip.edits),camera:{...project.camera}};
+  }
+  function restore(s){
+    clip.tracks=structuredClone(s.tracks);clip.wrapTracks=s.wrap;clip.edits=structuredClone(s.edits);
+    project.camera={...s.camera};id=s.id;
+    buildRows();clock.seek(s.frame);revealRow();
+  }
+  function commit(before){
+    if(!before)return;
+    const after=state();if(JSON.stringify(before)!==JSON.stringify(after))record(before,after);
+  }
+  function apply(){
+    commitNumber();
+    const result={...clip};
+    if(!Object.keys(result.tracks).length){
+      delete result.tracks;delete result.trackView;delete result.wrapTracks;
+    }
+    if(!Object.keys(result.edits).length)delete result.edits;
+    change(()=>{
+      if(created)S.clips.push(result);else S.clips[S.clips.findIndex(c=>c.id===result.id)]=result;
+      S.camera={...project.camera};S.active=result.id;V.frame=clock.frame;V.editPose=false;setPlay(false);
+    });
+    const n=Object.values(clip.tracks).reduce((a,b)=>a+b.length,0);
+    return 'Đã lưu '+n+' mốc cho '+result.name+'.';
+  }
+  function refreshRow(name){
+    const row=rowFor(name),list=clip.tracks[name]||[];
+    row.querySelector('small').textContent=list.length||'';
+    const cells=row.children;
+    for(let i=0;i<clip.frames;i++){
+      const el=cells[i+1],key=keyAt(name,i);
+      el.classList.toggle('keyed',!!key);
+      el.classList.toggle('hold',key?.curve==='hold');
+      el.classList.toggle('linked',!key&&!!list.length&&(clip.wrapTracks||(i>list[0].frame&&i<list.at(-1).frame)));
+      el.title=TRACKS[name][0]+' · Khung '+(i+1)+(key?' · '+CURVES[key.curve]+' · Kéo để dời':' · Nháy đúp để đặt mốc');
+    }
+  }
+  function buildRows(){
+    rows.innerHTML=TRACK_IDS.map(name=>{
+      const info=TRACKS[name],side=name.endsWith('R')?'right':name.endsWith('L')?'left':'center';
+      return '<div class="trackLine '+side+'" data-track="'+name+'"><button class="trackCaption" data-pick="'+name+'">'+
+        '<i></i>'+info[0]+'<small></small></button>'+
+        Array.from({length:clip.frames},(_,f)=>'<button tabindex="-1" class="trackCell" data-step="'+f+'" aria-label="'+info[0]+', khung '+(f+1)+'"></button>').join('')+'</div>';
+    }).join('');
+    for(const name of TRACK_IDS)refreshRow(name);
+    selectedRow=null;lastId=null;lastFrame=-1;
+    $('keyWrap').checked=clip.wrapTracks;
+    updateRuler();
+  }
+  function updateRuler(){
+    for(let f=0;f<clip.frames;f++){
+      const item=ruler.children[f+1];
+      item.classList.toggle('exact',!!clip.edits[f]);
+      item.title='Khung '+(f+1)+(clip.edits[f]?' · Có sửa khớp riêng':'');
+    }
+  }
+  function revealRow(){
+    const row=rowFor(id);
+    const y=row.offsetTop,top=grid.scrollTop+ruler.offsetHeight;
+    if(y<top)grid.scrollTop=y-ruler.offsetHeight;
+    if(y+row.offsetHeight>grid.scrollTop+grid.clientHeight)grid.scrollTop=y+row.offsetHeight-grid.clientHeight;
+  }
+  function resizeColumns(size){
+    const label=ruler.firstElementChild.offsetWidth;
+    step=clamp(Math.round(size||Math.floor((grid.clientWidth-label-2)/clip.frames)),18,200);
+    table.style.setProperty('--cellW',step+'px');
+    table.style.setProperty('--n',clip.frames);
+    table.classList.toggle('tight',step<28);
+    lastFrame=-1;highlight(clock.frame);
+  }
+  function highlight(frame){
+    if(id!==lastId||!selectedRow){
+      selectedRow?.classList.remove('picked');selectedRow=rowFor(id);selectedRow.classList.add('picked');
+      lastId=id;
+    }
+    if(frame!==lastFrame){
+      ruler.querySelector('.current')?.classList.remove('current');
+      const target=ruler.children[frame+1];target.classList.add('current');
+      $('keyCursor').style.left=target.offsetLeft+'px';
+      const left=target.offsetLeft-ruler.firstElementChild.offsetWidth;
+      if(!scrub){
+        if(left<grid.scrollLeft)grid.scrollLeft=left;
+        if(target.offsetLeft+step>grid.scrollLeft+grid.clientWidth)grid.scrollLeft=target.offsetLeft+step-grid.clientWidth;
+      }
+      lastFrame=frame;
+    }
+    table.querySelector('.trackCell.current')?.classList.remove('current');
+    selectedRow.children[frame+1].classList.add('current');
+  }
+  function syncFields(frame){
+    const now=valueAt(frame),at=keyAt(id,frame);
+    badge('trackTitle',TRACKS[id][0]);badge('trackBadge',at?'◆ Mốc '+(frame+1):'Khung '+(frame+1));
+    $('trackBadge').classList.toggle('marked',!!at);
+    const labels=isRoot()?['Ngang','Dọc','Độ sâu']:['Xoay °','Gật °','Quay °'];
+    for(let i=0;i<3;i++){
+      const input=field(i),slide=slider(i),val=fmt(now.v[i]),max=isRoot()?120:180;
+      input.previousElementSibling.previousElementSibling.textContent=labels[i];
+      for(const el of [input,slide]){
+        el.min=el===slide?-max:-360;el.max=el===slide?max:360;el.step=el===slide?(isRoot()?.25:1):.01;
+        el.setAttribute('aria-label',labels[i]+(el===slide?' · thanh trượt':' · giá trị'));
+        if(!inputStart||el!==document.activeElement)el.value=val;
+      }
+      rangeFill(slide);
+    }
+    $('keyCurve').value=now.curve;
+    $('keyAdd').disabled=!!at;$('keyDelete').disabled=!at;
+    $('keyPaste').disabled=!copied||(copied.root!==isRoot());
+    $('resetRow').disabled=$('keyNext').disabled=$('keyPrev').disabled=!keys().length;
+    $('clearExact').hidden=!clip.edits[frame];
+    badge('keyCount',keys().length+' mốc');
+    badge('poseBadge',clip.name+'  ·  '+(frame+1)+' / '+clip.frames);
+    badge('poseTip',isRoot()?'Kéo hông để di chuyển nhân vật':'Kéo chấm xanh để xoay '+TRACKS[id][0].toLowerCase());
+    $('poseTip').hidden=clock.playing;
+  }
+  function render(frame){
+    plan=renderPlan(project,clip,frame);
+    const image=renderImage(plan);
+    const pixels=$('keyPixels');
+    if(pixels.width!==project.size)pixels.width=pixels.height=project.size;
+    if(ghost){
+      const baseImage=renderImage(renderPlan(project,base,frame));
+      const result=new Uint32Array(image.data.buffer);
+      for(let i=0;i<result.length;i++)if(!result[i]&&baseImage.data[4*i+3])result[i]=0x668cd4fe;
+    }
+    pixels.getContext('2d').putImageData(image,0,0);
+    drawWire($('keySource'),poseAt(base,frame,project),S.camera.yaw+(clip.yaw||0));
+    $('poseFit').classList.toggle('cut',isClipped(plan));
+    drawOverlay();highlight(frame);syncFields(frame);
+  }
+  // Canvas helpers work in output-image coordinates, independent of display scale.
+  function endpoints(name){
+    const [,a,b]=TRACKS[name],start=plan.joints[a],end=plan.joints[b];
+    if(name==='root')return [start,start];
+    const min=22*plan.size/Math.max(1,cv.clientWidth),d=Math.hypot(end[0]-start[0],end[1]-start[1]);
+    if(d>=min)return [start,end];
+    return [start,d<.001?[start[0]+min,start[1]]:[start[0]+(end[0]-start[0])*min/d,start[1]+(end[1]-start[1])*min/d]];
+  }
+  function drawOverlay(){
+    const w=Math.max(cv.clientWidth,1),res=Math.round(w*2);
+    if(cv.width!==res)cv.width=cv.height=res;
+    const ct=cv.getContext('2d',{willReadFrequently:true}),z=res/plan.size;
+    ct.clearRect(0,0,res,res);
+    if(showBones||!plan.layers.length){
+      ct.globalAlpha=clock.playing?.46:.66;
+      drawSkeleton(ct,plan.joints,z,0,0,3,true);ct.globalAlpha=1;
+    }
+    if(clock.playing||(!showBones&&plan.layers.length))return;
+    const [p,q]=endpoints(id);
+    const line=(width,color)=>{
+      ct.strokeStyle=color;ct.lineWidth=width;ct.beginPath();ct.moveTo(p[0]*z,p[1]*z);ct.lineTo(q[0]*z,q[1]*z);ct.stroke();
+    };
+    line(11,'#0b181b');line(5,'#6dfbd5');
+    for(const [pt,r,color] of [[p,9,'#ffe7b7'],[q,13,'#6dfbd5']]){
+      ct.beginPath();ct.arc(pt[0]*z,pt[1]*z,r,0,TAU);ct.fillStyle=color;ct.fill();ct.lineWidth=3;ct.strokeStyle='#0b191f';ct.stroke();
+    }
+  }
+  function screenPoint(e){
+    const b=cv.getBoundingClientRect();return [(e.clientX-b.left)*plan.size/b.width,(e.clientY-b.top)*plan.size/b.height];
+  }
+  function pickBone(x,y){
+    const dist=q=>Math.hypot(x-q[0],y-q[1])*cv.clientWidth/plan.size;
+    if(dist(endpoints(id)[1])<13)return id;
+    if(dist(plan.joints.hips)<7)return 'root';
+    let best=9,name;
+    for(const k of TRACK_IDS.slice(1)){
+      const [,a,b]=TRACKS[k],p=plan.joints[a],q=plan.joints[b],u=q[0]-p[0],v=q[1]-p[1];
+      const t=clamp(((x-p[0])*u+(y-p[1])*v)/(u*u+v*v+.001),.2,1);
+      const d=dist([p[0]+t*u,p[1]+t*v]);
+      if(d<best){best=d;name=k}
+    }
+    return name||partAt(plan,x,y)?.bone;
+  }
+  function setKey(key,update=true){
+    putTrackKey(clip.tracks,id,key);
+    if(update)refreshRow(id);
+    clock.update();
+  }
+  function edit(action){
+    commitNumber();clock.setPlay(false);
+    const before=state();action();refreshRow(id);clock.update();commit(before);
+  }
+  function choose(name,frame=clock.frame,reveal=true){
+    commitNumber();id=name;clock.seek(frame);if(reveal)revealRow();
+  }
+  function beginNumber(){
+    if(inputStart)return;
+    clock.setPlay(false);inputStart=state();
+  }
+  function commitNumber(){
+    if(!inputStart)return;
+    const before=inputStart;inputStart=null;commit(before);syncFields(clock.frame);
+  }
+  for(let i=0;i<3;i++){
+    for(const input of [slider(i),field(i)]){
+      input.oninput=()=>{
+        beginNumber();
+        if(input.value===''||!Number.isFinite(+input.value))return;
+        const next=valueAt();next.v[i]=fmt(clamp(+input.value,-360,360));setKey(next);
+      };
+      input.onchange=input.onblur=commitNumber;
+      input.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();input.blur()}};
+    }
+  }
+  $('keyCurve').onchange=()=>edit(()=>putTrackKey(clip.tracks,id,{...valueAt(),curve:$('keyCurve').value}));
+  $('keyWrap').onchange=()=>edit(()=>{
+    clip.wrapTracks=$('keyWrap').checked;
+    for(const k of TRACK_IDS)refreshRow(k);
+  });
+  $('keyAdd').onclick=()=>edit(()=>putTrackKey(clip.tracks,id,valueAt()));
+  $('keyZero').onclick=()=>edit(()=>putTrackKey(clip.tracks,id,neutralKey(clock.frame,valueAt().curve)));
+  $('keyDelete').onclick=()=>edit(()=>eraseTrackKey(clip.tracks,id,clock.frame));
+  $('resetRow').onclick=()=>edit(()=>delete clip.tracks[id]);
+  $('clearExact').onclick=()=>edit(()=>{delete clip.edits[clock.frame];updateRuler()});
+  $('keyCopy').onclick=()=>{
+    copied={key:valueAt(),root:isRoot()};
+    $('keyPaste').title='Dán '+TRACKS[id][0].toLowerCase()+' từ khung '+(clock.frame+1)+' (Ctrl + V)';
+    $('keyPaste').disabled=false;
+    badge('studioHint','Đã chép mốc ở khung '+(clock.frame+1)+'. Chọn ô đích rồi nhấn Ctrl + V.');
+  };
+  $('keyPaste').onclick=()=>{
+    if(!copied||copied.root!==isRoot())return;
+    edit(()=>putTrackKey(clip.tracks,id,{...structuredClone(copied.key),frame:clock.frame}));
+    badge('studioHint','Đã dán vào '+TRACKS[id][0].toLowerCase()+' ở khung '+(clock.frame+1)+'.');
+  };
+  $('keyPrev').onclick=()=>clock.seek((keys().findLast(k=>k.frame<clock.frame)||keys().at(-1)).frame);
+  $('keyNext').onclick=()=>clock.seek((keys().find(k=>k.frame>clock.frame)||keys()[0]).frame);
+  $('keyShowGhost').onclick=()=>{ghost=!ghost;toggleTool($('keyShowGhost'),ghost);clock.update()};
+  $('keyShowBones').onclick=()=>{showBones=!showBones;toggleTool($('keyShowBones'),showBones);clock.update()};
+  $('poseFit').onclick=()=>edit(()=>{project.camera=fitAll(project,project.clips)});
+  cv.onpointerdown=e=>{
+    if(e.button!==0||drag)return;
+    e.preventDefault();cv.focus({preventScroll:true});clock.setPlay(false);
+    const [x,y]=screenPoint(e),target=pickBone(x,y);
+    if(!target){clock.update();return}
+    choose(target);if(!showBones){showBones=true;toggleTool($('keyShowBones'),true);drawOverlay()}
+    const [pivot]=endpoints(id);
+    drag={pointer:e.pointerId,x,y,pivot,before:state(),key:valueAt(),angle:Math.atan2(y-pivot[1],x-pivot[0]),delta:0};
+    cv.setPointerCapture(e.pointerId);
+  };
+  cv.onpointermove=e=>{
+    if(!drag||e.pointerId!==drag.pointer)return;
+    const [x,y]=screenPoint(e),d=drag;
+    if(!d.moved&&Math.hypot(x-d.x,y-d.y)*cv.clientWidth/plan.size<2)return;
+    d.moved=true;
+    const key=structuredClone(d.key);
+    if(isRoot()){
+      const delta=yaw3([(x-d.x)*plan.dir/plan.scale,-(y-d.y)*Math.cos(project.camera.tilt*DEG)/plan.scale,
+        (y-d.y)*Math.sin(project.camera.tilt*DEG)/plan.scale],-(project.camera.yaw+(clip.yaw||0))*DEG);
+      const adj=projectPose({p:delta},clip.trackView.yaw,clip.trackView.tilt).p;
+      if(clip.trackView.flip)adj[0]*=-1;
+      key.v=add(key.v,adj).map(v=>fmt(clamp(v,-360,360)));
+    }else{
+      const angle=Math.atan2(y-d.pivot[1],x-d.pivot[0]);
+      d.delta+=mod(angle-d.angle+Math.PI,TAU)-Math.PI;d.angle=angle;
+      const direction=Math.cos((project.camera.yaw+(clip.yaw||0)-clip.trackView.yaw)*DEG)*(project.camera.flip===clip.trackView.flip?1:-1);
+      key.v[0]=fmt(clamp(key.v[0]+d.delta/DEG*(direction<0?-1:1),-360,360));
+    }
+    setKey(key,false);
+  };
+  function endPoseDrag(){
+    if(!drag)return;
+    const d=drag;drag=null;
+    if(d.moved){commit(d.before);refreshRow(id);clock.update()}
+  }
+  cv.onpointerup=cv.onpointercancel=cv.onlostpointercapture=endPoseDrag;
+  function frameUnder(e){
+    const origin=table.getBoundingClientRect().left+ruler.firstElementChild.offsetWidth;
+    return clamp(Math.floor((e.clientX-origin)/step),0,clip.frames-1);
+  }
+  grid.onpointerdown=e=>{
+    if(e.button!==0||scrub)return;
+    const cell=e.target.closest('[data-step]'),name=e.target.closest('[data-track]')?.dataset.track;
+    if(!cell){if(name)choose(name);return}
+    e.preventDefault();grid.focus({preventScroll:true});
+    const f=+cell.dataset.step;
+    choose(name||id,f,false);
+    scrub={pointer:e.pointerId,f,to:f,key:name&&keyAt(name,f),copy:e.ctrlKey||e.altKey};
+    cell.setPointerCapture(e.pointerId);
+  };
+  grid.onpointermove=e=>{
+    if(!scrub||scrub.pointer!==e.pointerId)return;
+    const view=grid.getBoundingClientRect();
+    if(e.clientX>=view.right-22)grid.scrollLeft+=step;
+    if(e.clientX<=view.left+ruler.firstElementChild.offsetWidth+5)grid.scrollLeft-=step;
+    const f=frameUnder(e);if(f===scrub.to)return;
+    scrub.to=f;
+    if(scrub.key){
+      const marker=$('keyDragTo');marker.hidden=false;
+      marker.style.left=ruler.children[f+1].offsetLeft+'px';
+      marker.classList.toggle('conflict',f!==scrub.f&&!!keyAt(id,f));
+    }
+    clock.seek(f);
+  };
+  function endScrub(e){
+    if(!scrub||scrub.pointer!==e.pointerId)return;
+    const {f,to,key,copy}=scrub;scrub=null;$('keyDragTo').hidden=true;
+    if(!key||f===to)return;
+    if(e.type!=='pointerup'){clock.seek(f);return}
+    if(keyAt(id,to)){
+      clock.seek(f);badge('studioHint','Khung '+(to+1)+' đã có mốc. Hãy kéo sang một ô trống.');return;
+    }
+    const before=state();before.frame=f;
+    if(!copy)eraseTrackKey(clip.tracks,id,f);
+    putTrackKey(clip.tracks,id,{...structuredClone(key),frame:to});
+    commit(before);refreshRow(id);clock.seek(to);
+  }
+  grid.onpointerup=grid.onpointercancel=grid.onlostpointercapture=endScrub;
+  grid.ondblclick=e=>{
+    const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.trackCell');if(!cell)return;
+    const name=cell.closest('[data-track]').dataset.track;choose(name,+cell.dataset.step,false);
+    if(!keyAt(name,clock.frame))$('keyAdd').click();
+  };
+  grid.oncontextmenu=e=>{
+    e.preventDefault();const cell=e.target.closest('.trackCell');if(!cell)return;
+    choose(cell.closest('[data-track]').dataset.track,+cell.dataset.step,false);
+    $('keyDelete').click();
+  };
+  $('keysWider').onclick=()=>{manualZoom=true;resizeColumns(step+6)};
+  $('keysSmaller').onclick=()=>{manualZoom=true;resizeColumns(step-6)};
+  $('keysFit').onclick=()=>{manualZoom=false;resizeColumns()};
+  modalKeys=(e,key,ctrl)=>{
+    if(drag||scrub){if(ctrl)e.preventDefault();return}
+    if(studioShortcut(e,key,ctrl))return;
+    if(!ctrl&&playbackKeys(e,key))return;
+    const action=ctrl?({c:'keyCopy',v:'keyPaste'})[key]:
+      ({k:'keyAdd',delete:'keyDelete',backspace:'keyDelete','[':'keyPrev',']':'keyNext',x:'keyShowBones',o:'keyShowGhost'})[key];
+    if(action){e.preventDefault();$(action).click();return}
+    if(key==='arrowup'||key==='arrowdown'){
+      e.preventDefault();choose(TRACK_IDS[clamp(TRACK_IDS.indexOf(id)+(key==='arrowdown'?1:-1),0,TRACK_IDS.length-1)]);
+    }
+    if(key==='home'||key==='end'){e.preventDefault();clock.seek(key==='home'?0:clip.frames-1)}
+  };
+  ruler.insertAdjacentHTML('beforeend',Array.from({length:clip.frames},(_,f)=>
+    '<button class="columnHead" data-step="'+f+'" tabindex="-1">'+(f+1)+'</button>').join(''));
+  const note=clip.trackView;
+  badge('viewLabel','Trục đặt mốc · '+fmt(note.yaw)+'° / '+fmt(note.tilt)+'°'+(note.flip?' · Lật':''));
+  toggleTool($('keyShowBones'),showBones);toggleTool($('keyShowGhost'),ghost);
+  buildRows();resizeColumns();clock.update();revealRow();
+  grid.focus({preventScroll:true});
+  const observer=new ResizeObserver(()=>{
+    if(!cv.isConnected)return;
+    resizeColumns(manualZoom?step:0);drawOverlay();
+  });
+  observer.observe(cv);observer.observe(grid);
+  modalClean=()=>observer.disconnect();
+}
+
 // workflows
 async function importDialog(files){
   toast('Đang đọc chuyển động trên máy…');
@@ -2395,9 +3569,10 @@ async function importDialog(files){
   modal('Gắn chuyển động vào hình 2D','<div class="dialogGrid"><div><h3>'+escapeHTML(source.label)+'</h3>'+
     selectField('sourceClip','Động tác',choices,0)+
     selectField('sourceAxis','Trục đứng',{'auto':'Tự nhận','y':'Y','z':'Z'},'auto')+
-    '<canvas id="importPreview" class="previewBox" width="570" height="350"></canvas><p id="matchInfo" class="muted"></p>'+
+    '<canvas id="importPreview" title="Kéo ngang để xoay góc nhìn" class="previewBox" width="570" height="350"></canvas><p id="matchInfo" class="muted"></p>'+
+    '<div class="importAngle"><label for="sourceYaw">Góc nhìn chung</label><input type="range" id="sourceYaw" min="-180" max="180" value="'+S.camera.yaw+'"><button id="sourceSide" title="Về góc ngang 90°"></button></div>'+
     numberField('sourceFps','Khung / giây',12,1,60)+numberField('sourceFrames','Số khung',clamp(Math.round(source.animations[0].duration*12),2,240),2,240)+
-    checkField('sourceFixed','Giữ nhân vật tại chỗ',true)+
+    checkField('sourceFixed','Giữ nhân vật tại chỗ',true)+checkField('sourceCycle','Bỏ khung cuối bị lặp',false)+
     (source.animations.length>1?checkField('importAll','Nhập cả '+source.animations.length+' động tác',false):'')+
     '</div><div><h3>Ghép khớp</h3><p class="muted">Dấu * là khớp cần có. Bạn có thể sửa từng cặp mà máy đoán chưa đúng.</p>'+
     '<div class="mapBox">'+jointChoices+'</div><p class="muted">Phải và trái tính theo cơ thể nhân vật.</p></div></div>','Thêm động tác',()=>{
@@ -2406,9 +3581,11 @@ async function importDialog(files){
       checkOk(S.clips.length+ids.length<=70,'Mỗi dự án có thể lưu tới 70 động tác. Hãy chọn một động tác.');
       const items=ids.map(id=>{
         const c=importClip(source,id,source.map,$('sourceAxis').value,fps);
-        if(id===index)c.frames=n;c.stationary=$('sourceFixed').checked;return c;
+        if(id===index)c.frames=n;
+        c.stationary=$('sourceFixed').checked;c.cyclic=loopChoices.get(id)??repeats(c);return c;
       });
       change(()=>{
+        S.camera.yaw=+$('sourceYaw').value;
         S.clips.push(...items);S.active=items[ids.indexOf(index)].id;V.frame=0;V.editPose=false;V.tab='rig';setPlay(true);
         if($('sourceFixed').checked)S.camera=fitAll(S,S.clips);
       });
@@ -2419,23 +3596,39 @@ async function importDialog(files){
     el.innerHTML=opts;el.value=source.map[el.dataset.joint];
     el.onchange=()=>{source.map[el.dataset.joint]=Number(el.value);update()};
   }
-  let preview=null,previewCam=null,previewTime=-1;
+  const loopChoices=new Map(),angle=$('sourceYaw'),surface=$('importPreview');
+  let preview=null,previewCam=null,previewTime=-1,rotate=null;
+  function repeats(c){
+    const a=c.samples[0],b=c.samples.at(-1);
+    return a.every((v,i)=>Math.abs(b[i]-v-(c.stationary&&i%3!==1?b[i%3]-a[i%3]:0))<.025);
+  }
+  function viewAngle(){
+    badge('sourceSide',angle.value+'°');rangeFill(angle);
+    if(previewCam)previewCam.yaw=+angle.value;
+  }
+  angle.oninput=viewAngle;
+  $('sourceSide').onclick=()=>{angle.value=90;viewAngle()};
+  surface.onpointerdown=e=>{
+    if(e.button!==0)return;
+    rotate=[e.clientX,+angle.value];surface.setPointerCapture(e.pointerId);
+  };
+  surface.onpointermove=e=>{
+    if(!rotate)return;
+    angle.value=Math.round(mod(rotate[1]+(e.clientX-rotate[0])*1.25+180,360)-180);
+    viewAngle();
+  };
+  surface.onpointerup=surface.onlostpointercapture=surface.onpointercancel=()=>rotate=null;
   function update(){
     const index=+$('sourceClip').value;
     for(const e of $$('[data-joint]'))e.parentNode.classList.toggle('missing',REQUIRED.includes(e.dataset.joint)&&+e.value<0);
     const missing=missingJoints(source.map);
     badge('matchInfo','Khớp chính '+(REQUIRED.length-missing.length)+'/'+REQUIRED.length+' · Bộ xương và ảnh 2D');
     try{
-      const anim=source.animations[index],read=motionAdapter(source,source.map,$('sourceAxis').value);
-      const heights=[];
-      for(let i=0;i<15;i++) {const pose=read(anim.at(i/14));heights.push(pose.ankleL[1],pose.ankleR[1])}
-      const floor=Math.min(...heights);
-      preview=t=>{
-        const p=read(anim.at(t)),offset=[p.hips[0],floor-3,p.hips[2]];
-        for(const k in p)p[k]=sub(p[k],offset);
-        return extras(p,t,'import');
-      };
+      preview=importClip(source,index,source.map,$('sourceAxis').value,12);
+      preview.stationary=$('sourceFixed').checked;
+      $('sourceCycle').checked=loopChoices.get(index)??repeats(preview);
       previewCam={...S.camera,x:0,y:0,scale:.86};
+      viewAngle();
       $('modalMessage').hidden=true;$('acceptModal').disabled=false;
     }catch(e){
       preview=null;$('acceptModal').disabled=true;
@@ -2447,18 +3640,20 @@ async function importDialog(files){
     $('sourceFrames').value=clamp(Math.round(a.duration*(+$('sourceFps').value||12)),2,240);
   }
   $('sourceClip').onchange=()=>{syncCount();update()};$('sourceAxis').onchange=update;$('sourceFps').onchange=syncCount;
+  $('sourceCycle').onchange=()=>loopChoices.set(+$('sourceClip').value,$('sourceCycle').checked);
+  $('sourceFixed').onchange=update;
   update();
   const left=newCanvas(260,320);
   activeModalTick=time=>{
     if(!preview||time-previewTime<56)return;previewTime=time;
     try{
       const n=clamp(+$('sourceFrames').value||2,2,240),fps=clamp(+$('sourceFps').value||12,1,60);
-      const f=Math.floor(time/1000*fps)%n,t=f/(n-1),pose=preview(t);
+      preview.frames=Math.round(n);preview.cyclic=$('sourceCycle').checked;
+      const f=Math.floor(time/1000*fps)%preview.frames,pose=poseAt(preview,f,{});
       const cv=$('importPreview'),ctx=cv.getContext('2d');ctx.clearRect(0,0,570,350);ctx.imageSmoothingEnabled=false;
-      drawWire(left,pose,S.camera.yaw);ctx.drawImage(left,0,15);
-      const raw=JOINTS.flatMap(k=>pose[k]);
+      drawWire(left,pose,previewCam.yaw);ctx.drawImage(left,0,15);
       const subProject={...S,camera:previewCam,size:96};
-      const mapped=frameCanvas(subProject,{kind:'import',frames:2,start:0,end:1,samples:[raw,raw]},0);
+      const mapped=frameCanvas(subProject,preview,f);
       ctx.drawImage(mapped,270,25,300,300);
       ctx.strokeStyle='#515b6a';ctx.beginPath();ctx.moveTo(265,20);ctx.lineTo(265,330);ctx.stroke();
     }catch(err){preview=null;toast(err.message,true);$('acceptModal').disabled=true}
@@ -2522,7 +3717,10 @@ function helpDialog(){
     '<li><b>Gắn mảnh ảnh.</b> Kéo ảnh PNG vào bộ phận, hoặc chọn Gắn ảnh 2D để ghép nhiều tệp theo tên. Có thể dùng các tên head, chest, upperR, lowerR, thighL, legL, footL, weaponR. Nút Vẽ cho phép sửa ngay trên từng mảnh.</li>'+
     '<li><b>Căn cho đúng.</b> Trong ô ảnh bên phải, kéo A đến điểm gắn và B theo hướng xương. Ví dụ, A ở cán kiếm, B ở mũi kiếm. Chọn Giữ độ dài cho kiếm và Co theo xương cho tay chân.</li>'+
     '<li><b>Dùng lại bộ đã căn.</b> Bấm Xuất ảnh → Bộ ảnh gốc. Thả tệp .parts.zip vào dự án khác để gắn bộ hình và giữ chuyển động. Sau khi vẽ lại, có thể chọn parts.json cùng các PNG đã sửa và các PNG còn lại.</li>'+
-    '<li><b>Thử động tác.</b> Chọn Chạy, Chém hoặc Nhập động tác từ GLB, glTF kèm BIN hay BVH của người hai chân. Trong Bộ xương, có thể chỉnh tỷ lệ hoặc kéo khớp một khung.</li>'+
+    '<li><b>Bảng vẽ (B).</b> Vẽ, tẩy, tô và hút màu ngay trên các ô. Mỗi nét chỉ nằm trong ô bắt đầu. Thử Chạy và Chém ở bên phải rồi bấm Dùng bộ hình. Tải PNG lưu bảng không có lưới. Nạp PNG dùng bảng cùng kích thước và thứ tự ô.</li>'+
+    '<li><b>Thử động tác.</b> Nhập GLB, glTF kèm BIN hoặc BVH của người hai chân. Kéo ngang trong hình xem trước để xoay góc nhìn chung. Trong Bộ xương, bạn có thể chỉnh tỷ lệ hoặc kéo khớp riêng một khung.</li>'+
+    '<li><b>Mốc xương (K).</b> Chọn một hàng và một khung. Kéo chấm xanh hoặc nhập góc để đặt mốc. Các khung giữa hai mốc tự thay đổi. Kéo hình thoi để đổi thời điểm. Dùng Ctrl + C và Ctrl + V để chép mốc, Delete để bỏ mốc.</li>'+
+    '<li><b>Tạo động tác.</b> Dừng ở tư thế muốn dùng rồi bấm dấu + cạnh Nhập động tác. Đặt các mốc và bấm Tạo động tác. Khi đầu hoặc cuối không có mốc, xương trở về tư thế gốc. Bật Nối cuối với đầu để chuyển liền qua vòng tiếp theo.</li>'+
     '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
     '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+
     '<h3>Phím tắt</h3><div class="helpKeys"><span><kbd>Space</kbd> Phát / dừng</span><span><kbd>←</kbd> <kbd>→</kbd> Qua từng khung</span>'+
@@ -2568,6 +3766,9 @@ function doAction(intent){
     case 'replace':$('imageInput').dataset.target=p.id;$('imageInput').click();break;
     case 'stock':stockDialog();break;
     case 'paint':paintDialog();break;
+    case 'sheet':sheetDialog();break;
+    case 'tracks':tracksDialog();break;
+    case 'makeMotion':newMotionDialog();break;
     case 'visible':change(()=>p.hidden=!p.hidden);break;
     case 'flipPart':change(()=>p.mirror=!p.mirror);break;
     case 'duplicatePart':newPartDialog(true);break;
@@ -2787,6 +3988,7 @@ async function dropFiles(e){
 function keyPress(e){
   const key=e.key.toLowerCase(),ctrl=e.ctrlKey||e.metaKey;
   if($('modal').open){
+    if(modalKeys){modalKeys(e,key,ctrl);return}
     if($('paintPad')&&ctrl&&['z','y'].includes(key)){e.preventDefault();$(key==='y'||e.shiftKey?'inkRedo':'inkUndo').click();return}
     if(key==='enter'&&e.target.tagName==='INPUT'){e.preventDefault();acceptModal()}return;
   }
@@ -2796,7 +3998,7 @@ function keyPress(e){
   }
   if(e.target.closest('[data-part]')&&key==='enter'){choosePart(e.target.closest('[data-part]').dataset.part);return}
   const intent=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',o:'open',s:'save',e:'export'}[key]):
-    ({' ':'play',arrowleft:'prev',arrowright:'next',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
+    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
   if(intent&&!e.altKey){e.preventDefault();if(e.target.id==='projectName')e.target.blur();doAction(intent)}
   if(key==='escape'){
     if(V.editPose){V.editPose=false;inspector();drawStage()}
@@ -2805,7 +4007,7 @@ function keyPress(e){
   }
 }
 function mountEvents(){
-  window.addEventListener('beforeunload',e=>{if(V.dirty){e.preventDefault();e.returnValue=''}});
+  window.addEventListener('beforeunload',e=>{if(V.dirty||modalDirty){e.preventDefault();e.returnValue=''}});
   document.addEventListener('click',guarded(e=>{
     const btn=e.target.closest('[data-do]'),row=e.target.closest('.partRow'),chip=e.target.closest('[data-clip]'),cell=e.target.closest('[data-frame]');
     if(row){

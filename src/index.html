@@ -15,6 +15,11 @@
   <div class="nameBlock"><input aria-label="Tên dự án" id="projectName" maxlength="55" spellcheck="false"><span id="dirty" title="Chưa lưu vào tệp"></span></div>
   <div class="tools"><button data-do="undo" class="icon" title="Hoàn tác (Ctrl + Z)" data-i="undo"></button><button data-do="redo" class="icon" data-i="redo" title="Làm lại (Ctrl + Y)"></button></div>
   <div class="flex"></div>
+  <div class="studioLinks">
+    <button data-do="sheet" data-i="sheet" title="Vẽ tất cả bộ phận và xem chuyển động (B)">Bảng vẽ</button>
+    <button data-do="tracks" data-i="keys" title="Chỉnh từng xương theo thời gian (K)">Mốc xương</button>
+  </div>
+  <div class="flex"></div>
   <button class="icon" data-i="help" data-do="help" title="Hướng dẫn và phím tắt (?)"></button>
   <span class="vline"></span>
   <button data-do="open" data-i="open" title="Mở tệp dự án (Ctrl + O)">Mở</button>
@@ -64,7 +69,7 @@
     </div>
   </section>
   <section class="panel timeline">
-    <div class="clipHead"><div id="clips"></div><button data-do="import" data-i="import" class="tint" title="Nhập chuyển động 3D từ GLB, glTF hoặc BVH">Nhập động tác</button></div>
+    <div class="clipHead"><div id="clips"></div><button data-do="makeMotion" data-i="plus" class="icon" title="Tạo động tác mới từ tư thế đang xem"></button><button data-do="import" data-i="import" class="tint" title="Nhập chuyển động 3D từ GLB, glTF hoặc BVH">Nhập động tác</button></div>
     <div class="playHead">
       <button class="icon" data-do="first" data-i="first" title="Về đầu"></button>
       <button class="icon" data-do="prev" data-i="prev" title="Khung trước (←)"></button>
@@ -85,7 +90,7 @@
    <div id="inspectorBody"></div>
  </aside>
 </main>
-<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.1</span></footer>
+<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.2</span></footer>
 <input type="file" id="imageInput" accept=".png,.webp,.jpg,.jpeg" hidden>
 <input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg,.zip,.json" multiple hidden>
 <input type="file" id="projectInput" accept=".khop,.json" hidden>

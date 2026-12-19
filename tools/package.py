@@ -5,7 +5,7 @@ from hashlib import sha256
 from io import BytesIO
 import re, sys
 ROOT=Path(__file__).resolve().parents[1]
-version=sys.argv[1] if len(sys.argv)>1 else '1.1'
+version=sys.argv[1] if len(sys.argv)>1 else '1.2'
 assert re.fullmatch(r'[\d.]+',version)
 assert '<span class="version">v'+version+'</span>' in (ROOT/'Khop2D.html').read_text(encoding='utf-8')
 out=ROOT/'build'/('Khop2D-'+version)
@@ -19,7 +19,7 @@ def freeze(rel,data):
     if not f.exists():f.write_bytes(data)
     assert f.read_bytes()==data
 
-for key in ['Khop2D.html','samples/Wave-Kick.glb','samples/Kick.bvh']:
+for key in ['Khop2D.html','samples/Wave-Kick.glb','samples/Kick.bvh','samples/Run.glb']:
     freeze(key,(ROOT/key).read_bytes())
 with ZipFile(ROOT/'checks'/'ui'/'parts.zip') as z:
     entries=[k for k in z.namelist() if re.fullmatch(r'[a-zA-Z]+\.png',k)]
@@ -30,14 +30,19 @@ with ZipFile(ROOT/'checks'/'ui'/'parts.zip') as z:
         for name in sorted(entries+['parts.json']):
             kit.writestr(ZipInfo(name),z.read(name),compress_type=ZIP_DEFLATED)
     freeze('samples/Guardian.parts.zip',buf.getvalue())
-for name,src in [('Five-motions.aseprite','test.aseprite'),('Five-motions.gif','test.gif')]:
-    freeze('samples/'+name,(ROOT/'checks'/'formats'/src).read_bytes())
+freeze('samples/Five-motions.gif',(ROOT/'checks'/'formats'/'test.gif').read_bytes())
+for name in ['Fox-sheet.png','Guardian-sheet.png','Salute.khop','Salute.gif']:
+    freeze('samples/'+name,(ROOT/'checks'/'example'/name).read_bytes())
 freeze('Start.txt',('Khớp 2D '+version+'\r\n\r\n'
- '1. Bấm đúp Khop2D.html để chạy trên Chrome hoặc Edge.\r\n'
- '2. Chọn Vũ khí phải, bấm Mẫu, đổi kiếm thành rìu. Thử Chạy và Chém.\r\n'
- '3. Bấm Đầu rồi bấm Vẽ để chỉnh mũ trong lúc nhân vật đang chạy.\r\n'
- '4. Bấm Nhập động tác, mở samples/Wave-Kick.glb, chọn Nhập cả 2 động tác.\r\n'
- '5. Nhấn Ctrl + S để tải tệp dự án .khop. Nút Mở dùng để mở lại tệp này.\r\n\r\n'
+ 'Giải nén cả gói. Bấm đúp Khop2D.html để mở trong Chrome hoặc Edge. Dùng được khi không có mạng.\r\n\r\n'
+ '1. Bấm Mở rồi chọn samples/Salute.khop. Cáo Lửa sẽ nâng kiếm chào.\r\n'
+ '2. Bấm Bảng vẽ (B). Thử vẽ một nét trên mũ, đổi màu khăn rồi bấm Dùng bộ hình.\r\n'
+ '3. Bấm Mốc xương (K). Ở hàng Bắp tay phải, thử kéo hình thoi từ khung 9 sang khung 11. Bấm Space để xem rồi bấm Áp dụng.\r\n'
+ '4. Để tạo động tác riêng, dừng ở tư thế bạn thích. Bấm dấu + cạnh Nhập động tác. Chọn một ô rồi kéo chấm xanh để đặt mốc.\r\n'
+ '5. Bấm Nhập động tác, chọn samples/Run.glb và đặt 10 khung. Bấm vào số độ để xoay góc ngang 90°.\r\n'
+ '6. Nhấn Ctrl + S để tải tệp dự án .khop. Nút Mở dùng để mở lại tệp này.\r\n\r\n'
+ 'Dùng Nạp PNG trong Bảng vẽ để thử Fox-sheet.png hoặc Guardian-sheet.png. Hai bảng mẫu cùng có 17 ô.\r\n'
+ 'Bảng PNG chỉ chứa hình. Tệp .khop giữ cả mốc xương, ảnh, tỷ lệ cơ thể và chuyển động. Dùng bản 1.2 trở lên để mở dự án có mốc xương.\r\n'
  'Để đổi cả nhân vật, thả samples/Guardian.parts.zip vào ứng dụng, bấm Gắn bộ ảnh.\r\n'
  'Để thử ảnh rời, chọn bộ Xương trống. Bấm Gắn ảnh 2D, chọn tất cả PNG trong samples/Parts.\r\n'
  'Nếu hình bị trượt, trong ô bên phải kéo A về khớp, kéo B về phía đầu còn lại của mảnh.\r\n'
