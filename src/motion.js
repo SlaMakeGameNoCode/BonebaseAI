@@ -112,6 +112,19 @@ function poseAt(clip,frame,rig){
     const samples=clip.samples,x=clamp(t,0,1)*(samples.length-1),i=Math.floor(x),j=Math.min(i+1,samples.length-1),l=x-i;
     p={};
     JOINTS.forEach((key,k)=>{p[key]=[0,1,2].map(axis=>mix(samples[i][3*k+axis],samples[j][3*k+axis],l))});
+    // Interpolating points follows chords. Normalize segment directions before
+    // rebuilding from the parent so a fast swing cannot shorten its bones.
+    const raw={...p};
+    const restore=(from,to,n)=>{
+      const diff=sub(raw[to],raw[from]);
+      p[to]=add(p[from],mul(unit(diff,[0,-1,0]),n));
+    };
+    restore('hips','chest',12);restore('hips','neck',17);
+    restore('neck','head',7.5);restore('neck','top',17);
+    for(const side of sides){
+      for(const [a,b,d] of [['shoulder','elbow',10],['elbow','hand',10],['hand','tip',4],
+          ['hip','knee',13],['knee','ankle',12],['ankle','toe',6]])restore(a+side,b+side,d);
+    }
     if(clip.stationary!==false) {
       const drift=[p.hips[0],0,p.hips[2]];
       for(const k in p)p[k]=sub(p[k],drift);

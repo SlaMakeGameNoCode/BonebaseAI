@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; media-src blob:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Khớp 2D · BonebaseAI</title>
+<style>/*APP_CSS*/</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><svg width="30" height="32" viewBox="0 0 34 36" fill="none"><path d="M6 7v22M6 20 26 6M13 15l13 14" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><g stroke="currentColor" stroke-width="3.5" fill="#13171f"><circle cx="6" cy="6" r="3.6"/><circle cx="26" cy="6" r="3.6"/><circle cx="26" cy="29" r="3.6"/><circle cx="6" cy="29" r="3.6"/></g></svg><strong>Khớp</strong><em>2D</em></div>
+  <span class="vline"></span>
+  <div class="nameBlock"><input aria-label="Tên dự án" id="projectName" maxlength="55" spellcheck="false"><span id="dirty" title="Chưa lưu vào tệp"></span></div>
+  <div class="tools"><button data-do="undo" class="icon" title="Hoàn tác (Ctrl + Z)" data-i="undo"></button><button data-do="redo" class="icon" data-i="redo" title="Làm lại (Ctrl + Y)"></button></div>
+  <div class="flex"></div>
+  <button class="icon" data-i="help" data-do="help" title="Hướng dẫn và phím tắt (?)"></button>
+  <span class="vline"></span>
+  <button data-do="open" data-i="open" title="Mở tệp dự án (Ctrl + O)">Mở</button>
+  <button data-do="save" data-i="save" title="Tải dự án về máy (Ctrl + S)">Lưu</button>
+  <button data-do="export" data-i="download" class="primary" title="Xuất ảnh và hoạt ảnh (Ctrl + E)">Xuất ảnh</button>
+</header>
+<main id="editor">
+ <aside class="panel library">
+   <div class="panelHead"><h2>Bộ phận</h2><small class="badge" id="partCount"></small><span class="flex"></span>
+    <button class="icon" data-do="add" data-i="plus" title="Thêm phụ kiện"></button>
+   </div>
+   <button class="wardrobe" data-do="outfits" title="Chọn nhân vật hoặc bắt đầu từ bộ xương trống">
+     <canvas id="avatar" width="64" height="64"></canvas><span><small>BỘ HÌNH</small><strong id="outfitName"></strong></span><i data-i="down"></i>
+   </button>
+   <label class="search"><i data-i="search"></i><input id="partSearch" type="search" autocomplete="off" placeholder="Tìm bộ phận" aria-label="Tìm bộ phận"></label>
+   <div id="parts" tabindex="0"></div>
+   <div class="dropSlot" id="dropMany"><button data-do="batch" data-i="imagePlus">Gắn ảnh 2D</button><small>Thả một hoặc nhiều ảnh PNG</small></div>
+ </aside>
+ <div class="workspace">
+  <section id="stage" class="panel">
+    <div class="stageHead">
+      <div class="tools">
+        <button id="toggleBones" data-i="bones" data-do="bones" title="Hiện xương (X)">Xương</button>
+        <button id="toggleOnion" data-i="onion" data-do="onion" title="Xem mờ khung trước và sau (O)">Bóng</button>
+        <button id="toggleGrid" data-i="grid" class="icon" data-do="grid" title="Lưới điểm ảnh (G)"></button>
+      </div>
+      <span class="flex"></span>
+      <button class="icon" data-do="mirror" data-i="mirror" title="Lật ngang toàn nhân vật"></button>
+      <button class="icon" data-do="background" data-i="contrast" title="Đổi màu nền xem trước"></button>
+      <span class="vline"></span>
+      <button class="icon" data-do="zoomOut" data-i="minus" title="Thu nhỏ"></button>
+      <button id="zoomLabel" class="number" data-do="zoomReset" title="Vừa cửa sổ">100%</button>
+      <button class="icon" data-do="zoomIn" data-i="plus" title="Phóng to"></button>
+      <button class="icon" data-do="fullscreen" data-i="fullscreen" title="Phóng to vùng làm việc (F)"></button>
+    </div>
+    <div id="field">
+      <div id="board"><canvas id="scene"></canvas><canvas id="guide"></canvas><b class="tick t1"></b><b class="tick t2"></b><b class="tick t3"></b><b class="tick t4"></b></div>
+      <div id="resolution"></div>
+      <button id="clipWarning" data-do="fit" title="Căn tất cả động tác vào khung" data-i="fit" hidden>Bị cắt · Căn lại</button>
+      <div id="mini"><button id="miniButton" data-do="mini" title="Thu gọn hình xem xương" data-i="bones">Nguồn</button><canvas id="previewRig" width="252" height="240"></canvas></div>
+      <div id="dropHint" hidden></div>
+    </div>
+    <div class="stageFoot">
+      <label title="Góc chiếu của bộ xương"><i data-i="orbit"></i><span>Góc nhìn</span><input aria-label="Góc nhìn" type="range" id="yaw" min="-180" max="180" step="1"></label>
+      <button id="angle" class="number" data-do="nextAngle" title="Đổi nhanh góc nhìn"></button><span class="flex"></span>
+      <button class="compact" data-do="fit" data-i="fit" title="Giữ một khung cố định cho tất cả động tác">Căn khung</button>
+    </div>
+  </section>
+  <section class="panel timeline">
+    <div class="clipHead"><div id="clips"></div><button data-do="import" data-i="import" class="tint" title="Nhập chuyển động 3D từ GLB, glTF hoặc BVH">Nhập động tác</button></div>
+    <div class="playHead">
+      <button class="icon" data-do="first" data-i="first" title="Về đầu"></button>
+      <button class="icon" data-do="prev" data-i="prev" title="Khung trước (←)"></button>
+      <button class="play" id="playButton" data-do="play" title="Phát hoặc tạm dừng (Space)"></button>
+      <button class="icon" data-do="next" data-i="next" title="Khung sau (→)"></button>
+      <button class="icon" data-do="loop" data-i="loop" title="Lặp động tác"></button>
+      <div id="frameReadout" class="number"></div>
+      <span class="flex"></span>
+      <label class="nfield" title="Số khung của động tác"><input type="number" id="frameCount" min="2" max="240" aria-label="Số khung"> khung</label>
+      <label class="nfield" title="Số khung mỗi giây"><input type="number" id="fps" min="1" max="60" aria-label="Tốc độ phát"> fps</label>
+      <button data-do="clipSettings" data-i="more" class="icon" title="Chỉnh động tác, cắt đoạn, phát ngược"></button>
+    </div>
+    <div id="strip"></div>
+  </section>
+ </div>
+ <aside class="panel inspector">
+   <div class="tabHead"><button data-do="partTab" data-i="sliders">Gắn ảnh</button><button data-do="rigTab" data-i="bones">Bộ xương</button></div>
+   <div id="inspectorBody"></div>
+ </aside>
+</main>
+<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.0</span></footer>
+<input type="file" id="imageInput" accept=".png,.webp,.jpg,.jpeg" hidden>
+<input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg" multiple hidden>
+<input type="file" id="projectInput" accept=".khop,.json" hidden>
+<input type="file" id="motionInput" accept=".glb,.gltf,.bin,.bvh" multiple hidden>
+<dialog id="modal" aria-labelledby="modalTitle"></dialog>
+<div role="status" id="toast" hidden></div>
+<script>
+'use strict';
+(()=>{
+/*APP_CODE*/
+})();
+</script>
+</body>
+</html>
