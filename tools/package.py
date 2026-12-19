@@ -5,7 +5,7 @@ from hashlib import sha256
 from io import BytesIO
 import re, sys
 ROOT=Path(__file__).resolve().parents[1]
-version=sys.argv[1] if len(sys.argv)>1 else '1.2'
+version=sys.argv[1] if len(sys.argv)>1 else '1.3'
 assert re.fullmatch(r'[\d.]+',version)
 assert '<span class="version">v'+version+'</span>' in (ROOT/'Khop2D.html').read_text(encoding='utf-8')
 out=ROOT/'build'/('Khop2D-'+version)
@@ -33,8 +33,19 @@ with ZipFile(ROOT/'checks'/'ui'/'parts.zip') as z:
 freeze('samples/Five-motions.gif',(ROOT/'checks'/'formats'/'test.gif').read_bytes())
 for name in ['Fox-sheet.png','Guardian-sheet.png','Salute.khop','Salute.gif']:
     freeze('samples/'+name,(ROOT/'checks'/'example'/name).read_bytes())
+for name in ['Plant.khop','Plant.gif','Step.khop','Step.gif','Run-IK.khop']:
+    freeze('samples/'+name,(ROOT/'checks'/'contacts-chrome'/name).read_bytes())
 freeze('Start.txt',('Khớp 2D '+version+'\r\n\r\n'
  'Giải nén cả gói. Bấm đúp Khop2D.html để mở trong Chrome hoặc Edge. Dùng được khi không có mạng.\r\n\r\n'
+ 'Thử ghim chân (IK)\r\n'
+ 'Bấm Mở rồi chọn một trong ba tệp trong thư mục samples.\r\n'
+ '• Plant.khop giữ hai chân ở một chỗ trong khi hông hạ xuống.\r\n'
+ '• Step.khop cho một chân bước tới rồi trở lại. Tạo từ tư thế đứng, không cần tệp 3D.\r\n'
+ '• Run-IK.khop là động tác chạy từ Run.glb với hai khoảng ghim.\r\n'
+ 'Bấm I. Kéo trên hàng chân để chọn đoạn rồi bấm Ghim. Kéo vòng tròn P hoặc T để đặt bàn chân.\r\n'
+ 'Muốn tạo bước, bật Nối bước tới ghim sau ở đoạn đầu rồi đặt ghim mới ở khung sau. Nhấc điều chỉnh độ cao.\r\n'
+ 'Khi có cảnh báo quá tầm, kéo hai chân lại gần nhau. Bấm Áp dụng, sau đó Ctrl + S.\r\n'
+ 'Tệp có ghim chân cần Khớp 2D 1.3 trở lên.\r\n\r\n'
  '1. Bấm Mở rồi chọn samples/Salute.khop. Cáo Lửa sẽ nâng kiếm chào.\r\n'
  '2. Bấm Bảng vẽ (B). Thử vẽ một nét trên mũ, đổi màu khăn rồi bấm Dùng bộ hình.\r\n'
  '3. Bấm Mốc xương (K). Ở hàng Bắp tay phải, thử kéo hình thoi từ khung 9 sang khung 11. Bấm Space để xem rồi bấm Áp dụng.\r\n'

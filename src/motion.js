@@ -105,6 +105,11 @@ function extras(p,t,kind){
   return p;
 }
 function poseAt(clip,frame,rig){
+  const p=basePoseAt(clip,frame,rig);
+  if(clip.ik)solveContacts(p,clip,frame,rig);
+  return p;
+}
+function basePoseAt(clip,frame,rig){
   const n=clip.frames, f=clip.kind==='import'&&!clip.cyclic?frame/Math.max(n-1,1):frame/n;
   const t=mix(clip.start,clip.end,clip.reverse?1-f:f);
   let p;

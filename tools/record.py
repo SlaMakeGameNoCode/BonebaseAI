@@ -62,8 +62,13 @@ with sync_playwright() as pw:
     def go(name):click('[data-do="'+name+'"]')
     def clip(name):click('[data-clip="'+name+'"]')
     def part(name):click('[data-part="'+name+'"] .partName')
-    guide='--studios' in sys.argv
-    if guide:
+    ik_guide='--ik' in sys.argv
+    guide=ik_guide or '--studios' in sys.argv
+    if ik_guide:
+        from walkthrough import subtitles
+        from foot_demo import contact_steps
+        cues=contact_steps(page,samples,go,click,pause,target)
+    elif guide:
         from walkthrough import studio_steps, subtitles
         cues=studio_steps(page,samples,go,click,pause,target)
     else:
@@ -114,7 +119,7 @@ with sync_playwright() as pw:
             index.write("file '"+name+"'\n")
             if i+1<len(frames):index.write(f'duration {frames[i+1][0]-time:.6f}\n')
     print('Captured',len(frames),'browser frames in',round(frames[-1][0]-frames[0][0],2),'seconds',flush=True)
-    output=out/('Khop2D-studios.mp4' if guide else 'Khop2D-demo.mp4')
+    output=out/('Khop2D-IK.mp4' if ik_guide else 'Khop2D-studios.mp4' if guide else 'Khop2D-demo.mp4')
     filters='fps=25'
     if guide:
         subtitles(folder,cues,frames[0][0],frames[-1][0])

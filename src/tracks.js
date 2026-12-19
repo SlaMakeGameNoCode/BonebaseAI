@@ -52,6 +52,7 @@ function resizeTracks(tracks,oldFrames,newFrames){
   return result;
 }
 function reverseCorrections(c){
+  if(c.ik)c.ik=remapContacts(c.ik,c.frames,c.frames,true);
   const last=c.frames-1,opposite=mode=>mode==='hold'?'jump':mode==='jump'?'hold':mode;
   if(c.edits)c.edits=Object.fromEntries(Object.entries(c.edits).map(([f,mods])=>[last-Number(f),mods]));
   for(const [id,row] of Object.entries(c.tracks||{})){

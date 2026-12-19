@@ -2,13 +2,29 @@
 
 Ghép mảnh ảnh 2D vào bộ xương có sẵn động tác. Thay đầu, áo hoặc kiếm một lần để dùng cho cả bộ chuyển động.
 
-[**Tải bản 1.2 kèm mẫu (.zip)**](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/downloads/Khop2D-1.2.zip) · [Chỉ tải ứng dụng](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/Khop2D.html) · [Chuyển động chạy](samples/Run.glb) · [Vẫy tay và đá chân](samples/Wave-Kick.glb)
+[**Tải bản 1.3 kèm mẫu (.zip)**](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/downloads/Khop2D-1.3.zip) · [Chỉ tải ứng dụng](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/Khop2D.html) · [Chuyển động chạy](samples/Run.glb) · [Vẫy tay và đá chân](samples/Wave-Kick.glb)
 
 ## Mở trên Windows
 
 Giải nén gói tải về rồi bấm đúp **Khop2D.html** để mở trong Chrome hoặc Edge. Ứng dụng chạy tại chỗ, không cần máy chủ hay tài khoản. Giao diện được thiết kế cho máy tính có chuột.
 
 ![Giao diện Khớp 2D](docs/images/editor.png)
+
+## Ghim chân (IK)
+
+IK giúp bạn đặt bàn chân và để ứng dụng tự tính cách gập đầu gối. Mở một trong ba dự án mẫu bằng nút **Mở**, sau đó nhấn **I**. Vòng **P** là chân phải và vòng **T** là chân trái.
+
+![Tạo bước đi bằng các đoạn ghim chân](docs/images/contacts.png)
+
+- **Plant.khop** giữ cả hai bàn chân trong 24 khung. Bấm **Mốc xương**, chọn khung 12 ở hàng **Gốc · Di chuyển** và kéo hông xuống. Chuyển về **Ghim chân** để xem số pixel lệch.
+- **Step.khop** tạo một bước từ tư thế đứng. Một chân trụ trong 24 khung, chân kia bước tới rồi trở về. Nhấn khung 7 và tăng **Nhấc** để thay đổi đường đi giữa hai vị trí.
+- **Run-IK.khop** dùng chuyển động 3D từ tệp mẫu tự tạo **Run.glb**. Chân phải được ghim từ khung 3 đến 5 và chân trái từ khung 8 đến 10.
+
+Để sửa chuyển động nhập, bấm **Ghim chân**, chọn chân rồi bấm **Tìm chạm đất**. Nút này chỉ gợi ý một đoạn gần mặt đất. Bạn cũng có thể kéo chọn một khoảng trên hàng thời gian hoặc nhập khung **Từ** và **đến**. Bấm **Ghim** để giữ vị trí ở khung đang xem. Kéo vòng tròn để đổi đích, chỉnh X, Y, Z để đổi vị trí trong không gian hoặc bấm **Chân phẳng** để đặt mũi chân ngang cổ chân. **Cả bài** chọn toàn bộ thời gian. **Ghim đôi** giữ cả hai chân trong đoạn vừa chọn.
+
+Để tạo bước không cần tệp 3D, dừng ở tư thế mong muốn, bấm **+** cạnh **Nhập động tác**, đặt thời lượng rồi chọn **Đặt mốc xương → Ghim chân**. Ghim chân trụ cả bài. Đặt hai đoạn cho chân bước và bật **Nối bước tới ghim sau** ở đoạn đầu. Dải màu liền là lúc giữ chân, nét đứt là lúc chuyển bước. Bấm **Áp dụng** hoặc **Tạo động tác**, sau đó **Ctrl + S** để lưu.
+
+Mỗi ghim giữ cả cổ chân và mũi chân theo tọa độ nhân vật. Hông có thể di chuyển để chân với tới đích. Nếu hai đích quá xa, ứng dụng giữ chiều dài chân và báo độ lệch. Kéo các đích gần lại hoặc điều chỉnh độ cao. Với nhân vật chạy tại chỗ, chỉ ghim đoạn thực sự cần đứng yên. Chuyển động của nhân vật do game điều khiển nằm ngoài tệp xuất.
 
 ## Thử trong một phút
 
@@ -34,7 +50,7 @@ Giải nén gói tải về rồi bấm đúp **Khop2D.html** để mở trong C
 - **Đều** chia đều góc xoay giữa hai mốc. **Êm dần** giảm tốc ở hai đầu. **Giữ nguyên** chờ đến mốc sau mới đổi. **Đổi ngay** chuyển ngay sau mốc hiện tại. Nếu không có mốc ở đầu hoặc cuối, xương về tư thế gốc tại đó. Bật **Nối cuối với đầu** để khép vòng.
 - Kéo mốc sang ô trống để dời. Giữ **Ctrl** khi kéo để nhân bản. Dùng **Ctrl + C** để chép và **Ctrl + V** để dán. Nhấn **Delete** hoặc nháy chuột phải để xóa mốc. **Ctrl + Z** và **Ctrl + Y** dùng trong cả hai bảng.
 - Dấu **+** cạnh **Nhập động tác** dùng tư thế đang xem làm điểm bắt đầu cho động tác mới. Bản gốc được giữ lại. Các mốc tính theo góc nhìn lúc bắt đầu chỉnh. Đổi góc máy về sau vẫn giữ hướng chuyển động đã tạo.
-- Dự án 1.1 mở được trong 1.2. Dự án đã lưu mốc xương hoặc động tác tự tạo cần bản 1.2 trở lên. Nút **Áp dụng** sửa dự án trong bộ nhớ. Nút **Lưu** tải tệp về máy.
+- Dự án 1.1 và 1.2 mở được trong 1.3. Dự án có mốc xương cần bản 1.2 trở lên. Dự án có ghim chân cần bản 1.3 trở lên. Nút **Áp dụng** sửa dự án trong bộ nhớ. Nút **Lưu** tải tệp về máy.
 
 ## Lắp hình riêng
 
@@ -73,19 +89,21 @@ node tools/samples.mjs
 node tools/build.mjs .
 node tests/motion.mjs
 node tests/tracks.mjs
+node tests/contacts.mjs
 python -X utf8 tests/art-review.py
 python -X utf8 tests/interaction.py Khop2D.html
 python -X utf8 tests/reassembly.py Khop2D.html
 python -X utf8 tests/paint.py Khop2D.html
 python -X utf8 tests/studios.py Khop2D.html
+python -X utf8 tests/contacts.py Khop2D.html
 python -X utf8 tests/compatibility.py Khop2D.html
 python -X utf8 tests/formats.py
 python -X utf8 tools/example.py Khop2D.html
-python -X utf8 tools/package.py 1.2
-python -X utf8 tests/release.py build/Khop2D-1.2.zip
+python -X utf8 tools/package.py 1.3
+python -X utf8 tests/release.py build/Khop2D-1.3.zip
 ```
 
-Phép kiểm cuối giải nén gói vào thư mục tạm, ngắt kết nối mạng của phiên thử rồi chạy lại trên cả Chrome và Edge. Để ghi hướng dẫn hai bảng mới trong cửa sổ thử, dùng `python -X utf8 tools/record.py build/Khop2D-1.2/Khop2D.html --studios` với FFmpeg và FFprobe có trong PATH. Video được lưu tại `checks/recording/Khop2D-studios.mp4`.
+Phép kiểm cuối giải nén gói vào thư mục tạm, ngắt kết nối mạng của phiên thử rồi chạy lại trên cả Chrome và Edge. Để ghi hướng dẫn ghim chân trong cửa sổ thử, dùng `python -X utf8 tools/record.py build/Khop2D-1.3/Khop2D.html --ik` với FFmpeg và FFprobe có trong PATH. Video được lưu tại `checks/recording/Khop2D-IK.mp4`.
 
 ## Tài liệu định dạng
 

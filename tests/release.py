@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 import base64, json, sys
 
 ROOT=Path(__file__).resolve().parents[1]
-release=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'build/Khop2D-1.2.zip')
+release=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'build/Khop2D-1.3.zip')
 with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
     folder=Path(d)
     with ZipFile(release) as z:
@@ -86,6 +86,14 @@ with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
         page.click('#acceptModal')
         expect(page.locator('#strip button')).to_have_count(10)
         assert page.input_value('#yaw')=='90'
+        for example_id,pinned in [('Plant',48),('Step',36),('Run-IK',6)]:
+            page.set_input_files('#projectInput',samples/(example_id+'.khop'))
+            expect(page.locator('[data-clip="demo-'+example_id.lower()+'"]')).to_be_visible()
+            page.click('[data-do=first]')
+            page.keyboard.press('i')
+            expect(page.locator('.ikPanel')).to_be_visible()
+            expect(page.locator('.planted')).to_have_count(pinned)
+            page.click('[data-do=cancelModal]')
         assert not errors,errors
         browser.close()
-        print('PASS',browser_name,'offline from ZIP, 17 images + 7 clips, 33 sample keys preserved across sheet import and GLB run at 90 degrees.',flush=True)
+        print('PASS',browser_name,'offline from ZIP, 17 images + 7 clips, 33 sample keys preserved across sheet import, GLB run at 90 degrees and 3 foot IK projects.',flush=True)

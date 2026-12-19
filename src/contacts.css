@@ -1,0 +1,76 @@
+/* Foot contact mode shares the skeletal pose board with rotation keys. */
+.ikModes,.ikFeet{display:flex;gap:3px;border:1px solid #354253;background:#131922;border-radius:9px;padding:3px}
+.ikModes button,.ikFeet button{height:28px;font-size:12px;font-weight:600;white-space:nowrap}
+.ikModes button.active,.ikFeet button.active{background:#26463f;color:#82f0d1}
+.keyStudio .modalHead h2{max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ikPanel{display:flex;flex-direction:column;gap:10px;padding:14px 16px;overflow:auto;min-height:0;border-left:1px solid var(--line2);background:#191f29}
+.ikPanel button{white-space:nowrap}
+.ikPanel .ikFeet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ikFeet i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb371}
+.ikFeet button[data-leg$="L"] i{background:#77c9f8}
+.ikPeriod,.ikXYZ,.ikShortcuts,.ikConnect,.ikReadout,#ikLegend{display:flex;align-items:center;gap:7px}
+.ikPeriod,.ikXYZ,.ikConnect{justify-content:space-between}
+.ikPanel label{font-size:12px;color:#b9c7da;display:flex;align-items:center;gap:6px;white-space:nowrap;margin:0}
+.ikPanel .ikPeriod input[type=number],.ikPanel .ikConnect input[type=number]{width:48px;padding-inline:1px;height:29px}
+.ikPeriod #ikApply{flex:1}
+.ikXYZ label{flex:1;min-width:0}
+.ikXYZ label input[type=number]{width:100%!important;padding:2px;height:27px;font-variant-numeric:tabular-nums}
+.ikPanel .ikShortcuts button.toolLabel{padding:0 6px;gap:4px;flex:1;font-size:12px}
+.ikShortcuts button svg{width:14px}
+.ikPanel .ikShortcuts #ikDetect{flex:1.4}
+.ikPanel .ikShortcuts #ikFull{flex:.75}
+.ikPanel .ikShortcuts #ikBoth{flex:1.05}
+.ikMode #ikLegend span:first-child i{border:none;height:5px;background:linear-gradient(90deg,#ffb371 0 50%,#77c9f8 50% 100%);vertical-align:middle}
+.ikReadout{border-top:1px solid #34404e;padding-top:8px}
+.ikReadout strong{color:var(--mint);font-size:13px}
+.ikReadout small{font-size:12px;color:#c9d4df}
+.ikReadout .warning,#poseTip.warning{color:#ffb081}
+#ikPoseFields{display:grid;gap:9px}
+.ikRoute{display:flex;gap:5px;flex-wrap:wrap}
+.ikRoute button{height:25px;padding:2px 9px;background:#27313f;font-size:11px!important}
+.ikRoute button.active{background:#29463f;color:#7ce3c8}
+.ikPrompt{font-size:11.5px;line-height:1.55;color:#9aacc1}
+#ikLegend{display:none;padding:6px 14px;border-top:1px solid var(--line2);font-size:12px;gap:24px;background:#191e27;color:#b4c3d2}
+#ikLegend i{display:inline-block;vertical-align:middle;margin-right:8px;width:20px;border-top:4px solid #62d7bb;border-radius:3px}
+#ikLegend span:nth-child(2) i{border-top:2px dashed #b4adf8}
+#ikSummary{margin-left:auto}
+.ikMode #ikLegend{display:flex}
+.ikMode .trackStudio{grid-template-rows:minmax(250px,1fr) auto auto auto}
+.ikMode #keyScroll{height:calc(28px + var(--row) * 2 + 15px);--row:38px;scrollbar-gutter:auto}
+.ikMode #keyScroll:has([data-track=palmR].support){height:calc(28px + var(--row) * 4 + 13px);--row:29px}
+.ikMode .trackLine:not(.support),.ikMode .trackToolbox .check{display:none}
+.ikMode .trackLine{background:#151c26}
+.ikMode .trackLine.picked{background:#1e2f33}
+.ikMode .trackLine .trackCell{cursor:crosshair!important}
+.ikMode .trackCell.pinSelection{box-shadow:inset 0 0 0 1px #508c81!important;background:#26443f!important}
+.ikMode .trackCell.current{box-shadow:inset 0 0 0 2px #78f2d0!important}
+.ikMode .trackCell:before{width:5px;height:5px;transform:none;background:#475667;border-radius:50%;box-shadow:none}
+.trackCell.planted:after,.trackCell.swing:after{content:"";height:3px;background:#65d9ba;position:absolute;bottom:2px;left:0;right:-1px}
+.trackCell.swing:after{height:0;border-top:2px dashed #b4adf8;background:transparent}
+.ikMode .trackCell.planted:after{height:11px;bottom:calc(50% - 5px);background:var(--tag)}
+.ikMode .trackCell.swing:after{bottom:calc(50% - 1px)}
+.ikMode .trackCell.plantStart:after{border-radius:5px 0 0 5px;left:4px}
+.ikMode .trackCell.plantEnd:after{border-radius:0 5px 5px 0;right:4px}
+.ikMode .trackCell.plantStart.plantEnd:after{border-radius:5px}
+.ikMode .trackCell.planted:before,.ikMode .trackCell.swing:before{visibility:hidden}
+.ikMode .trackCaption small{color:var(--mint)}
+.ikMode .trackCaption small:empty{display:none}
+.ikMode .trackToolbox{padding-block:2px}
+@media(max-width:1310px){
+ .ikPanel .ikShortcuts button.toolLabel svg{display:none}
+ .ikPanel{padding-inline:11px}
+ .ikPeriod label,.ikConnect label{gap:4px}
+}
+@media(max-height:760px){
+ .ikPanel{gap:7px;padding-block:9px}
+ #ikPoseFields{gap:6px}
+ .ikMode #keyScroll{--row:32px}
+ .ikPrompt{display:none}
+ .ikMode #keyScroll:has([data-track=palmR].support){--row:24px}
+}
+@media(max-width:1000px){
+ .top .studioLinks button{padding:0 4px}
+ .top .nameBlock{max-width:100px}
+ .top #projectName{max-width:100%}
+ .ikModes .toolLabel svg{display:none}
+}

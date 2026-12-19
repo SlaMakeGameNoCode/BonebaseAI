@@ -35,6 +35,7 @@ function doAction(intent){
     case 'paint':paintDialog();break;
     case 'sheet':sheetDialog();break;
     case 'tracks':tracksDialog();break;
+    case 'contacts':tracksDialog(null,true);break;
     case 'makeMotion':newMotionDialog();break;
     case 'visible':change(()=>p.hidden=!p.hidden);break;
     case 'flipPart':change(()=>p.mirror=!p.mirror);break;
@@ -265,7 +266,7 @@ function keyPress(e){
   }
   if(e.target.closest('[data-part]')&&key==='enter'){choosePart(e.target.closest('[data-part]').dataset.part);return}
   const intent=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',o:'open',s:'save',e:'export'}[key]):
-    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
+    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',i:'contacts',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
   if(intent&&!e.altKey){e.preventDefault();if(e.target.id==='projectName')e.target.blur();doAction(intent)}
   if(key==='escape'){
     if(V.editPose){V.editPose=false;inspector();drawStage()}

@@ -141,6 +141,9 @@ async function sheetExport(project,{frames,tags},columns,name,zip){
   const sheet=newCanvas(cols*cell,rows*cell),ctx=sheet.getContext('2d');
   const json={frames:[],meta:{app:'Khop 2D',image:name+'.png',format:'RGBA8888',size:{w:sheet.width,h:sheet.height},scale:'1',frameTags:tags},
     khop:{unit:'px',origin:'top-left of frame',joints:{handR:[],handL:[],head:[],hips:[],ankleR:[],ankleL:[]}}};
+  if(frames.some(f=>f.clip.ik)){
+    for(const side of sides)for(const key of ['hip','knee','toe'])json.khop.joints[key+side]=[];
+  }
   for(const f of frames){
     const plan=renderPlan(project,f.clip,f.frame);
     const x=(f.index%cols)*cell,y=Math.floor(f.index/cols)*cell;

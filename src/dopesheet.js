@@ -14,15 +14,16 @@ function newMotionDialog(){
     },565);
   previewPixels($('motionStill'),renderPlan(S,src,frame));$('actionName').select();
 }
-function tracksDialog(created=null){
+function tracksDialog(created=null,startIK=false){
   const clip={...(created||current())},start=created?0:V.frame;
   clip.tracks=structuredClone(clip.tracks||{});
   clip.trackView=clip.trackView||trackViewOf(S,clip);
   clip.wrapTracks=!!clip.wrapTracks;
   clip.edits=structuredClone(clip.edits||{});
+  clip.ik=structuredClone(clip.ik||{});
   let id=selected().bone;
   const project={...S,camera:{...S.camera},clips:created?[...S.clips,clip]:S.clips.map(c=>c.id===clip.id?clip:c)};
-  const base={...clip,tracks:null,edits:null};
+  const base={...clip,tracks:null,edits:null,ik:null};
   const param=i=>'<div class="axis"><label for="keyValue'+i+'"></label><input type="range" id="keySlide'+i+'">'+
     '<input type="number" id="keyValue'+i+'"></div>';
   const markup='<div class="trackStudio"><div class="trackTop">'+
@@ -44,7 +45,7 @@ function tracksDialog(created=null){
     toolButton('keyPaste','Dán mốc đã chép (Ctrl + V)','paste','Dán mốc')+
     toolButton('resetRow','Xóa tất cả mốc của xương này, có thể hoàn tác','reset')+'</div>'+
     '<button id="clearExact" hidden title="Bỏ các hiệu chỉnh riêng của khung này">Bỏ sửa riêng ở khung này</button>'+
-    '</section></div>'+
+    '</section>'+contactPanel(project,clip)+'</div>'+
     '<div class="trackToolbox">'+transportBar()+
     '<div class="keyNav">'+toolButton('keyPrev','Về mốc trước ([)','prev')+'<span id="keyCount"></span>'+toolButton('keyNext','Tới mốc sau (])','next')+'</div>'+
     checkField('keyWrap','Nối cuối với đầu',clip.wrapTracks)+'<span class="flex"></span>'+
@@ -61,15 +62,17 @@ function tracksDialog(created=null){
   const valueAt=(f=clock.frame)=>readTrack(keys(),f,clip.frames,clip.wrapTracks);
   const rowFor=name=>rows.querySelector('[data-track="'+name+'"]');
   let copied=null,showBones=true,ghost=false,drag=null,scrub=null,inputStart=null,plan,step=0,lastFrame=-1,selectedRow,lastId,manualZoom=false;
+  let supports;
   const record=studioHistory(restore);
   const clock=player(clip,start,false,render);
   function state(){
     return {id,frame:clock.frame,tracks:structuredClone(clip.tracks),wrap:clip.wrapTracks,
-      edits:structuredClone(clip.edits),camera:{...project.camera}};
+      edits:structuredClone(clip.edits),ik:structuredClone(clip.ik),camera:{...project.camera}};
   }
   function restore(s){
-    clip.tracks=structuredClone(s.tracks);clip.wrapTracks=s.wrap;clip.edits=structuredClone(s.edits);
+    clip.tracks=structuredClone(s.tracks);clip.wrapTracks=s.wrap;clip.edits=structuredClone(s.edits);clip.ik=structuredClone(s.ik);supports.reset();
     project.camera={...s.camera};id=s.id;
+    if(supports.active&&!supports.isLeg(id))supports.mode(false,false);
     buildRows();clock.seek(s.frame);revealRow();
   }
   function commit(before){
@@ -83,23 +86,27 @@ function tracksDialog(created=null){
       delete result.tracks;delete result.trackView;delete result.wrapTracks;
     }
     if(!Object.keys(result.edits).length)delete result.edits;
+    if(!Object.keys(result.ik).length)delete result.ik;
     change(()=>{
       if(created)S.clips.push(result);else S.clips[S.clips.findIndex(c=>c.id===result.id)]=result;
       S.camera={...project.camera};S.active=result.id;V.frame=clock.frame;V.editPose=false;setPlay(false);
     });
     const n=Object.values(clip.tracks).reduce((a,b)=>a+b.length,0);
-    return 'Đã lưu '+n+' mốc cho '+result.name+'.';
+    const pins=Object.values(clip.ik).flat().length;
+    return 'Đã lưu '+n+' mốc'+(pins?' và '+pins+' đoạn ghim chân':'')+' cho '+result.name+'.';
   }
   function refreshRow(name){
     const row=rowFor(name),list=clip.tracks[name]||[];
-    row.querySelector('small').textContent=list.length||'';
+    row.querySelector('small').textContent=(supports?.active&&supports.isLeg(name)?clip.ik[name]?.length:list.length)||'';
     const cells=row.children;
+    row.classList.toggle('support',!!supports?.isLeg(name));
     for(let i=0;i<clip.frames;i++){
       const el=cells[i+1],key=keyAt(name,i);
       el.classList.toggle('keyed',!!key);
       el.classList.toggle('hold',key?.curve==='hold');
       el.classList.toggle('linked',!key&&!!list.length&&(clip.wrapTracks||(i>list[0].frame&&i<list.at(-1).frame)));
       el.title=TRACKS[name][0]+' · Khung '+(i+1)+(key?' · '+CURVES[key.curve]+' · Kéo để dời':' · Nháy đúp để đặt mốc');
+      if(supports?.isLeg(name))supports.mark(el,name,i);
     }
   }
   function buildRows(){
@@ -192,7 +199,7 @@ function tracksDialog(created=null){
     pixels.getContext('2d').putImageData(image,0,0);
     drawWire($('keySource'),poseAt(base,frame,project),S.camera.yaw+(clip.yaw||0));
     $('poseFit').classList.toggle('cut',isClipped(plan));
-    drawOverlay();highlight(frame);syncFields(frame);
+    drawOverlay();highlight(frame);syncFields(frame);supports?.sync(frame,plan);
   }
   // Canvas helpers work in output-image coordinates, independent of display scale.
   function endpoints(name){
@@ -211,6 +218,8 @@ function tracksDialog(created=null){
       ct.globalAlpha=clock.playing?.46:.66;
       drawSkeleton(ct,plan.joints,z,0,0,3,true);ct.globalAlpha=1;
     }
+    if(supports?.active){supports.draw(ct,z,plan);return}
+    if(clip.ik&&!clock.playing&&showBones)supports?.drawFixed(ct,z,plan);
     if(clock.playing||(!showBones&&plan.layers.length))return;
     const [p,q]=endpoints(id);
     const line=(width,color)=>{
@@ -296,6 +305,7 @@ function tracksDialog(created=null){
   $('poseFit').onclick=()=>edit(()=>{project.camera=fitAll(project,project.clips)});
   cv.onpointerdown=e=>{
     if(e.button!==0||drag)return;
+    if(supports.active){supports.down(e);return}
     e.preventDefault();cv.focus({preventScroll:true});clock.setPlay(false);
     const [x,y]=screenPoint(e),target=pickBone(x,y);
     if(!target){clock.update();return}
@@ -305,6 +315,7 @@ function tracksDialog(created=null){
     cv.setPointerCapture(e.pointerId);
   };
   cv.onpointermove=e=>{
+    if(supports.dragging){supports.move(e);return}
     if(!drag||e.pointerId!==drag.pointer)return;
     const [x,y]=screenPoint(e),d=drag;
     if(!d.moved&&Math.hypot(x-d.x,y-d.y)*cv.clientWidth/plan.size<2)return;
@@ -324,7 +335,8 @@ function tracksDialog(created=null){
     }
     setKey(key,false);
   };
-  function endPoseDrag(){
+  function endPoseDrag(e){
+    if(supports.dragging){supports.up(e);return}
     if(!drag)return;
     const d=drag;drag=null;
     if(d.moved){commit(d.before);refreshRow(id);clock.update()}
@@ -341,10 +353,12 @@ function tracksDialog(created=null){
     e.preventDefault();grid.focus({preventScroll:true});
     const f=+cell.dataset.step;
     choose(name||id,f,false);
+    if(supports.active&&name){supports.selectSpan(e,cell,name,f);return}
     scrub={pointer:e.pointerId,f,to:f,key:name&&keyAt(name,f),copy:e.ctrlKey||e.altKey};
     cell.setPointerCapture(e.pointerId);
   };
   grid.onpointermove=e=>{
+    if(supports.selecting){supports.extendSpan(e,frameUnder(e));return}
     if(!scrub||scrub.pointer!==e.pointerId)return;
     const view=grid.getBoundingClientRect();
     if(e.clientX>=view.right-22)grid.scrollLeft+=step;
@@ -359,6 +373,7 @@ function tracksDialog(created=null){
     clock.seek(f);
   };
   function endScrub(e){
+    if(supports.selecting){supports.finishSpan(e);return}
     if(!scrub||scrub.pointer!==e.pointerId)return;
     const {f,to,key,copy}=scrub;scrub=null;$('keyDragTo').hidden=true;
     if(!key||f===to)return;
@@ -375,20 +390,23 @@ function tracksDialog(created=null){
   grid.ondblclick=e=>{
     const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.trackCell');if(!cell)return;
     const name=cell.closest('[data-track]').dataset.track;choose(name,+cell.dataset.step,false);
+    if(supports.active){$('ikApply').click();return}
     if(!keyAt(name,clock.frame))$('keyAdd').click();
   };
   grid.oncontextmenu=e=>{
     e.preventDefault();const cell=e.target.closest('.trackCell');if(!cell)return;
     choose(cell.closest('[data-track]').dataset.track,+cell.dataset.step,false);
-    $('keyDelete').click();
+    $(supports.active?'ikRemove':'keyDelete').click();
   };
   $('keysWider').onclick=()=>{manualZoom=true;resizeColumns(step+6)};
   $('keysSmaller').onclick=()=>{manualZoom=true;resizeColumns(step-6)};
   $('keysFit').onclick=()=>{manualZoom=false;resizeColumns()};
   modalKeys=(e,key,ctrl)=>{
-    if(drag||scrub){if(ctrl)e.preventDefault();return}
+    if(drag||scrub||supports.dragging||supports.selecting){if(ctrl)e.preventDefault();return}
     if(studioShortcut(e,key,ctrl))return;
     if(!ctrl&&playbackKeys(e,key))return;
+    if(!ctrl&&key==='i'){e.preventDefault();supports.mode(!supports.active);return}
+    if(supports.active&&supports.keys(e,key,ctrl))return;
     const action=ctrl?({c:'keyCopy',v:'keyPaste'})[key]:
       ({k:'keyAdd',delete:'keyDelete',backspace:'keyDelete','[':'keyPrev',']':'keyNext',x:'keyShowBones',o:'keyShowGhost'})[key];
     if(action){e.preventDefault();$(action).click();return}
@@ -402,7 +420,10 @@ function tracksDialog(created=null){
   const note=clip.trackView;
   badge('viewLabel','Trục đặt mốc · '+fmt(note.yaw)+'° / '+fmt(note.tilt)+'°'+(note.flip?' · Lật':''));
   toggleTool($('keyShowBones'),showBones);toggleTool($('keyShowGhost'),ghost);
+  supports=mountContacts({project,clip,clock,grid,cv,rowFor,refreshRow,choose,screenPoint,state,commit,commitNumber,
+    get id(){return id},get plan(){return plan},resize:()=>resizeColumns(manualZoom?step:0)});
   buildRows();resizeColumns();clock.update();revealRow();
+  if(startIK)supports.mode(true);
   grid.focus({preventScroll:true});
   const observer=new ResizeObserver(()=>{
     if(!cv.isConnected)return;

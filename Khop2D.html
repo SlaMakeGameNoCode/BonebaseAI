@@ -425,6 +425,83 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
  .motionSource{padding-block:6px;gap:4px}
  #keyScroll{--row:23px}
 }
+
+/* Foot contact mode shares the skeletal pose board with rotation keys. */
+.ikModes,.ikFeet{display:flex;gap:3px;border:1px solid #354253;background:#131922;border-radius:9px;padding:3px}
+.ikModes button,.ikFeet button{height:28px;font-size:12px;font-weight:600;white-space:nowrap}
+.ikModes button.active,.ikFeet button.active{background:#26463f;color:#82f0d1}
+.keyStudio .modalHead h2{max-width:35%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ikPanel{display:flex;flex-direction:column;gap:10px;padding:14px 16px;overflow:auto;min-height:0;border-left:1px solid var(--line2);background:#191f29}
+.ikPanel button{white-space:nowrap}
+.ikPanel .ikFeet{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.ikFeet i{display:inline-block;width:7px;height:7px;border-radius:50%;background:#ffb371}
+.ikFeet button[data-leg$="L"] i{background:#77c9f8}
+.ikPeriod,.ikXYZ,.ikShortcuts,.ikConnect,.ikReadout,#ikLegend{display:flex;align-items:center;gap:7px}
+.ikPeriod,.ikXYZ,.ikConnect{justify-content:space-between}
+.ikPanel label{font-size:12px;color:#b9c7da;display:flex;align-items:center;gap:6px;white-space:nowrap;margin:0}
+.ikPanel .ikPeriod input[type=number],.ikPanel .ikConnect input[type=number]{width:48px;padding-inline:1px;height:29px}
+.ikPeriod #ikApply{flex:1}
+.ikXYZ label{flex:1;min-width:0}
+.ikXYZ label input[type=number]{width:100%!important;padding:2px;height:27px;font-variant-numeric:tabular-nums}
+.ikPanel .ikShortcuts button.toolLabel{padding:0 6px;gap:4px;flex:1;font-size:12px}
+.ikShortcuts button svg{width:14px}
+.ikPanel .ikShortcuts #ikDetect{flex:1.4}
+.ikPanel .ikShortcuts #ikFull{flex:.75}
+.ikPanel .ikShortcuts #ikBoth{flex:1.05}
+.ikMode #ikLegend span:first-child i{border:none;height:5px;background:linear-gradient(90deg,#ffb371 0 50%,#77c9f8 50% 100%);vertical-align:middle}
+.ikReadout{border-top:1px solid #34404e;padding-top:8px}
+.ikReadout strong{color:var(--mint);font-size:13px}
+.ikReadout small{font-size:12px;color:#c9d4df}
+.ikReadout .warning,#poseTip.warning{color:#ffb081}
+#ikPoseFields{display:grid;gap:9px}
+.ikRoute{display:flex;gap:5px;flex-wrap:wrap}
+.ikRoute button{height:25px;padding:2px 9px;background:#27313f;font-size:11px!important}
+.ikRoute button.active{background:#29463f;color:#7ce3c8}
+.ikPrompt{font-size:11.5px;line-height:1.55;color:#9aacc1}
+#ikLegend{display:none;padding:6px 14px;border-top:1px solid var(--line2);font-size:12px;gap:24px;background:#191e27;color:#b4c3d2}
+#ikLegend i{display:inline-block;vertical-align:middle;margin-right:8px;width:20px;border-top:4px solid #62d7bb;border-radius:3px}
+#ikLegend span:nth-child(2) i{border-top:2px dashed #b4adf8}
+#ikSummary{margin-left:auto}
+.ikMode #ikLegend{display:flex}
+.ikMode .trackStudio{grid-template-rows:minmax(250px,1fr) auto auto auto}
+.ikMode #keyScroll{height:calc(28px + var(--row) * 2 + 15px);--row:38px;scrollbar-gutter:auto}
+.ikMode #keyScroll:has([data-track=palmR].support){height:calc(28px + var(--row) * 4 + 13px);--row:29px}
+.ikMode .trackLine:not(.support),.ikMode .trackToolbox .check{display:none}
+.ikMode .trackLine{background:#151c26}
+.ikMode .trackLine.picked{background:#1e2f33}
+.ikMode .trackLine .trackCell{cursor:crosshair!important}
+.ikMode .trackCell.pinSelection{box-shadow:inset 0 0 0 1px #508c81!important;background:#26443f!important}
+.ikMode .trackCell.current{box-shadow:inset 0 0 0 2px #78f2d0!important}
+.ikMode .trackCell:before{width:5px;height:5px;transform:none;background:#475667;border-radius:50%;box-shadow:none}
+.trackCell.planted:after,.trackCell.swing:after{content:"";height:3px;background:#65d9ba;position:absolute;bottom:2px;left:0;right:-1px}
+.trackCell.swing:after{height:0;border-top:2px dashed #b4adf8;background:transparent}
+.ikMode .trackCell.planted:after{height:11px;bottom:calc(50% - 5px);background:var(--tag)}
+.ikMode .trackCell.swing:after{bottom:calc(50% - 1px)}
+.ikMode .trackCell.plantStart:after{border-radius:5px 0 0 5px;left:4px}
+.ikMode .trackCell.plantEnd:after{border-radius:0 5px 5px 0;right:4px}
+.ikMode .trackCell.plantStart.plantEnd:after{border-radius:5px}
+.ikMode .trackCell.planted:before,.ikMode .trackCell.swing:before{visibility:hidden}
+.ikMode .trackCaption small{color:var(--mint)}
+.ikMode .trackCaption small:empty{display:none}
+.ikMode .trackToolbox{padding-block:2px}
+@media(max-width:1310px){
+ .ikPanel .ikShortcuts button.toolLabel svg{display:none}
+ .ikPanel{padding-inline:11px}
+ .ikPeriod label,.ikConnect label{gap:4px}
+}
+@media(max-height:760px){
+ .ikPanel{gap:7px;padding-block:9px}
+ #ikPoseFields{gap:6px}
+ .ikMode #keyScroll{--row:32px}
+ .ikPrompt{display:none}
+ .ikMode #keyScroll:has([data-track=palmR].support){--row:24px}
+}
+@media(max-width:1000px){
+ .top .studioLinks button{padding:0 4px}
+ .top .nameBlock{max-width:100px}
+ .top #projectName{max-width:100%}
+ .ikModes .toolLabel svg{display:none}
+}
 </style>
 </head>
 <body>
@@ -437,6 +514,7 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
   <div class="studioLinks">
     <button data-do="sheet" data-i="sheet" title="Vẽ tất cả bộ phận và xem chuyển động (B)">Bảng vẽ</button>
     <button data-do="tracks" data-i="keys" title="Chỉnh từng xương theo thời gian (K)">Mốc xương</button>
+    <button data-do="contacts" data-i="pin" title="Ghim bàn chân theo đoạn và tạo bước đi (I)">Ghim chân</button>
   </div>
   <div class="flex"></div>
   <button class="icon" data-i="help" data-do="help" title="Hướng dẫn và phím tắt (?)"></button>
@@ -509,7 +587,7 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
    <div id="inspectorBody"></div>
  </aside>
 </main>
-<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.2</span></footer>
+<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.3</span></footer>
 <input type="file" id="imageInput" accept=".png,.webp,.jpg,.jpeg" hidden>
 <input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg,.zip,.json" multiple hidden>
 <input type="file" id="projectInput" accept=".khop,.json" hidden>
@@ -627,6 +705,11 @@ function extras(p,t,kind){
   return p;
 }
 function poseAt(clip,frame,rig){
+  const p=basePoseAt(clip,frame,rig);
+  if(clip.ik)solveContacts(p,clip,frame,rig);
+  return p;
+}
+function basePoseAt(clip,frame,rig){
   const n=clip.frames, f=clip.kind==='import'&&!clip.cyclic?frame/Math.max(n-1,1):frame/n;
   const t=mix(clip.start,clip.end,clip.reverse?1-f:f);
   let p;
@@ -742,6 +825,7 @@ function resizeTracks(tracks,oldFrames,newFrames){
   return result;
 }
 function reverseCorrections(c){
+  if(c.ik)c.ik=remapContacts(c.ik,c.frames,c.frames,true);
   const last=c.frames-1,opposite=mode=>mode==='hold'?'jump':mode==='jump'?'hold':mode;
   if(c.edits)c.edits=Object.fromEntries(Object.entries(c.edits).map(([f,mods])=>[last-Number(f),mods]));
   for(const [id,row] of Object.entries(c.tracks||{})){
@@ -814,6 +898,155 @@ function validateTracks(clip){
       const v=clip.fixedPose[id];return Array.isArray(v)&&v.length===3&&v.every(n=>validNumber(n,-1e6,1e6));
     }),'Tư thế nền bị thiếu khớp hoặc không hợp lệ.');
   }
+}
+
+// contacts
+// World-space support intervals. A contact fixes both the ankle and the toe,
+// including yaw and pitch. Targets are evaluated before any secondary bones.
+const xyz=(p,limit=1000000)=>Array.isArray(p)&&p.length===3&&p.every(n=>validNumber(n,-limit,limit));
+function cameraDelta(x,y,camera,clip,scale=1){
+  const a=camera.tilt*DEG;
+  return yaw3([(camera.flip?-x:x)/scale,-y*Math.cos(a)/scale,y*Math.sin(a)/scale],-(camera.yaw+(clip.yaw||0))*DEG);
+}
+function legChains(project){
+  const result={};
+  for(const s of sides){
+    result['foot'+s]=['hip'+s,'knee'+s,'ankle'+s,'toe'+s];
+    if(project?.rig?.type==='fox')result['palm'+s]=['shoulder'+s,'elbow'+s,'hand'+s,'tip'+s];
+  }
+  return result;
+}
+function newContact(p,leg,start,end,project){
+  const [a,b,c,d]=legChains(project)[leg];
+  const ray=unit(sub(p[c],p[a])),mid=sub(p[b],p[a]);
+  const guide=sub(mid,mul(ray,dot(mid,ray)));
+  const pole=unit(guide,[0,0,leg.startsWith('palm')?-1:1]);
+  return {start,end,point:p[c].slice(),foot:sub(p[d],p[c]),pole,link:false,lift:4};
+}
+function rangeAt(row,frame){
+  return row?.find(k=>k.start<=frame&&frame<=k.end);
+}
+function contactAt(row,frame){
+  if(!row?.length)return;
+  let prev;
+  for(const k of row){
+    if(frame>=k.start&&frame<=k.end)return k;
+    if(frame<k.start){
+      if(!prev?.link)return;
+      const t=(frame-prev.end)/(k.start-prev.end),u=smooth(t);
+      const point=lerp3(prev.point,k.point,u);
+      point[1]+=Math.sin(t*Math.PI)*prev.lift;
+      const foot=mul(unit(lerp3(prev.foot,k.foot,u),unit(prev.foot)),mix(len(prev.foot),len(k.foot),u));
+      return {point,foot,pole:unit(lerp3(prev.pole,k.pole,u),prev.pole),swing:true};
+    }
+    prev=k;
+  }
+}
+function putContact(ik,id,entry){
+  // Replacing a subrange preserves the unaffected parts of existing locks.
+  const row=[];
+  for(const k of ik[id]||[]){
+    if(k.end<entry.start||k.start>entry.end)row.push(k);
+    else{
+      if(k.start<entry.start)row.push({...k,end:entry.start-1,link:false});
+      if(k.end>entry.end)row.push({...k,start:entry.end+1});
+    }
+  }
+  row.push(entry);ik[id]=row.sort((a,b)=>a.start-b.start);
+}
+function remapContacts(ik,oldFrames,newFrames,reverse=false){
+  const map=n=>Math.round((reverse?oldFrames-1-n:n)*(newFrames-1)/(oldFrames-1));
+  const result={};
+  for(const [id,row] of Object.entries(ik)){
+    row.forEach((k,i)=>{
+      const item={...k,start:map(reverse?k.end:k.start),end:map(reverse?k.start:k.end)};
+      if(reverse){item.link=row[i-1]?.link||false;item.lift=row[i-1]?.lift??4}
+      putContact(result,id,item);
+    });
+  }
+  return result;
+}
+function validateContacts(clip,project){
+  if(clip.ik==null)return;
+  const why='Khoảng ghim chân bị trùng hoặc vị trí chân không hợp lệ.';
+  checkOk(typeof clip.ik==='object'&&!Array.isArray(clip.ik),why);
+  for(const [id,row] of Object.entries(clip.ik)){
+    checkOk(Object.hasOwn(legChains(project),id)&&Array.isArray(row)&&row.length<=clip.frames,why);
+    let end=-1;
+    for(const k of row){
+      checkOk(k&&Number.isInteger(k.start)&&Number.isInteger(k.end)&&k.start>end&&k.end>=k.start&&k.end<clip.frames&&
+        xyz(k.point)&&xyz(k.foot,10000)&&xyz(k.pole,1.001)&&Math.abs(len(k.pole)-1)<.002&&
+        typeof k.link==='boolean'&&validNumber(k.lift,0,80),why);
+      end=k.end;
+    }
+  }
+}
+function solveContacts(p,clip,frame,project){
+  const chains=legChains(project),constraints=[];
+  for(const [id,row] of Object.entries(clip.ik)){
+    const target=contactAt(row,frame);if(!target)continue;
+    const [a,b,c,d]=chains[id],u=len(sub(p[b],p[a])),v=len(sub(p[c],p[b]));
+    if(u<1e-6||v<1e-6)continue;
+    constraints.push({a,b,c,d,u,v,...target});
+  }
+  if(!constraints.length)return;
+  // Move the body only as far as necessary to reach the planted feet.
+  // Alternating projections keep both segments rigid even for an impossible
+  // stance. Retain the position with the lowest worst residual for feedback.
+  const correction=(k,shift)=>{
+    const ray=sub(k.point,add(p[k.a],shift)),d=len(ray);
+    const wanted=clamp(d,Math.abs(k.u-k.v)+1e-6,k.u+k.v-1e-6);
+    return mul(unit(ray,[0,-1,0]),d-wanted);
+  };
+  let shift=[0,0,0],best=shift,error=Infinity;
+  for(let i=0;i<64;i++){
+    const diffs=constraints.map(k=>correction(k,shift));
+    const worst=Math.max(...diffs.map(len));
+    if(worst<error){best=shift;error=worst}
+    if(worst<1e-7)break;
+    const sum=diffs.reduce(add,[0,0,0]);
+    if(len(sum)<1e-8)break;
+    shift=add(shift,mul(sum,1/diffs.filter(d=>len(d)>0).length));
+  }
+  if(len(best)>0)for(const key of Object.keys(p))p[key]=add(p[key],best);
+  for(const {a,b,c,d,u,v,point,foot,pole} of constraints){
+    const line=sub(point,p[a]),dir=unit(line,[0,-1,0]);
+    const dist=clamp(len(line),Math.abs(u-v)+1e-7,u+v-1e-7);
+    const along=(u*u+dist*dist-v*v)/(2*dist);
+    const perp=unit(sub(pole,mul(dir,dot(dir,pole))),unit(cross(dir,Math.abs(dir[0])<.8?[1,0,0]:[0,0,1])));
+    const reach=add(p[a],mul(dir,dist));
+    p[b]=add(p[a],add(mul(dir,along),mul(perp,Math.sqrt(Math.max(0,u*u-along*along)))));
+    const extra=c.startsWith('hand')?'blade'+c.at(-1):null;
+    if(extra)p[extra]=add(p[extra],sub(reach,p[c]));
+    p[c]=reach;p[d]=add(reach,foot);
+  }
+}
+function contactErrors(p,clip,frame,project){
+  const result={};
+  for(const [id,chain] of Object.entries(legChains(project))){
+    const k=contactAt(clip.ik?.[id],frame);
+    if(k)result[id]=len(sub(p[chain[2]],k.point));
+  }
+  return result;
+}
+function detectStance(project,clip,id){
+  // Find low, flat sections. Do not treat a planted foot moving backwards
+  // during an in-place walk as a stationary target until the artist applies it.
+  const [,,a,b]=legChains(project)[id],rows=[];
+  const poses=Array.from({length:clip.frames},(_,f)=>basePoseAt(clip,f,project));
+  const scale=Math.max(.25,len(sub(poses[0][a],poses[0][b]))/6);
+  // Contact can move from the heel to the toes within a single sample.
+  // Sparse clips need a wider band around the local ground estimate.
+  const y=poses.map(p=>Math.min(p[a][1],p[b][1]+.25*scale)),ground=Math.min(...y);
+  const band=clamp(20/clip.frames,1.35,2.2)*scale;
+  const low=poses.map((p,i)=>y[i]-ground<=band&&p[b][1]-p[a][1]>-2.6*scale);
+  for(let i=0;i<low.length;){
+    if(!low[i]){i++;continue}
+    const start=i;
+    while(i<low.length&&low[i])i++;
+    if(i-start>=2)rows.push(newContact(poses[Math.floor((start+i-1)/2)],id,start,i-1,project));
+  }
+  return rows;
 }
 
 // art
@@ -1786,6 +2019,9 @@ async function sheetExport(project,{frames,tags},columns,name,zip){
   const sheet=newCanvas(cols*cell,rows*cell),ctx=sheet.getContext('2d');
   const json={frames:[],meta:{app:'Khop 2D',image:name+'.png',format:'RGBA8888',size:{w:sheet.width,h:sheet.height},scale:'1',frameTags:tags},
     khop:{unit:'px',origin:'top-left of frame',joints:{handR:[],handL:[],head:[],hips:[],ankleR:[],ankleL:[]}}};
+  if(frames.some(f=>f.clip.ik)){
+    for(const side of sides)for(const key of ['hip','knee','toe'])json.khop.joints[key+side]=[];
+  }
   for(const f of frames){
     const plan=renderPlan(project,f.clip,f.frame);
     const x=(f.index%cols)*cell,y=Math.floor(f.index/cols)*cell;
@@ -1832,7 +2068,7 @@ const current=()=>S.clips.find(c=>c.id===S.active)||S.clips[0];
 const selected=()=>S.parts.find(p=>p.id===V.selected)||S.parts[0];
 const undoStack=[],redoStack=[];
 function snapshot(){
-  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,edits:c.edits?structuredClone(c.edits):undefined,tracks:c.tracks?structuredClone(c.tracks):undefined})),
+  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,ik:structuredClone(c.ik),edits:c.edits?structuredClone(c.edits):undefined,tracks:c.tracks?structuredClone(c.tracks):undefined})),
     parts:S.parts.map(p=>({...p}))},selected:V.selected,frame:V.frame};
 }
 function markDirty(yes=true){
@@ -1871,7 +2107,7 @@ const canvasBlob=can=>new Promise((resolve,reject)=>can.toBlob(x=>x?resolve(x):r
 function saveProject(){
   const assets=Object.create(null);
   for(const p of S.parts)if(p.asset?.startsWith('image-')&&!assets[p.asset])assets[p.asset]=ART.get(p.asset).canvas.toDataURL('image/png');
-  const version=S.clips.some(c=>c.kind==='pose'||c.tracks)?2:1;
+  const version=S.clips.some(c=>c.ik&&Object.keys(c.ik).length)?3:S.clips.some(c=>c.kind==='pose'||c.tracks)?2:1;
   const json=JSON.stringify({format:'Khop2D',version,project:S,assets});
   download(new Blob([json],{type:'application/json'}),slug(S.name)+'.khop');
   markDirty(false);toast('Đã tạo tệp dự án .khop gồm hình và chuyển động.');
@@ -1894,7 +2130,7 @@ function validateParts(parts,validImage){
   }
 }
 function validateProject(saved){
-  checkOk(saved?.format==='Khop2D'&&[1,2].includes(saved?.version),'Tệp không đúng định dạng dự án Khớp 2D.');
+  checkOk(saved?.format==='Khop2D'&&[1,2,3].includes(saved?.version),'Tệp không đúng định dạng dự án Khớp 2D.');
   const pr=saved.project;
   checkOk(pr&&Number.isInteger(pr.size)&&pr.size>=16&&pr.size<=512);
   pr.name=plainLabel(pr.name,'Nhân vật');
@@ -1911,7 +2147,7 @@ function validateProject(saved){
     check(c,['fps'],1,60);check(c,['frames'],2,240);check(c,['start','end'],0,1);
     checkOk(c.end>c.start&&Number.isInteger(c.frames)&&Number.isInteger(c.fps));
     if(c.yaw!=null)check(c,['yaw'],-360,360);
-    validateTracks(c);
+    validateTracks(c);validateContacts(c,pr);
     if(c.kind==='import')checkOk(Array.isArray(c.samples)&&c.samples.length>=2&&c.samples.length<=800&&c.samples.every(a=>Array.isArray(a)&&a.length===JOINTS.length*3&&a.every(x=>validNumber(x,-1e6,1e6))));
     if(c.edits)for(const [i,mods] of Object.entries(c.edits)){
       checkOk(/^\d+$/.test(i)&&Number(i)<c.frames);
@@ -1974,6 +2210,7 @@ async function replacePart(file,id){
 }
 function setFrames(c,value){
   const n=clamp(Math.round(value||c.frames),2,240);
+  if(c.ik)c.ik=remapContacts(c.ik,c.frames,n);
   if(c.tracks)c.tracks=resizeTracks(c.tracks,c.frames,n);
   if(c.edits){
     const adjusted={};
@@ -1989,6 +2226,8 @@ function setFrames(c,value){
 // icons
 // Compact line icons drawn in a 24-unit grid.
 const lines={
+  pin:'M6 3h12l-2 3v4l4 5H4l4-5V6zM12 15v7',
+  step:'M4 16c0-6 2-10 4-10 3 0 4 5 3 7L9 16zM5 19h4v2H5zM14 10c0-4 2-8 4-8 2 0 3 5 3 8l-2 2zM14 14l4 1v2l-4-1z',
   sheet:'M4 3h6v6H4zM14 3h6v6h-6zM4 13h6v7H4zM13 20l1-4 6-6 2 2-6 6z',
   keys:'M2 5h5m8 0h7M7 5l4-4 4 4-4 4zM2 13h11m8 0h1m-9 0 4-4 4 4-4 4zM2 20h2m7 0h11M4 20l3.5-3.5L11 20l-3.5 3.5z',
   diamond:'M12 3l9 9-9 9-9-9z',
@@ -2159,7 +2398,7 @@ function inspector(reset=false){
   }else{
     const c=S.camera,sh=S.shape;
     box.innerHTML='<div class="group"><div class="groupHeading"><h2>Khung xương</h2><span class="flex"></span><small class="badge">3D → 2D</small></div>'+
-      '<div class="row">'+btn('import','Nhập động tác','import','tint')+'</div><p>GLB, glTF và BVH có chuyển động. Hình 2D hiện tại sẽ đi theo khớp mới.</p></div>'+
+      '<div class="row">'+btn('import','Nhập động tác','import','tint')+btn('contacts','Ghim chân','pin')+'</div><p>GLB, glTF và BVH có chuyển động. Hình 2D hiện tại sẽ đi theo khớp mới.</p></div>'+
       '<div class="group"><div class="row"><h3>Tỷ lệ cơ thể</h3><span class="flex"></span>'+smallIcon('shapeReset','reset','Đặt lại cơ thể')+'</div>'+
       range('Vai %','shoulders',sh.shoulders,45,175,1,'shape',100)+range('Thân %','torso',sh.torso,50,160,1,'shape',100)+
       range('Tay %','arms',sh.arms,45,170,1,'shape',100)+range('Chân %','legs',sh.legs,45,170,1,'shape',100)+'</div>'+
@@ -2244,7 +2483,7 @@ function refreshStrip(){
     const ctx=canvas.getContext('2d');const plan=renderPlan(sub,clip,i);
     if(plan.layers.length)ctx.putImageData(renderImage(plan),0,0);
     else drawWire(canvas,plan.raw,S.camera.yaw);
-    button.classList.toggle('edited',!!clip.edits?.[i]||Object.values(clip.tracks||{}).some(row=>row.some(key=>key.frame===i)));
+    button.classList.toggle('edited',!!clip.edits?.[i]||Object.values(clip.ik||{}).some(row=>!!rangeAt(row,i))||Object.values(clip.tracks||{}).some(row=>row.some(key=>key.frame===i)));
   }
   syncFrameBar();
 }
@@ -3162,15 +3401,16 @@ function newMotionDialog(){
     },565);
   previewPixels($('motionStill'),renderPlan(S,src,frame));$('actionName').select();
 }
-function tracksDialog(created=null){
+function tracksDialog(created=null,startIK=false){
   const clip={...(created||current())},start=created?0:V.frame;
   clip.tracks=structuredClone(clip.tracks||{});
   clip.trackView=clip.trackView||trackViewOf(S,clip);
   clip.wrapTracks=!!clip.wrapTracks;
   clip.edits=structuredClone(clip.edits||{});
+  clip.ik=structuredClone(clip.ik||{});
   let id=selected().bone;
   const project={...S,camera:{...S.camera},clips:created?[...S.clips,clip]:S.clips.map(c=>c.id===clip.id?clip:c)};
-  const base={...clip,tracks:null,edits:null};
+  const base={...clip,tracks:null,edits:null,ik:null};
   const param=i=>'<div class="axis"><label for="keyValue'+i+'"></label><input type="range" id="keySlide'+i+'">'+
     '<input type="number" id="keyValue'+i+'"></div>';
   const markup='<div class="trackStudio"><div class="trackTop">'+
@@ -3192,7 +3432,7 @@ function tracksDialog(created=null){
     toolButton('keyPaste','Dán mốc đã chép (Ctrl + V)','paste','Dán mốc')+
     toolButton('resetRow','Xóa tất cả mốc của xương này, có thể hoàn tác','reset')+'</div>'+
     '<button id="clearExact" hidden title="Bỏ các hiệu chỉnh riêng của khung này">Bỏ sửa riêng ở khung này</button>'+
-    '</section></div>'+
+    '</section>'+contactPanel(project,clip)+'</div>'+
     '<div class="trackToolbox">'+transportBar()+
     '<div class="keyNav">'+toolButton('keyPrev','Về mốc trước ([)','prev')+'<span id="keyCount"></span>'+toolButton('keyNext','Tới mốc sau (])','next')+'</div>'+
     checkField('keyWrap','Nối cuối với đầu',clip.wrapTracks)+'<span class="flex"></span>'+
@@ -3209,15 +3449,17 @@ function tracksDialog(created=null){
   const valueAt=(f=clock.frame)=>readTrack(keys(),f,clip.frames,clip.wrapTracks);
   const rowFor=name=>rows.querySelector('[data-track="'+name+'"]');
   let copied=null,showBones=true,ghost=false,drag=null,scrub=null,inputStart=null,plan,step=0,lastFrame=-1,selectedRow,lastId,manualZoom=false;
+  let supports;
   const record=studioHistory(restore);
   const clock=player(clip,start,false,render);
   function state(){
     return {id,frame:clock.frame,tracks:structuredClone(clip.tracks),wrap:clip.wrapTracks,
-      edits:structuredClone(clip.edits),camera:{...project.camera}};
+      edits:structuredClone(clip.edits),ik:structuredClone(clip.ik),camera:{...project.camera}};
   }
   function restore(s){
-    clip.tracks=structuredClone(s.tracks);clip.wrapTracks=s.wrap;clip.edits=structuredClone(s.edits);
+    clip.tracks=structuredClone(s.tracks);clip.wrapTracks=s.wrap;clip.edits=structuredClone(s.edits);clip.ik=structuredClone(s.ik);supports.reset();
     project.camera={...s.camera};id=s.id;
+    if(supports.active&&!supports.isLeg(id))supports.mode(false,false);
     buildRows();clock.seek(s.frame);revealRow();
   }
   function commit(before){
@@ -3231,23 +3473,27 @@ function tracksDialog(created=null){
       delete result.tracks;delete result.trackView;delete result.wrapTracks;
     }
     if(!Object.keys(result.edits).length)delete result.edits;
+    if(!Object.keys(result.ik).length)delete result.ik;
     change(()=>{
       if(created)S.clips.push(result);else S.clips[S.clips.findIndex(c=>c.id===result.id)]=result;
       S.camera={...project.camera};S.active=result.id;V.frame=clock.frame;V.editPose=false;setPlay(false);
     });
     const n=Object.values(clip.tracks).reduce((a,b)=>a+b.length,0);
-    return 'Đã lưu '+n+' mốc cho '+result.name+'.';
+    const pins=Object.values(clip.ik).flat().length;
+    return 'Đã lưu '+n+' mốc'+(pins?' và '+pins+' đoạn ghim chân':'')+' cho '+result.name+'.';
   }
   function refreshRow(name){
     const row=rowFor(name),list=clip.tracks[name]||[];
-    row.querySelector('small').textContent=list.length||'';
+    row.querySelector('small').textContent=(supports?.active&&supports.isLeg(name)?clip.ik[name]?.length:list.length)||'';
     const cells=row.children;
+    row.classList.toggle('support',!!supports?.isLeg(name));
     for(let i=0;i<clip.frames;i++){
       const el=cells[i+1],key=keyAt(name,i);
       el.classList.toggle('keyed',!!key);
       el.classList.toggle('hold',key?.curve==='hold');
       el.classList.toggle('linked',!key&&!!list.length&&(clip.wrapTracks||(i>list[0].frame&&i<list.at(-1).frame)));
       el.title=TRACKS[name][0]+' · Khung '+(i+1)+(key?' · '+CURVES[key.curve]+' · Kéo để dời':' · Nháy đúp để đặt mốc');
+      if(supports?.isLeg(name))supports.mark(el,name,i);
     }
   }
   function buildRows(){
@@ -3340,7 +3586,7 @@ function tracksDialog(created=null){
     pixels.getContext('2d').putImageData(image,0,0);
     drawWire($('keySource'),poseAt(base,frame,project),S.camera.yaw+(clip.yaw||0));
     $('poseFit').classList.toggle('cut',isClipped(plan));
-    drawOverlay();highlight(frame);syncFields(frame);
+    drawOverlay();highlight(frame);syncFields(frame);supports?.sync(frame,plan);
   }
   // Canvas helpers work in output-image coordinates, independent of display scale.
   function endpoints(name){
@@ -3359,6 +3605,8 @@ function tracksDialog(created=null){
       ct.globalAlpha=clock.playing?.46:.66;
       drawSkeleton(ct,plan.joints,z,0,0,3,true);ct.globalAlpha=1;
     }
+    if(supports?.active){supports.draw(ct,z,plan);return}
+    if(clip.ik&&!clock.playing&&showBones)supports?.drawFixed(ct,z,plan);
     if(clock.playing||(!showBones&&plan.layers.length))return;
     const [p,q]=endpoints(id);
     const line=(width,color)=>{
@@ -3444,6 +3692,7 @@ function tracksDialog(created=null){
   $('poseFit').onclick=()=>edit(()=>{project.camera=fitAll(project,project.clips)});
   cv.onpointerdown=e=>{
     if(e.button!==0||drag)return;
+    if(supports.active){supports.down(e);return}
     e.preventDefault();cv.focus({preventScroll:true});clock.setPlay(false);
     const [x,y]=screenPoint(e),target=pickBone(x,y);
     if(!target){clock.update();return}
@@ -3453,6 +3702,7 @@ function tracksDialog(created=null){
     cv.setPointerCapture(e.pointerId);
   };
   cv.onpointermove=e=>{
+    if(supports.dragging){supports.move(e);return}
     if(!drag||e.pointerId!==drag.pointer)return;
     const [x,y]=screenPoint(e),d=drag;
     if(!d.moved&&Math.hypot(x-d.x,y-d.y)*cv.clientWidth/plan.size<2)return;
@@ -3472,7 +3722,8 @@ function tracksDialog(created=null){
     }
     setKey(key,false);
   };
-  function endPoseDrag(){
+  function endPoseDrag(e){
+    if(supports.dragging){supports.up(e);return}
     if(!drag)return;
     const d=drag;drag=null;
     if(d.moved){commit(d.before);refreshRow(id);clock.update()}
@@ -3489,10 +3740,12 @@ function tracksDialog(created=null){
     e.preventDefault();grid.focus({preventScroll:true});
     const f=+cell.dataset.step;
     choose(name||id,f,false);
+    if(supports.active&&name){supports.selectSpan(e,cell,name,f);return}
     scrub={pointer:e.pointerId,f,to:f,key:name&&keyAt(name,f),copy:e.ctrlKey||e.altKey};
     cell.setPointerCapture(e.pointerId);
   };
   grid.onpointermove=e=>{
+    if(supports.selecting){supports.extendSpan(e,frameUnder(e));return}
     if(!scrub||scrub.pointer!==e.pointerId)return;
     const view=grid.getBoundingClientRect();
     if(e.clientX>=view.right-22)grid.scrollLeft+=step;
@@ -3507,6 +3760,7 @@ function tracksDialog(created=null){
     clock.seek(f);
   };
   function endScrub(e){
+    if(supports.selecting){supports.finishSpan(e);return}
     if(!scrub||scrub.pointer!==e.pointerId)return;
     const {f,to,key,copy}=scrub;scrub=null;$('keyDragTo').hidden=true;
     if(!key||f===to)return;
@@ -3523,20 +3777,23 @@ function tracksDialog(created=null){
   grid.ondblclick=e=>{
     const cell=document.elementFromPoint(e.clientX,e.clientY)?.closest('.trackCell');if(!cell)return;
     const name=cell.closest('[data-track]').dataset.track;choose(name,+cell.dataset.step,false);
+    if(supports.active){$('ikApply').click();return}
     if(!keyAt(name,clock.frame))$('keyAdd').click();
   };
   grid.oncontextmenu=e=>{
     e.preventDefault();const cell=e.target.closest('.trackCell');if(!cell)return;
     choose(cell.closest('[data-track]').dataset.track,+cell.dataset.step,false);
-    $('keyDelete').click();
+    $(supports.active?'ikRemove':'keyDelete').click();
   };
   $('keysWider').onclick=()=>{manualZoom=true;resizeColumns(step+6)};
   $('keysSmaller').onclick=()=>{manualZoom=true;resizeColumns(step-6)};
   $('keysFit').onclick=()=>{manualZoom=false;resizeColumns()};
   modalKeys=(e,key,ctrl)=>{
-    if(drag||scrub){if(ctrl)e.preventDefault();return}
+    if(drag||scrub||supports.dragging||supports.selecting){if(ctrl)e.preventDefault();return}
     if(studioShortcut(e,key,ctrl))return;
     if(!ctrl&&playbackKeys(e,key))return;
+    if(!ctrl&&key==='i'){e.preventDefault();supports.mode(!supports.active);return}
+    if(supports.active&&supports.keys(e,key,ctrl))return;
     const action=ctrl?({c:'keyCopy',v:'keyPaste'})[key]:
       ({k:'keyAdd',delete:'keyDelete',backspace:'keyDelete','[':'keyPrev',']':'keyNext',x:'keyShowBones',o:'keyShowGhost'})[key];
     if(action){e.preventDefault();$(action).click();return}
@@ -3550,7 +3807,10 @@ function tracksDialog(created=null){
   const note=clip.trackView;
   badge('viewLabel','Trục đặt mốc · '+fmt(note.yaw)+'° / '+fmt(note.tilt)+'°'+(note.flip?' · Lật':''));
   toggleTool($('keyShowBones'),showBones);toggleTool($('keyShowGhost'),ghost);
+  supports=mountContacts({project,clip,clock,grid,cv,rowFor,refreshRow,choose,screenPoint,state,commit,commitNumber,
+    get id(){return id},get plan(){return plan},resize:()=>resizeColumns(manualZoom?step:0)});
   buildRows();resizeColumns();clock.update();revealRow();
+  if(startIK)supports.mode(true);
   grid.focus({preventScroll:true});
   const observer=new ResizeObserver(()=>{
     if(!cv.isConnected)return;
@@ -3558,6 +3818,362 @@ function tracksDialog(created=null){
   });
   observer.observe(cv);observer.observe(grid);
   modalClean=()=>observer.disconnect();
+}
+
+// contact-editor
+// IK and rotation tracks share the same draft, frame cursor and undo stack.
+// The artist can pin a foot, move the pelvis and check both in one dialog.
+function contactPanel(project,clip){
+  const legs=Object.keys(legChains(project));
+  const button=(id,text,glyph,css='',title='')=>toolButton(id,title||text,glyph,text,css);
+  const number=(id,label,n,max=clip.frames,min=1)=>'<label>'+label+'<input id="'+id+'" min="'+min+'" max="'+max+'" type="number" step="1" value="'+n+'"></label>';
+  return '<section class="ikPanel" hidden><div class="ikFeet">'+legs.map(id=>
+    '<button type="button" data-leg="'+id+'"><i></i>'+escapeHTML(legTitle(id,project))+'</button>').join('')+'</div>'+
+    '<div class="ikPeriod">'+number('ikStart','Từ',1)+number('ikEnd','đến',1)+
+    button('ikApply','Ghim','pin','tint','Ghim vị trí bàn chân ở khung hiện tại cho khoảng đã chọn (K)')+'</div>'+
+    '<div class="ikShortcuts">'+button('ikDetect','Tìm chạm đất','step','secondary','Gợi ý một khoảng gần mặt đất, chưa áp dụng')+
+      button('ikFull','Cả bài','loop','secondary','Chọn từ khung đầu đến khung cuối')+
+      button('ikBoth','Ghim đôi','pin','secondary','Ghim cả hai chân trong khoảng đã chọn')+'</div>'+
+    '<div class="ikReadout"><strong id="ikState"></strong><span class="flex"></span><small id="ikSlip"></small></div>'+
+    '<div id="ikPoseFields"><div class="ikXYZ">'+['X','Y','Z'].map((key,i)=>
+      '<label title="'+['Ngang','Cao','Sâu'][i]+' trong hệ trục nhân vật">'+key+'<input type="number" step="0.25" id="ikPoint'+i+'" min="-1000000" max="1000000"></label>').join('')+'</div>'+
+    '<div class="ikConnect">'+checkField('ikLink','Nối bước tới ghim sau',clip.kind==='pose')+number('ikLift','Nhấc',4,80,0)+'</div>'+
+    '<div class="ikShortcuts">'+button('ikFlat','Chân phẳng','step','secondary','Đặt mũi chân ngang với cổ chân')+
+      button('ikBend','Đảo gối','mirror','secondary','Đảo hướng gập đầu gối')+button('ikRemove','Bỏ ghim','trash','danger','Xóa đoạn ghim hiện tại (Delete)')+'</div></div>'+
+    '<div class="ikRoute" id="ikRoute"></div><small class="ikPrompt" id="ikPrompt"></small></section>';
+}
+function legTitle(id,project){
+  return (project?.rig?.type==='fox'?(id.startsWith('palm')?'Trước ':'Sau '):'Chân ')+labelSide(id.at(-1));
+}
+function mountContacts(ui){
+  const {project,clip,clock,grid,cv,rowFor,refreshRow,choose,screenPoint,state,commit,commitNumber}=ui;
+  const legs=legChains(project),names=Object.keys(legs),panel=document.querySelector('.ikPanel');
+  const hint=$('studioHint').textContent,dialog=$('modal');
+  const modes=document.createElement('div');modes.className='ikModes';
+  modes.innerHTML=toolButton('keyRotateMode','Chỉnh mốc xoay xương (I)','keys','Mốc xương')+
+    toolButton('keyPinMode','Ghim chân theo khoảng khung (I)','pin','Ghim chân · IK');
+  dialog.querySelector('.modalHead .historyPair').after(modes);
+  const summary=document.createElement('div');summary.id='ikLegend';
+  summary.innerHTML='<span><i></i>Đặt chân</span><span><i></i>Bước chuyển</span><span id="ikSummary"></span>';
+  dialog.querySelector('.trackStudio').append(summary);
+  const isLeg=id=>Object.hasOwn(legs,id);
+  const row=()=>clip.ik[ui.id]||[],here=()=>rangeAt(row(),clock.frame);
+  // While scrubbing a transition, edit its outgoing pin. The arc shown
+  // between two holds must respond immediately to the height control.
+  const linkSource=()=>{
+    const k=here();if(k)return k;
+    const list=row(),i=list.findIndex(entry=>entry.start>clock.frame);
+    return i>0?list[i-1]:null;
+  };
+  let active=false,drag,select,chosen,previousId,previousFrame,editing,lastTrack,routeKey;
+  const buttonFields=['ikFlat','ikBend','ikRemove','ikPoint0','ikPoint1','ikPoint2'];
+  function message(text){badge('studioHint',text)}
+  function refreshAll(){
+    for(const name of names)refreshRow(name);
+  }
+  function mode(on,redraw=true){
+    if(drag||select)return;
+    commitNumber();commitField();
+    const earlier=ui.id;
+    if(on&&!active)lastTrack=earlier;
+    active=on;reset();
+    dialog.classList.toggle('ikMode',on);
+    $('poseTip').classList.remove('warning');
+    dialog.querySelector('.trackInspector').hidden=on;panel.hidden=!on;
+    toggleTool($('keyRotateMode'),!on);toggleTool($('keyPinMode'),on);
+    message(on?'Kéo trên hàng chân để chọn đoạn rồi bấm Ghim. Kéo vòng tròn trên nhân vật để đặt bàn chân.':hint);
+    refreshAll();grid.scrollTop=0;grid.focus({preventScroll:true});
+    if(redraw){
+      const side=earlier.endsWith('L')?'L':'R';
+      const fallback=names.find(name=>clip.ik[name]?.length)||'foot'+side;
+      choose(on?isLeg(earlier)?earlier:fallback:lastTrack||earlier);
+      ui.resize();
+    }
+  }
+  function mark(el,name,i){
+    const k=rangeAt(clip.ik[name],i);
+    if(active)el.title=legTitle(name,project)+' · Khung '+(i+1)+(k?' · Ghim '+(k.start+1)+'–'+(k.end+1):' · Kéo để chọn đoạn');
+    el.classList.toggle('planted',!!k);
+    el.classList.toggle('plantStart',k?.start===i);
+    el.classList.toggle('plantEnd',k?.end===i);
+    el.classList.toggle('swing',!!(!k&&contactAt(clip.ik[name],i)));
+  }
+  function reset(){
+    chosen=null;previousId=previousFrame=undefined;editing=null;routeKey=null;
+  }
+  function selectRange(start,end,entry=null){
+    const a=clamp(Math.min(start,end),0,clip.frames-1),b=clamp(Math.max(start,end),a,clip.frames-1);
+    chosen={id:ui.id,start:a,end:b,entry};
+    $('ikStart').value=a+1;$('ikEnd').value=b+1;
+    for(const name of names){
+      const cells=rowFor(name).children;
+      for(let i=1;i<cells.length;i++)cells[i].classList.toggle('pinSelection',name===ui.id&&i-1>=a&&i-1<=b);
+    }
+  }
+  function intervals(){
+    const start=+$('ikStart').value-1,end=+$('ikEnd').value-1;
+    checkOk(Number.isInteger(start)&&Number.isInteger(end)&&start>=0&&end>=start&&end<clip.frames,'Chọn khung bắt đầu và kết thúc theo đúng thứ tự.');
+    return {start,end};
+  }
+  function assignLink(k){
+    k.link=$('ikLink').checked;
+    k.lift=clamp(Math.round(+$('ikLift').value||0),0,80);
+    return k;
+  }
+  function stamp(name,start,end,pose){
+    const old=rangeAt(clip.ik[name],clock.frame);
+    const entry=old?structuredClone(old):newContact(pose,name,start,end,project);
+    entry.start=start;entry.end=end;
+    if(name===ui.id)assignLink(entry);
+    // Resize the selected lock in place. Painting a different span on the
+    // timeline cuts only the portions that overlap.
+    if(old&&name===ui.id&&chosen?.entry===old)clip.ik[name]=clip.ik[name].filter(k=>k!==old);
+    putContact(clip.ik,name,entry);
+    return entry;
+  }
+  function mutate(action,seek){
+    clock.setPlay(false);commitField();
+    const before=state();action();
+    reset();refreshAll();
+    if(seek!==undefined)clock.seek(seek);else clock.update();
+    commit(before);
+  }
+  function apply(both){
+    const {start,end}=intervals(),pose=ui.plan.raw,first=ui.id;
+    const affected=both?names.filter(name=>name.slice(0,-1)===first.slice(0,-1)):[first];
+    mutate(()=>{for(const name of affected)stamp(name,start,end,pose)},clamp(clock.frame,start,end));
+    message('Đã ghim '+(both?'hai chân':legTitle(first,project).toLowerCase())+' từ khung '+(start+1)+' đến '+(end+1)+'. Kéo vòng tròn để đổi vị trí.');
+  }
+  function commitField(){
+    if(!editing)return;
+    const before=editing;editing=null;refreshAll();clock.update();commit(before);
+  }
+  function sync(frame,plan){
+    const errors=contactErrors(plan.raw,clip,frame,project);
+    const slip=Math.max(0,...Object.values(errors))*plan.scale;
+    const collision=slip>.025;
+    if(!active){
+      $('poseTip').classList.toggle('warning',collision);
+      if(collision){badge('poseTip','Ghim quá tầm với · lệch '+fmt(slip)+' px');$('poseTip').hidden=false}
+      return;
+    }
+    const id=ui.id,k=here(),current=contactAt(row(),frame),q=plan.raw[legs[id][2]];
+    if(!select&&!drag&&!editing&&(previousId!==id||previousFrame!==frame||!chosen)){
+      selectRange(k?.start??frame,k?.end??frame,k||null);
+      const source=linkSource();
+      $('ikLink').checked=source?.link??(clip.kind==='pose');
+      $('ikLift').value=source?.lift??4;
+    }
+    previousId=id;previousFrame=frame;
+    for(const btn of $$('[data-leg]',panel))toggleTool(btn,btn.dataset.leg===id);
+    badge('ikState',k?'Ghim '+(k.start+1)+' – '+(k.end+1):current?'Đang bước':'Chưa ghim');
+    badge('ikSlip',collision?'Quá tầm · lệch '+fmt(slip)+' px':k?'Lệch '+fmt(slip)+' px':'Khung '+(frame+1));
+    $('ikSlip').classList.toggle('warning',collision);
+    buttonFields.forEach(name=>$(name).disabled=!k);
+    $('ikLift').disabled=!$('ikLink').checked;
+    for(let i=0;i<3;i++){
+      const el=$('ikPoint'+i);
+      if(document.activeElement!==el||!editing)el.value=fmt((current?.point||q)[i]);
+    }
+    badge('poseTip',collision?'Quá tầm với · kéo hai chân gần nhau hơn':'Kéo vòng tròn để đặt '+legTitle(id,project).toLowerCase());
+    $('poseTip').hidden=clock.playing&&!collision;
+    $('poseTip').classList.toggle('warning',collision);
+    const count=Object.values(clip.ik).flat().length;
+    badge('ikSummary',count+' đoạn ghim · '+clip.frames+' khung');
+    badge('keyCount',row().length+' ghim');
+    $('keyPrev').disabled=$('keyNext').disabled=!row().length;
+    badge('ikPrompt',collision?'Có chân không chạm đích. Giảm khoảng cách giữa các ghim hoặc nâng bàn chân.':
+      current?.swing?'Kéo để đặt thêm ghim. Đổi Nhấc để chỉnh độ cao của bước đang xem.':
+      k?'X, Y, Z là tọa độ của đích chân. Chỉnh Y để nâng hoặc hạ chân.':'Chọn đoạn và bấm Ghim hoặc kéo trực tiếp vòng tròn ở bàn chân.');
+    const route=id+':'+row().map(k=>k.start+'-'+k.end).join(',');
+    if(route!==routeKey){
+      routeKey=route;
+      $('ikRoute').innerHTML=row().map(k=>'<button data-contact="'+k.start+'">'+(k.start+1)+(k.end===k.start?'':' – '+(k.end+1))+'</button>').join('');
+      $('ikRoute').hidden=!row().length;
+    }
+    for(const button of $$('[data-contact]',$('ikRoute')))toggleTool(button,+button.dataset.contact===k?.start);
+  }
+
+  function drawFixed(ct,z,plan){
+    for(const id of names){
+      const k=rangeAt(clip.ik[id],clock.frame);if(!k)continue;
+      const [x,y]=plan.joints[legs[id][2]];
+      ct.beginPath();ct.arc(x*z,y*z,11,0,TAU);ct.strokeStyle='#6ce4c3';ct.lineWidth=4;ct.stroke();
+    }
+  }
+  function targetXY(point,plan){
+    const p=projectPose({q:point},project.camera.yaw+(clip.yaw||0),project.camera.tilt).q;
+    return [plan.size*.5+(p[0]*plan.dir+project.camera.x)*plan.scale,
+      plan.size*.83333333+(p[1]+project.camera.y)*plan.scale];
+  }
+  function draw(ct,z,plan){
+    ct.save();ct.lineCap='round';ct.lineJoin='round';
+    const id=ui.id;
+    const colors=name=>name.endsWith('R')?'#ffb371':'#77c9f8';
+    const screen=i=>targetXY(i,plan).map(n=>n*z);
+    const list=row();
+    if(!clock.playing){
+      for(let i=0;i<list.length;i++){
+        const k=list[i],next=list[i+1];
+        if(next&&k.link){
+          ct.beginPath();ct.moveTo(...screen(k.point));
+          for(let f=k.end+1;f<=next.start;f++)ct.lineTo(...screen(contactAt(list,f).point));
+          ct.lineWidth=3;ct.strokeStyle='#b4adf8';ct.setLineDash([6,7]);ct.stroke();ct.setLineDash([]);
+        }
+        const [x,y]=screen(k.point);
+        ct.fillStyle='#0f1a23';ct.strokeStyle=colors(id);ct.lineWidth=2;
+        ct.beginPath();ct.rect(x-5,y-5,10,10);ct.fill();ct.stroke();
+      }
+    }
+    for(const name of [...names.filter(k=>k!==id),id]){
+      const [a,b,c,d]=legs[name],p=plan.joints,entry=rangeAt(clip.ik[name],clock.frame);
+      const coords=k=>p[k].slice(0,2).map(v=>v*z);
+      const [x,y]=coords(c),selected=name===id,color=entry?'#70f1cb':colors(name);
+      if(selected&&!clock.playing){
+        for(const [width,stroke] of [[10,'#101822'],[5,color]]){
+          ct.beginPath();ct.moveTo(...coords(a));for(const k of [b,c,d])ct.lineTo(...coords(k));
+          ct.lineWidth=width;ct.strokeStyle=stroke;ct.stroke();
+        }
+        ct.beginPath();ct.arc(...coords(b),8,0,TAU);ct.fillStyle='#ffda95';ct.fill();
+      }
+      const r=clock.playing?9:selected?20:15;
+      ct.beginPath();ct.arc(x,y,r,0,TAU);ct.fillStyle='#0a191bcb';ct.fill();
+      ct.lineWidth=selected?5:3;ct.strokeStyle=color;ct.stroke();
+      if(!clock.playing){
+        ct.fillStyle=color;ct.textAlign='center';ct.textBaseline='middle';ct.font='bold '+(selected?21:17)+'px Segoe UI';
+        ct.fillText(name.endsWith('R')?'P':'T',x,y);
+      }
+      if(entry){
+        ct.beginPath();ct.moveTo(x-22,y+r+7);ct.lineTo(x+22,y+r+7);ct.lineWidth=4;ct.strokeStyle=color;ct.stroke();
+        const [tx,ty]=screen(entry.point);
+        if(Math.hypot(x-tx,y-ty)>3){
+          ct.strokeStyle='#ff777c';ct.setLineDash([5,4]);ct.beginPath();ct.moveTo(x,y);ct.lineTo(tx,ty);ct.stroke();
+          ct.setLineDash([]);ct.beginPath();ct.arc(tx,ty,9,0,TAU);ct.stroke();
+        }
+      }
+    }
+    ct.restore();
+  }
+  function down(e){
+    if(drag||select||e.button!==0)return;
+    e.preventDefault();cv.focus({preventScroll:true});clock.setPlay(false);
+    const [x,y]=screenPoint(e),plan=ui.plan;
+    const hits=names.map(id=>{
+      const p=plan.joints[legs[id][2]],d=Math.hypot(p[0]-x,p[1]-y)*cv.clientWidth/plan.size;
+      return {id,d:d-(id===ui.id&&d<11?5:0)};
+    }).sort((a,b)=>a.d-b.d);
+    if(hits[0].d>20){message('Kéo vòng tròn P hoặc T ở cổ chân để đặt vị trí.');clock.update();return}
+    const id=hits[0].id;
+    if(id!==ui.id)choose(id,clock.frame);
+    const k=here();
+    const entry=structuredClone(k||assignLink(newContact(ui.plan.raw,id,chosen.start,chosen.end,project)));
+    drag={x,y,id,entry,pointer:e.pointerId,before:state(),scale:plan.scale,origin:entry.point.slice()};
+    cv.setPointerCapture(e.pointerId);
+  }
+  function move(e){
+    if(!drag||e.pointerId!==drag.pointer)return;
+    const [x,y]=screenPoint(e),d=drag;
+    if(!d.moved&&Math.hypot(x-d.x,y-d.y)*cv.clientWidth/project.size<1.5)return;
+    if(!d.moved){d.moved=true;putContact(clip.ik,d.id,d.entry);refreshRow(d.id)}
+    const delta=cameraDelta(x-d.x,y-d.y,project.camera,clip,d.scale);
+    d.entry.point=add(d.origin,delta).map(v=>clamp(v,-1e6,1e6));
+    clock.update();
+  }
+  function up(e){
+    if(!drag||drag.pointer!==e.pointerId)return;
+    const d=drag;drag=null;
+    if(e.type==='pointercancel'){clip.ik=d.before.ik;refreshRow(d.id);reset();clock.update();return}
+    if(d.moved){commit(d.before);refreshRow(d.id);reset();clock.update()}
+  }
+  function selectSpan(e,cell,id,frame){
+    select={pointer:e.pointerId,id,frame,to:frame};
+    cell.setPointerCapture(e.pointerId);
+  }
+  function extendSpan(e,frame){
+    if(select.pointer!==e.pointerId||frame===select.to)return;
+    select.to=frame;select.moved=true;
+    if(e.clientX>=grid.getBoundingClientRect().right-18)grid.scrollLeft+=25;
+    if(e.clientX<=grid.getBoundingClientRect().left+grid.querySelector('.trackCaption').offsetWidth+6)grid.scrollLeft-=25;
+    selectRange(select.frame,frame);message('Đã chọn khung '+(chosen.start+1)+' – '+(chosen.end+1)+'. Bấm Ghim hoặc nhấn K.');
+  }
+  function finishSpan(e){
+    if(e.pointerId!==select.pointer)return;
+    const s=select;select=null;
+    if(e.type==='pointercancel'){reset();clock.update();return}
+    if(s.moved)selectRange(s.frame,s.to);
+  }
+  function seekPin(next){
+    const slots=row();if(!slots.length)return;
+    const k=next?slots.find(k=>k.start>clock.frame)||slots[0]:slots.findLast(k=>k.start<clock.frame)||slots.at(-1);
+    clock.seek(k.start);
+  }
+  function keys(e,key,ctrl){
+    const actions={k:'ikApply',delete:'ikRemove',backspace:'ikRemove','[':'keyPrev',']':'keyNext',x:'keyShowBones',o:'keyShowGhost'};
+    if(ctrl)return true;
+    if(actions[key]){e.preventDefault();$(actions[key]).click()}
+    if(key==='arrowup'||key==='arrowdown'){
+      e.preventDefault();choose(names[mod(names.indexOf(ui.id)+(key==='arrowup'?-1:1),names.length)]);
+    }
+    if(key==='home'||key==='end'){e.preventDefault();clock.seek(key==='home'?0:clip.frames-1)}
+    return true;
+  }
+  for(const el of $$('[data-leg]',panel))el.onclick=()=>choose(el.dataset.leg);
+  $('ikRoute').onclick=e=>{
+    const btn=e.target.closest('[data-contact]');if(btn)clock.seek(+btn.dataset.contact);
+  };
+  for(const el of [$('ikStart'),$('ikEnd')])el.oninput=()=>{
+    clock.setPlay(false);
+    if(!el.value||!el.checkValidity())return;
+    const start=+$('ikStart').value-1,end=+$('ikEnd').value-1;
+    if(start>=0&&end>=start&&end<clip.frames)selectRange(start,end,chosen?.entry);
+  };
+  $('ikFull').onclick=()=>{clock.setPlay(false);selectRange(0,clip.frames-1);message('Cả bài đã được chọn. Bấm Ghim để giữ chân tại vị trí đang xem.')};
+  $('ikApply').onclick=guarded(()=>apply(false));
+  $('ikBoth').onclick=guarded(()=>apply(true));
+  $('ikRemove').onclick=()=>{
+    const k=here();if(!k)return;
+    mutate(()=>{
+      const list=row().filter(other=>other!==k);
+      if(list.length)clip.ik[ui.id]=list;else delete clip.ik[ui.id];
+    });
+    message('Đã bỏ đoạn ghim. Ctrl + Z để khôi phục.');
+  };
+  $('ikFlat').onclick=()=>mutate(()=>{
+    const k=here(),[x,,z]=k.foot;
+    k.foot=mul(unit([x,0,z],[0,0,1]),len(k.foot));
+  });
+  $('ikBend').onclick=()=>mutate(()=>{const k=here();k.pole=mul(k.pole,-1)});
+  $('ikDetect').onclick=()=>{
+    const picks=detectStance(project,clip,ui.id);
+    if(!picks.length){message('Không tìm được đoạn đặt chân rõ ràng. Kéo trên hàng chân để chọn thủ công.');return}
+    const distance=k=>Math.max(k.start-clock.frame,clock.frame-k.end,0);
+    const k=picks.sort((a,b)=>distance(a)-distance(b))[0];
+    clock.seek(Math.floor((k.start+k.end)/2));selectRange(k.start,k.end);
+    message('Gợi ý khung '+(k.start+1)+' – '+(k.end+1)+'. Xem vị trí chân rồi bấm Ghim để dùng.');
+  };
+  $('ikLink').onchange=()=>{
+    $('ikLift').disabled=!$('ikLink').checked;
+    if(linkSource())mutate(()=>assignLink(linkSource()));
+  };
+  for(const [i,el] of [$('ikPoint0'),$('ikPoint1'),$('ikPoint2'),$('ikLift')].entries()){
+    el.oninput=()=>{
+      clock.setPlay(false);
+      const k=i===3?linkSource():here();if(!k||el.value===''||!Number.isFinite(+el.value))return;
+      if(!editing)editing=state();
+      if(i<3)k.point[i]=clamp(+el.value,-1e6,1e6);else k.lift=clamp(Math.round(+el.value),0,80);
+      clock.update();
+    };
+    el.onblur=el.onchange=()=>{commitField();if(here())clock.update()};
+  }
+  for(const el of $$('input[type=number]',panel))el.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();el.blur()}};
+  for(const [id,next] of [['keyNext',true],['keyPrev',false]]){
+    const fn=$(id).onclick;
+    $(id).onclick=()=>active?seekPin(next):fn();
+  }
+  $('keyRotateMode').onclick=()=>mode(false);$('keyPinMode').onclick=()=>mode(true);
+  toggleTool($('keyRotateMode'),true);
+  return {mode,keys,reset,sync,mark,draw,drawFixed,isLeg,down,move,up,selectSpan,extendSpan,finishSpan,
+    get active(){return active},get dragging(){return !!drag},get selecting(){return !!select}};
 }
 
 // workflows
@@ -3721,6 +4337,8 @@ function helpDialog(){
     '<li><b>Thử động tác.</b> Nhập GLB, glTF kèm BIN hoặc BVH của người hai chân. Kéo ngang trong hình xem trước để xoay góc nhìn chung. Trong Bộ xương, bạn có thể chỉnh tỷ lệ hoặc kéo khớp riêng một khung.</li>'+
     '<li><b>Mốc xương (K).</b> Chọn một hàng và một khung. Kéo chấm xanh hoặc nhập góc để đặt mốc. Các khung giữa hai mốc tự thay đổi. Kéo hình thoi để đổi thời điểm. Dùng Ctrl + C và Ctrl + V để chép mốc, Delete để bỏ mốc.</li>'+
     '<li><b>Tạo động tác.</b> Dừng ở tư thế muốn dùng rồi bấm dấu + cạnh Nhập động tác. Đặt các mốc và bấm Tạo động tác. Khi đầu hoặc cuối không có mốc, xương trở về tư thế gốc. Bật Nối cuối với đầu để chuyển liền qua vòng tiếp theo.</li>'+
+    '<li><b>Ghim chân (I).</b> Chọn bàn chân, kéo trên hàng thời gian để chọn khoảng, sau đó bấm Ghim. Vòng P là chân phải, T là chân trái. Kéo vòng để đặt bàn chân, đầu gối tự gập. Tìm chạm đất chỉ gợi ý một khoảng. Dùng Cả bài và Ghim đôi để thử hạ hông trong Mốc xương.</li>'+
+    '<li><b>Tự tạo bước đi.</b> Bấm dấu + cạnh Nhập động tác. Trong Ghim chân, ghim một đoạn đầu, bật Nối bước tới ghim sau rồi kéo bàn chân ở khung sau. Chỉnh Nhấc để thay đổi độ cao. Khi thấy Quá tầm, đưa hai ghim về gần nhau hơn.</li>'+
     '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
     '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+
     '<h3>Phím tắt</h3><div class="helpKeys"><span><kbd>Space</kbd> Phát / dừng</span><span><kbd>←</kbd> <kbd>→</kbd> Qua từng khung</span>'+
@@ -3768,6 +4386,7 @@ function doAction(intent){
     case 'paint':paintDialog();break;
     case 'sheet':sheetDialog();break;
     case 'tracks':tracksDialog();break;
+    case 'contacts':tracksDialog(null,true);break;
     case 'makeMotion':newMotionDialog();break;
     case 'visible':change(()=>p.hidden=!p.hidden);break;
     case 'flipPart':change(()=>p.mirror=!p.mirror);break;
@@ -3998,7 +4617,7 @@ function keyPress(e){
   }
   if(e.target.closest('[data-part]')&&key==='enter'){choosePart(e.target.closest('[data-part]').dataset.part);return}
   const intent=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',o:'open',s:'save',e:'export'}[key]):
-    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
+    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',i:'contacts',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
   if(intent&&!e.altKey){e.preventDefault();if(e.target.id==='projectName')e.target.blur();doAction(intent)}
   if(key==='escape'){
     if(V.editPose){V.editPose=false;inspector();drawStage()}

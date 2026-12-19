@@ -158,6 +158,8 @@ function helpDialog(){
     '<li><b>Thử động tác.</b> Nhập GLB, glTF kèm BIN hoặc BVH của người hai chân. Kéo ngang trong hình xem trước để xoay góc nhìn chung. Trong Bộ xương, bạn có thể chỉnh tỷ lệ hoặc kéo khớp riêng một khung.</li>'+
     '<li><b>Mốc xương (K).</b> Chọn một hàng và một khung. Kéo chấm xanh hoặc nhập góc để đặt mốc. Các khung giữa hai mốc tự thay đổi. Kéo hình thoi để đổi thời điểm. Dùng Ctrl + C và Ctrl + V để chép mốc, Delete để bỏ mốc.</li>'+
     '<li><b>Tạo động tác.</b> Dừng ở tư thế muốn dùng rồi bấm dấu + cạnh Nhập động tác. Đặt các mốc và bấm Tạo động tác. Khi đầu hoặc cuối không có mốc, xương trở về tư thế gốc. Bật Nối cuối với đầu để chuyển liền qua vòng tiếp theo.</li>'+
+    '<li><b>Ghim chân (I).</b> Chọn bàn chân, kéo trên hàng thời gian để chọn khoảng, sau đó bấm Ghim. Vòng P là chân phải, T là chân trái. Kéo vòng để đặt bàn chân, đầu gối tự gập. Tìm chạm đất chỉ gợi ý một khoảng. Dùng Cả bài và Ghim đôi để thử hạ hông trong Mốc xương.</li>'+
+    '<li><b>Tự tạo bước đi.</b> Bấm dấu + cạnh Nhập động tác. Trong Ghim chân, ghim một đoạn đầu, bật Nối bước tới ghim sau rồi kéo bàn chân ở khung sau. Chỉnh Nhấc để thay đổi độ cao. Khi thấy Quá tầm, đưa hai ghim về gần nhau hơn.</li>'+
     '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
     '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+
     '<h3>Phím tắt</h3><div class="helpKeys"><span><kbd>Space</kbd> Phát / dừng</span><span><kbd>←</kbd> <kbd>→</kbd> Qua từng khung</span>'+

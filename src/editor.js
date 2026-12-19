@@ -113,7 +113,7 @@ function inspector(reset=false){
   }else{
     const c=S.camera,sh=S.shape;
     box.innerHTML='<div class="group"><div class="groupHeading"><h2>Khung xương</h2><span class="flex"></span><small class="badge">3D → 2D</small></div>'+
-      '<div class="row">'+btn('import','Nhập động tác','import','tint')+'</div><p>GLB, glTF và BVH có chuyển động. Hình 2D hiện tại sẽ đi theo khớp mới.</p></div>'+
+      '<div class="row">'+btn('import','Nhập động tác','import','tint')+btn('contacts','Ghim chân','pin')+'</div><p>GLB, glTF và BVH có chuyển động. Hình 2D hiện tại sẽ đi theo khớp mới.</p></div>'+
       '<div class="group"><div class="row"><h3>Tỷ lệ cơ thể</h3><span class="flex"></span>'+smallIcon('shapeReset','reset','Đặt lại cơ thể')+'</div>'+
       range('Vai %','shoulders',sh.shoulders,45,175,1,'shape',100)+range('Thân %','torso',sh.torso,50,160,1,'shape',100)+
       range('Tay %','arms',sh.arms,45,170,1,'shape',100)+range('Chân %','legs',sh.legs,45,170,1,'shape',100)+'</div>'+
@@ -198,7 +198,7 @@ function refreshStrip(){
     const ctx=canvas.getContext('2d');const plan=renderPlan(sub,clip,i);
     if(plan.layers.length)ctx.putImageData(renderImage(plan),0,0);
     else drawWire(canvas,plan.raw,S.camera.yaw);
-    button.classList.toggle('edited',!!clip.edits?.[i]||Object.values(clip.tracks||{}).some(row=>row.some(key=>key.frame===i)));
+    button.classList.toggle('edited',!!clip.edits?.[i]||Object.values(clip.ik||{}).some(row=>!!rangeAt(row,i))||Object.values(clip.tracks||{}).some(row=>row.some(key=>key.frame===i)));
   }
   syncFrameBar();
 }
