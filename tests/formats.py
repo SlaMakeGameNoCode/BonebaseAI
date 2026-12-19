@@ -8,7 +8,7 @@ ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'checks'/'formats'
 OUT.mkdir(exist_ok=True,parents=True)
 SRC=ROOT/'src'
-source='\n'.join((SRC/(n+'.js')).read_text('utf8') for n in 'motion art render import retarget formats project'.split())
+source='\n'.join((SRC/(n+'.js')).read_text('utf8') for n in 'motion tracks rig quadruped contacts springs art skins variants render import retarget formats project'.split())
 with sync_playwright() as pw:
     chrome=pw.chromium.launch(channel='chrome')
     page=chrome.new_page()

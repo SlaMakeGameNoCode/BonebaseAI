@@ -69,12 +69,12 @@ function reverseCorrections(c){
 function trackViewOf(project,clip){
   return {yaw:project.camera.yaw+(clip.yaw||0),tilt:project.camera.tilt,flip:project.camera.flip};
 }
-function applyTracks(p,clip,frame){
+function applyTracks(p,clip,frame,project){
   if(!clip.tracks||!Object.keys(clip.tracks).length)return p;
   const {yaw,tilt,flip}=clip.trackView,dir=flip?-1:1;
   const view=projectPose(p,yaw,tilt),nodes=Object.keys(view);
   for(const key of nodes)view[key][0]*=dir;
-  const moved=new Set();
+  const moved=new Set(),map=project?.rig?.type==='fox'?trackMap(project):TRACKS;
   for(let k=TRACK_IDS.length-1;k>=0;k--){
     const id=TRACK_IDS[k],keys=clip.tracks[id];if(!keys?.length)continue;
     const {v}=readTrack(keys,frame,clip.frames,clip.wrapTracks);
@@ -83,7 +83,7 @@ function applyTracks(p,clip,frame){
       for(const key of nodes){view[key]=add(view[key],v);moved.add(key)}
       continue;
     }
-    const [,base,,children]=TRACKS[id],pivot=view[base];
+    const [,base,,children]=map[id],pivot=view[base];
     const [turn,tip,twist]=v.map(x=>x*DEG);
     const a=Math.cos(turn),b=Math.sin(turn),c=Math.cos(tip),d=Math.sin(tip),e=Math.cos(twist),f=Math.sin(twist);
     for(const key of id==='belt'?nodes:children){
@@ -101,7 +101,8 @@ function applyTracks(p,clip,frame){
   }
   return p;
 }
-function validateTracks(clip){
+function validateTracks(clip,project){
+  const map=project?.rig?trackMap(project):TRACKS;
   const why='Mốc xương trong tệp dự án không hợp lệ.';
   const {tracks,trackView}=clip;
   if(tracks!=null){
@@ -109,7 +110,7 @@ function validateTracks(clip){
       validNumber(trackView.yaw,-540,540)&&validNumber(trackView.tilt,-75,75)&&typeof trackView.flip==='boolean',why);
     checkOk(clip.wrapTracks==null||typeof clip.wrapTracks==='boolean',why);
     for(const [id,keys] of Object.entries(tracks)){
-      checkOk(Object.hasOwn(TRACKS,id)&&Array.isArray(keys)&&keys.length>0&&keys.length<=clip.frames,why);
+      checkOk(Object.hasOwn(map,id)&&Array.isArray(keys)&&keys.length>0&&keys.length<=clip.frames,why);
       let last=-1;
       for(const key of keys){
         checkOk(key&&Number.isInteger(key.frame)&&key.frame>last&&key.frame<clip.frames&&
@@ -118,6 +119,8 @@ function validateTracks(clip){
       }
     }
   }
+  if(clip.fixedExtras)for(const [id,v] of Object.entries(clip.fixedExtras))
+    checkOk(clip.kind==='pose'&&Object.hasOwn(map,id)&&extended(id)&&xyz(v,1.001)&&Math.abs(len(v)-1)<.001,why);
   if(clip.kind==='pose'){
     if(clip.fixedShape!=null)checkOk(['arms','legs','shoulders','torso'].every(key=>validNumber(clip.fixedShape[key],.2,3)),why);
     const names=[...JOINTS,'tail','bladeR','bladeL'];

@@ -9,8 +9,20 @@ function boundsOf(m,w,h) {
   const xs=pts.map(t=>t[0]),ys=pts.map(t=>t[1]);
   return [Math.floor(Math.min(...xs)),Math.floor(Math.min(...ys)),Math.ceil(Math.max(...xs)),Math.ceil(Math.max(...ys))];
 }
-function renderOrder(bone,joints){
+function renderOrder(bone,joints,fox=false){
+  if(fox&&bone==='bone-plume')return joints.neck[2]>=joints.hips[2]?-38:16;
+  if(extended(bone))return 6+clamp((joints[boneEnd(bone)][2]-joints.hips[2])*.2,-3,3);
   const side=bone.at(-1),type=bone.slice(0,-1);
+  if(fox){
+    const near=joints.neck[2]>=joints.hips[2];
+    if(bone==='head')return near?18:-55;
+    if(bone==='scarf')return near?-40:14;
+    if(!['chest','belt'].includes(bone)){
+      const fore=['upper','lower','palm','weapon'].includes(type);
+      const z=joints[(fore?'shoulder':'hip')+side][2]-joints[(fore?'shoulder':'hip')+(side==='R'?'L':'R')][2];
+      return (z>=0?6:-12)+(fore?1:0)+({upper:0,lower:1,palm:2,thigh:0,leg:1,foot:2,weapon:3})[type];
+    }
+  }
   let z=({scarf:-50,chest:0,belt:2,head:12})[bone];
   if(z!=null)return z;
   const isArm=['weapon','upper','lower','palm'].includes(type);
@@ -33,35 +45,42 @@ function screenJoints(project,clip,frame,cam=project.camera){
     v[0]=project.size*.5+(v[0]*dir+cam.x)*scale;
     v[1]=project.size*.83333333+(v[1]+cam.y)*scale;
   }
-  return {joints,raw,scale,dir};
+  return {joints,raw,scale,dir,bones:boneMap(project),fox:isBeast(project)};
 }
 function transformPart(p,rig,cam,clip,art){
-  const [_,aKey,bKey,ref]=BONES[p.bone],A=rig.joints[aKey],B=rig.joints[bKey];
+  let [_,aKey,bKey,ref]=rig.bones[p.bone];
+  const A=rig.joints[aKey],B=rig.joints[bKey];
   const span=Math.max(.1,Math.hypot(p.bx-p.ax,p.by-p.ay)), src=Math.atan2(p.by-p.ay,p.bx-p.ax);
   const facing=(Math.sin((cam.yaw+(clip.yaw||0))*DEG)<-.001?-1:1)*rig.dir;
   const du=B[0]-A[0],dv=B[1]-A[1], dist=Math.hypot(du,dv);
   let angle=Math.atan2(dv,du);
-  if(p.bone.startsWith('foot'))angle=Math.atan2(dv,Math.max(3*rig.scale,Math.abs(du))*facing);
-  if(p.bone==='scarf' && Math.abs(du)<5*rig.scale)angle=Math.atan2(dv,-facing*5*rig.scale);
+  if(p.bone.startsWith('foot')||rig.fox&&p.bone.startsWith('palm'))angle=Math.atan2(dv,Math.max(3*rig.scale,Math.abs(du))*facing);
+  if(!rig.fox&&p.bone==='scarf'&&Math.abs(du)<5*rig.scale)angle=Math.atan2(dv,-facing*5*rig.scale);
+  if(rig.fox&&p.bone==='chest'&&(p.previewView||viewName(p,cam,clip))!=='side'){
+    ref=15;angle=facing===1?src:Math.PI-src;
+  }
   if(p.mode==='upright')angle=facing===1?src:Math.PI-src;
   angle+=p.rotate*DEG*facing;
-  const height=(p.mode==='span'?clamp(dist,.29*ref*rig.scale,1.85*ref*rig.scale):ref*rig.scale)*p.scale/span;
+  const height=(p.mode==='span'&&!(rig.fox&&p.bone==='chest'&&(p.previewView||viewName(p,cam,clip))!=='side')?clamp(dist,.29*ref*rig.scale,1.85*ref*rig.scale):ref*rig.scale)*p.scale/span;
   const width=ref*rig.scale/span*p.scale*(p.mirror?-1:1)*facing;
   const ux=Math.cos(angle)*height,uy=Math.sin(angle)*height;
   const vx=-Math.sin(angle)*width,vy=Math.cos(angle)*width;
   const cx=Math.cos(src),sy=Math.sin(src);
   const a=ux*cx-vx*sy,b=uy*cx-vy*sy,c=ux*sy+vx*cx,d=uy*sy+vy*cx;
-  const e=A[0]+p.dx*rig.scale-a*p.ax-c*p.ay,f=A[1]+p.dy*rig.scale-b*p.ax-d*p.ay;
+  const centered=rig.fox&&p.bone==='chest'&&(p.previewView||viewName(p,cam,clip))!=='side';
+  const e=(centered?(A[0]+B[0])/2:A[0])+p.dx*rig.scale-a*p.ax-c*p.ay,
+    f=(centered?(A[1]+B[1])/2+7*rig.scale:A[1])+p.dy*rig.scale-b*p.ax-d*p.ay;
   const m={a,b,c,d,e,f,det:a*d-b*c};
   const box=boundsOf(m,art.w,art.h);
-  return {p,m,art,z:renderOrder(p.bone,rig.joints)+p.z,box};
+  return {p,m,art,z:renderOrder(p.bone,rig.joints,rig.fox)+p.z,box};
 }
 function renderPlan(project,clip,frame,cam=project.camera) {
   const rig=screenJoints(project,clip,frame,cam), layers=[];
   for(const p of project.parts) {
     if(!p.asset||p.hidden||p.opacity<=0)continue;
-    const art=ART.get(p.asset);if(!art)continue;
-    layers.push(transformPart(p,rig,cam,clip,art));
+    const image=viewRecord(p,cam,clip),art=ART.get(image.asset);if(!art)continue;
+    const layer=transformPart(image===p?p:{...p,...image},rig,cam,clip,art);
+    layer.p=p;layers.push(layer);
   }
   layers.sort((a,b)=>a.z-b.z);
   return {...rig,layers,size:project.size};
@@ -75,7 +94,7 @@ function partAt(plan,x,y){
 function nearestAnchor(project,plan,x,y){
   let best,dist=Infinity;
   for(const p of project.parts){
-    const b=BONES[p.bone],a=plan.joints[b[1]],end=plan.joints[b[2]];
+    const b=plan.bones[p.bone],a=plan.joints[b[1]],end=plan.joints[b[2]];
     const dx=end[0]-a[0],dy=end[1]-a[1];
     const t=clamp(((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy+.0001),.1,.94);
     const d=Math.hypot(a[0]+dx*t-x,a[1]+dy*t-y)+(p.asset?.8:0);

@@ -28,7 +28,9 @@ function paintLayout(parts){
   return {width,height:y,cells};
 }
 function sheetDialog(){
-  const {width,height,cells}=paintLayout(S.parts);
+  const faces=S.parts.map(p=>viewName(p,S.camera,current()));
+  const visible=S.parts.map(p=>resolvedPart(p));
+  const {width,height,cells}=paintLayout(visible);
   checkOk(width*height<=16000000&&Math.max(width,height)<=8192,'Bảng vượt 16 triệu điểm ảnh hoặc 8192 px một cạnh. Hãy dùng Vẽ cho từng mảnh lớn.');
   const tools=[['draw','Vẽ','edit','B'],['erase','Tẩy','erase','E'],['fill','Tô vùng','fill','G'],['sample','Hút màu','pipette','I']];
   const picker=tools.map(([id,text,glyph,key])=>'<button data-sheet-tool="'+id+'" title="'+text+' ('+key+')" aria-label="'+text+'">'+icon(glyph,16)+'<span>'+text+'</span></button>').join('');
@@ -47,9 +49,9 @@ function sheetDialog(){
     transportBar()+'<div class="sheetColorRow row"><label for="sheetColor">Màu bút</label><input type="color" value="#ff7150" id="sheetColor">'+
     '<span class="number" id="sheetHex">#FF7150</span><span class="flex"></span><small id="sheetChanges"></small></div>'+
     '<div id="sheetSwatches"></div></section></div>';
-  studioDialog('atlasStudio','Bảng vẽ · '+cells.length+' bộ phận',html,'Dùng bộ hình',apply,
+  studioDialog('atlasStudio','Bảng vẽ · '+cells.length+' bộ phận'+(S.parts.some(p=>p.views)?' · Góc '+Math.round(facingAngle(S.camera,current()))+'°':''),html,'Dùng bộ hình',apply,
     'Chuột phải để tẩy · Alt để lấy màu · Lăn chuột để phóng · Giữ chuột giữa để di chuyển');
-  const draft={...S,parts:S.parts.map(p=>({...p}))},pad=$('sheetPad'),overlay=$('sheetOverlay'),board=$('atlasBoard'),area=$('atlasWindow');
+  const draft={...S,parts:visible.map(p=>({...p}))},pad=$('sheetPad'),overlay=$('sheetOverlay'),board=$('atlasBoard'),area=$('atlasWindow');
   const ctx=pad.getContext('2d',{willReadFrequently:true});
   pad.width=width;pad.height=height;
   let clip=current(),active=cells.find(c=>c.p.id===V.selected)||cells[0],mode='draw',stroke=null,pan=null,grid=false,pins=false;
@@ -122,12 +124,15 @@ function sheetDialog(){
     if(busy)return false;
     finish();
     if(!touched.size)return;
-    const next=S.parts.slice();
+    const next=structuredClone(S.parts);
     let total=0;
     for(const c of cells){
       if(!touched.has(c)){if(c.art)total+=c.art.w*c.art.h;continue}
       const p={...c.p};
-      if(!c.data.some(v=>v>>>24)){p.asset=null;next[c.i]=p;continue}
+      if(!c.data.some(v=>v>>>24)){
+        checkOk(faces[c.i]!=='front'||!next[c.i].views,'Hãy bỏ các ảnh phụ trong Ảnh theo hướng trước khi xóa ảnh trước.');
+        setPartImage(next[c.i],faces[c.i],{asset:null,ax:p.ax,ay:p.ay,bx:p.bx,by:p.by});continue;
+      }
       // Retain the original size when a repaint stays within the original
       // rectangle. Expand and shift both pins together for new silhouettes.
       const growth=c.data.some((v,i)=>v>>>24&&(i%c.w<c.left||i%c.w>=c.left+c.w0||Math.floor(i/c.w)<c.top||Math.floor(i/c.w)>=c.top+c.h0));
@@ -137,9 +142,10 @@ function sheetDialog(){
       canvas.getContext('2d',{willReadFrequently:true}).drawImage(pad,c.x+(growth?0:c.left),c.y+(growth?0:c.top),w,h,0,0,w,h);
       total+=w*h;
       if(growth){p.ax+=c.left;p.bx+=c.left;p.ay+=c.top;p.by+=c.top}
-      p.asset=makeArt('image-'+uid(),canvas).id;next[c.i]=p;
+      p.asset=makeArt('image-'+uid(),canvas).id;setPartImage(next[c.i],faces[c.i],p);
     }
     checkOk(total<=24000000,'Tổng số điểm ảnh vượt giới hạn của dự án.');
+    checkImageLimits(next);
     change(()=>{
       S.parts=next;V.selected=active.p.id;V.tab='part';V.editPose=false;
       if(!cells.some(c=>c.art)){V.bones=false;S.camera=fitAll(S,S.clips)}

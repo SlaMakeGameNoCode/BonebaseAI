@@ -61,7 +61,7 @@
  .ikPanel{padding-inline:11px}
  .ikPeriod label,.ikConnect label{gap:4px}
 }
-@media(max-height:760px){
+@media(max-height:790px){
  .ikPanel{gap:7px;padding-block:9px}
  #ikPoseFields{gap:6px}
  .ikMode #keyScroll{--row:32px}

@@ -1,13 +1,17 @@
 function useClip(id){
   if(!S.clips.some(c=>c.id===id))return;
   S.active=id;V.frame=0;V.carry=0;V.editPose=false;V.hover=null;
-  timeline();drawStage();if(V.tab==='rig')inspector();
+  timeline();drawStage();syncVisibleImages();if(V.tab==='rig')inspector();
 }
 function jumpTo(n){
   setPlay(false);V.frame=mod(n,current().frames);drawStage();
 }
 function resetPart(){
   const p=selected(),img=ART.get(p.asset);if(!img)return;
+  if(viewName(p,S.camera,current())!=='front'){
+    const view=viewRecord(p),template=pixelArt[view.asset.split('/')[1]];
+    change(()=>Object.assign(view,template?stockView(view.asset):imageRecord(refit(p,view.asset))));return;
+  }
   const def=pixelArt[p.asset.split('/')[1]];
   change(()=>{
     if(def){
@@ -29,7 +33,12 @@ function doAction(intent){
     case 'add':newPartDialog(false);break;
     case 'outfits':outfitDialog();break;
     case 'batch':$('batchInput').click();break;
-    case 'import':$('motionInput').click();break;
+    case 'rigEdit':rigDialog();break;
+    case 'views':viewsDialog();break;
+    case 'springs':springDialog();break;
+    case 'import':
+      if(isBeast(S)){toast('Tệp chuyển động người cần bộ xương người. Với thú bốn chân, dùng dấu + để đặt mốc riêng.',true);return}
+      $('motionInput').click();break;
     case 'replace':$('imageInput').dataset.target=p.id;$('imageInput').click();break;
     case 'stock':stockDialog();break;
     case 'paint':paintDialog();break;
@@ -42,7 +51,8 @@ function doAction(intent){
     case 'duplicatePart':newPartDialog(true);break;
     case 'clearPart':
       change(()=>{
-        if(Object.hasOwn(BONES,p.id))p.asset=null;
+        if(viewName(p,S.camera,clip)!=='front')setPartImage(p,viewName(p,S.camera,clip),{asset:null});
+        else if(Object.hasOwn(BONES,p.id)||S.parts.length===1){p.asset=null;delete p.views}
         else {S.parts=S.parts.filter(item=>item!==p);V.selected='head'}
       });toast('Đã gỡ. Ctrl + Z để khôi phục.');break;
     case 'resetPart':resetPart();break;
@@ -127,6 +137,7 @@ function poseDrag(drag,dx,dy){
   const delta=yaw3([x,-y*Math.cos(a),y*Math.sin(a)],-r);
   const result=pointMove(drag.startPose,drag.key,delta),mods={};
   for(const k in result){
+    if(extended(k))continue;
     const dif=sub(result[k],drag.basePose[k]);
     if(len(dif)>.0001)mods[k]=dif;
   }
@@ -214,7 +225,7 @@ function endDrag(e){
 }
 function onAnchorDown(e){
   if(e.target.id!=='anchor'||e.button!==0)return;
-  const p=selected(),tr=anchorTransform;
+  const p=viewRecord(selected()),tr=anchorTransform;
   if(!p.asset||!tr){doAction('replace');return}
   const [x,y]=xy(e.target,e),u=(x-tr.x)/tr.zoom,v=(y-tr.y)/tr.zoom;
   const key=Math.hypot(u-p.ax,v-p.ay)<Math.hypot(u-p.bx,v-p.by)?'a':'b';
@@ -266,7 +277,7 @@ function keyPress(e){
   }
   if(e.target.closest('[data-part]')&&key==='enter'){choosePart(e.target.closest('[data-part]').dataset.part);return}
   const intent=ctrl?({z:e.shiftKey?'redo':'undo',y:'redo',o:'open',s:'save',e:'export'}[key]):
-    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',i:'contacts',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
+    ({' ':'play',arrowleft:'prev',arrowright:'next',b:'sheet',k:'tracks',i:'contacts',r:'rigEdit',x:'bones',o:'onion',g:'grid',f:'fullscreen','?':'help',home:'first','+':'zoomIn','-':'zoomOut'}[key]);
   if(intent&&!e.altKey){e.preventDefault();if(e.target.id==='projectName')e.target.blur();doAction(intent)}
   if(key==='escape'){
     if(V.editPose){V.editPose=false;inspector();drawStage()}
@@ -317,7 +328,11 @@ function mountEvents(){
     if(el.id==='frameCount')change(()=>setFrames(current(),+el.value));
     if(el.id==='fps')change(()=>current().fps=clamp(Math.round(+el.value||current().fps),1,60));
   }));
-  $('modal').addEventListener('cancel',e=>{e.preventDefault();if(!modalBusy)closeModal()});
+  $('modal').addEventListener('cancel',e=>{
+    // File chooser cancellations bubble to the dialog. Keep the user's draft open.
+    if(e.target!==e.currentTarget)return;
+    e.preventDefault();if(!modalBusy)closeModal();
+  });
   document.addEventListener('dragover',dropOver);
   document.addEventListener('dragleave',e=>{if(!e.relatedTarget)clearDrop()});
   document.addEventListener('drop',guarded(dropFiles));

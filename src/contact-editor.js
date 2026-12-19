@@ -10,7 +10,7 @@ function contactPanel(project,clip){
     button('ikApply','Ghim','pin','tint','Ghim vị trí bàn chân ở khung hiện tại cho khoảng đã chọn (K)')+'</div>'+
     '<div class="ikShortcuts">'+button('ikDetect','Tìm chạm đất','step','secondary','Gợi ý một khoảng gần mặt đất, chưa áp dụng')+
       button('ikFull','Cả bài','loop','secondary','Chọn từ khung đầu đến khung cuối')+
-      button('ikBoth','Ghim đôi','pin','secondary','Ghim cả hai chân trong khoảng đã chọn')+'</div>'+
+      button('ikBoth','Ghim đôi','pin','secondary',isBeast(project)?'Ghim cặp chân trước hoặc cặp chân sau trong đoạn đã chọn':'Ghim cả hai chân trong khoảng đã chọn')+'</div>'+
     '<div class="ikReadout"><strong id="ikState"></strong><span class="flex"></span><small id="ikSlip"></small></div>'+
     '<div id="ikPoseFields"><div class="ikXYZ">'+['X','Y','Z'].map((key,i)=>
       '<label title="'+['Ngang','Cao','Sâu'][i]+' trong hệ trục nhân vật">'+key+'<input type="number" step="0.25" id="ikPoint'+i+'" min="-1000000" max="1000000"></label>').join('')+'</div>'+
@@ -20,7 +20,7 @@ function contactPanel(project,clip){
     '<div class="ikRoute" id="ikRoute"></div><small class="ikPrompt" id="ikPrompt"></small></section>';
 }
 function legTitle(id,project){
-  return (project?.rig?.type==='fox'?(id.startsWith('palm')?'Trước ':'Sau '):'Chân ')+labelSide(id.at(-1));
+  return (project?.rig?.type==='fox'?(id.startsWith('palm')?'Chân trước ':'Chân sau '):'Chân ')+labelSide(id.at(-1));
 }
 function mountContacts(ui){
   const {project,clip,clock,grid,cv,rowFor,refreshRow,choose,screenPoint,state,commit,commitNumber}=ui;
@@ -161,7 +161,7 @@ function mountContacts(ui){
     $('keyPrev').disabled=$('keyNext').disabled=!row().length;
     badge('ikPrompt',collision?'Có chân không chạm đích. Giảm khoảng cách giữa các ghim hoặc nâng bàn chân.':
       current?.swing?'Kéo để đặt thêm ghim. Đổi Nhấc để chỉnh độ cao của bước đang xem.':
-      k?'X, Y, Z là tọa độ của đích chân. Chỉnh Y để nâng hoặc hạ chân.':'Chọn đoạn và bấm Ghim hoặc kéo trực tiếp vòng tròn ở bàn chân.');
+      k?'Đổi Y để nâng hoặc hạ bàn chân.':'Chọn đoạn và bấm Ghim hoặc kéo trực tiếp vòng tròn ở bàn chân.');
     const route=id+':'+row().map(k=>k.start+'-'+k.end).join(',');
     if(route!==routeKey){
       routeKey=route;

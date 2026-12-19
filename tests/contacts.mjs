@@ -1,6 +1,6 @@
 import {readFileSync} from 'node:fs';
 import {strict as assert} from 'node:assert';
-const script=['motion','tracks','contacts','import','retarget'].map(name=>readFileSync(new URL('../src/'+name+'.js',import.meta.url),'utf8')).join('\n');
+const script=['motion','tracks','rig','quadruped','contacts','springs','import','retarget'].map(name=>readFileSync(new URL('../src/'+name+'.js',import.meta.url),'utf8')).join('\n');
 const api=new Function('uid',script+'\nreturn {poseAt,clipDefaults,basePoseAt,readTrack,putTrackKey,reverseCorrections,newContact,validateContacts,contactErrors,putContact,contactAt,remapContacts,detectStance,parseMotionFiles,importClip,sub,len};')(()=>crypto.randomUUID());
 const {poseAt,basePoseAt,newContact,putContact,contactAt,contactErrors,reverseCorrections,remapContacts,validateContacts,len,sub}=api;
 const close=(v,w,tol=1e-6)=>assert.ok(Math.abs(v-w)<tol,v+' vs '+w);

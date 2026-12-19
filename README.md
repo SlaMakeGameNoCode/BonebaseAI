@@ -2,7 +2,7 @@
 
 Ghép mảnh ảnh 2D vào bộ xương có sẵn động tác. Thay đầu, áo hoặc kiếm một lần để dùng cho cả bộ chuyển động.
 
-[**Tải bản 1.3 kèm mẫu (.zip)**](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/downloads/Khop2D-1.3.zip) · [Chỉ tải ứng dụng](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/Khop2D.html) · [Chuyển động chạy](samples/Run.glb) · [Vẫy tay và đá chân](samples/Wave-Kick.glb)
+[**Tải bản 1.4 kèm mẫu (.zip)**](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/downloads/Khop2D-1.4.zip) · [Chỉ tải ứng dụng](https://github.com/SlaMakeGameNoCode/BonebaseAI/raw/refs/heads/main/Khop2D.html) · [Chuyển động chạy](samples/Run.glb) · [Vẫy tay và đá chân](samples/Wave-Kick.glb)
 
 ## Mở trên Windows
 
@@ -25,6 +25,36 @@ IK giúp bạn đặt bàn chân và để ứng dụng tự tính cách gập �
 Để tạo bước không cần tệp 3D, dừng ở tư thế mong muốn, bấm **+** cạnh **Nhập động tác**, đặt thời lượng rồi chọn **Đặt mốc xương → Ghim chân**. Ghim chân trụ cả bài. Đặt hai đoạn cho chân bước và bật **Nối bước tới ghim sau** ở đoạn đầu. Dải màu liền là lúc giữ chân, nét đứt là lúc chuyển bước. Bấm **Áp dụng** hoặc **Tạo động tác**, sau đó **Ctrl + S** để lưu.
 
 Mỗi ghim giữ cả cổ chân và mũi chân theo tọa độ nhân vật. Hông có thể di chuyển để chân với tới đích. Nếu hai đích quá xa, ứng dụng giữ chiều dài chân và báo độ lệch. Kéo các đích gần lại hoặc điều chỉnh độ cao. Với nhân vật chạy tại chỗ, chỉ ghim đoạn thực sự cần đứng yên. Chuyển động của nhân vật do game điều khiển nằm ngoài tệp xuất.
+
+## Tạo xương và thử nhân vật bốn chân
+
+Mở **samples/Fox.khop** để xem cáo đi, chạy, đứng, vồ và nhảy. Bấm **I** để chỉnh bốn hàng chân trước và chân sau. **Ghim đôi** tác động lên cặp trước hoặc cặp sau tùy hàng đang chọn. Tệp mẫu có hai cặp chân chéo được ghim trong các đoạn ngắn. Muốn lắp ảnh thú khác, bấm tên bộ hình rồi chọn **Xương trống** để giữ bộ xương bốn chân cùng các chuyển động và ghim.
+
+![Bốn chân có hàng ghim riêng và các vòng điều khiển](docs/images/fox-contacts.png)
+
+Nhấn **R** để mở **Tạo xương**. Nút **Mẫu bốn chân** mở một dự án mới sau khi bạn xác nhận. Có thể quay lại dự án trước bằng **Ctrl + Z**. Lưu dự án trước khi đóng cửa sổ.
+
+- **Tóc** và **Đuôi** có sẵn hình và lò xo. **Xương mới** dành cho mảnh bạn tự vẽ hoặc nhập.
+- Chọn **Xương cha**. Thanh **Nối tại** đặt điểm gắn dọc theo xương cha. Kéo **A** để dời điểm gắn, kéo **B** để chỉnh hướng và độ dài. Có thể nối thêm xương con để tạo đuôi nhiều đốt.
+- Bấm **Áp dụng** để dùng trên mọi động tác. Bấm **K** và chọn hàng xương vừa tạo để thêm mốc xoay riêng cho động tác hiện tại.
+- Khi gỡ xương, ảnh trên xương đó chuyển về xương cha và các mốc của nó bị gỡ. Nếu còn xương con, hãy chuyển chúng sang xương cha khác trước.
+
+## Tóc, khăn và ảnh theo hướng
+
+Mở **samples/Ponytail.khop**. Đây là động tác bước của **Step.khop** có thêm tóc buộc, khăn và ba ảnh đầu. Chọn tóc hoặc khăn, bấm **Lò xo** để xem chuyển động gốc bên trái và kết quả bên phải. **Độ cứng** điều khiển tốc độ tóc trở về tư thế gốc. **Hãm rung** làm tóc dừng sớm hơn. **Gió** tạo dao động ngay cả khi nhân vật đứng yên. Tắt **Chuyển động lặp** nếu động tác chỉ phát một lần.
+
+![Gắn thêm tóc vào đầu và điều chỉnh độ dài](docs/images/extension.png)
+
+Chọn một mảnh, mở **Ảnh theo hướng**, nạp ảnh trước rồi thêm ảnh nghiêng hoặc sau. Bấm từng ảnh để chuyển góc rồi **Áp dụng**. Mỗi ảnh có mốc A, B và nội dung vẽ riêng. Dùng **Thử 3 ảnh mẫu** trên phần đầu để xem ngay cách hoạt động.
+
+| Ảnh đã có | Cách chọn theo góc lệch so với chính diện |
+| --- | --- |
+| Chỉ ảnh trước | Dùng cho mọi góc |
+| Trước và nghiêng | Ảnh nghiêng từ 45° |
+| Trước và sau | Ảnh sau từ 90° |
+| Đủ ba ảnh | Ảnh nghiêng từ 45° đến dưới 135°, ảnh sau từ 135° |
+
+Góc tính cả góc riêng của động tác. Hai bên dùng chung ảnh nghiêng lật theo hướng nhìn. **Bảng vẽ** sửa ảnh đang hiện ở góc hiện tại. Dùng tệp dự án hoặc bộ ảnh gốc để giữ đủ các hướng.
 
 ## Thử trong một phút
 
@@ -50,7 +80,7 @@ Mỗi ghim giữ cả cổ chân và mũi chân theo tọa độ nhân vật. H�
 - **Đều** chia đều góc xoay giữa hai mốc. **Êm dần** giảm tốc ở hai đầu. **Giữ nguyên** chờ đến mốc sau mới đổi. **Đổi ngay** chuyển ngay sau mốc hiện tại. Nếu không có mốc ở đầu hoặc cuối, xương về tư thế gốc tại đó. Bật **Nối cuối với đầu** để khép vòng.
 - Kéo mốc sang ô trống để dời. Giữ **Ctrl** khi kéo để nhân bản. Dùng **Ctrl + C** để chép và **Ctrl + V** để dán. Nhấn **Delete** hoặc nháy chuột phải để xóa mốc. **Ctrl + Z** và **Ctrl + Y** dùng trong cả hai bảng.
 - Dấu **+** cạnh **Nhập động tác** dùng tư thế đang xem làm điểm bắt đầu cho động tác mới. Bản gốc được giữ lại. Các mốc tính theo góc nhìn lúc bắt đầu chỉnh. Đổi góc máy về sau vẫn giữ hướng chuyển động đã tạo.
-- Dự án 1.1 và 1.2 mở được trong 1.3. Dự án có mốc xương cần bản 1.2 trở lên. Dự án có ghim chân cần bản 1.3 trở lên. Nút **Áp dụng** sửa dự án trong bộ nhớ. Nút **Lưu** tải tệp về máy.
+- Dự án từ bản 1.1 đến 1.3 mở được trong 1.4. Các tính năng xương bổ sung, mẫu bốn chân, lò xo và ảnh theo hướng cần bản 1.4. Dự án có mốc xương cần bản 1.2 trở lên. Dự án có ghim chân cần bản 1.3 trở lên. Nút **Áp dụng** sửa dự án trong bộ nhớ. Nút **Lưu** tải tệp về máy.
 
 ## Lắp hình riêng
 
@@ -60,7 +90,7 @@ Mỗi ghim giữ cả cổ chân và mũi chân theo tọa độ nhân vật. H�
 - **Căn khung** tìm một kích thước và điểm đặt chung cho tất cả động tác. Chỉnh tỷ lệ nhân vật ở **Bộ xương**. **Kéo khớp** chỉ sửa khung đang chọn.
 - Với ảnh rời, giữ nguyên tên và kích thước khi vẽ lại rồi nạp nhiều mảnh cùng lúc. Ứng dụng giữ mốc nối của ảnh cũ hoặc lấy mốc của mẫu cùng cỡ. Với hình khác tỷ lệ, kiểm tra mốc A và B sau khi gắn.
 - Với cả nhân vật, dùng **Xuất ảnh → Bộ ảnh gốc** để lấy tệp .parts.zip. Có thể giải nén và vẽ lại PNG bằng công cụ khác. Chọn **Gắn ảnh 2D** rồi chọn tất cả PNG cùng **parts.json** để giữ mốc riêng, phụ kiện và thứ tự lớp. Bạn cũng có thể nén lại cả thư mục rồi thả tệp ZIP vào ứng dụng.
-- Bộ ảnh thay toàn bộ hình trên xương hiện tại. Tỷ lệ xương và động tác thuộc dự án đích. Khi cần khôi phục cả xương và động tác cũ, hãy mở tệp .khop.
+- Bộ ảnh dùng cho cùng loại khung người hoặc bốn chân. Bộ ảnh thay toàn bộ hình, thêm xương còn thiếu và giữ thiết lập của xương đã có. Tỷ lệ, động tác và ghim chân thuộc dự án đích. Khi cần khôi phục cả xương và động tác cũ, hãy mở tệp .khop.
 
 | Mảnh | Tên PNG gợi ý |
 | --- | --- |
@@ -74,10 +104,11 @@ R là bên phải của nhân vật. Đổi R thành L cho bên trái. Hình có
 ## Dữ liệu và giới hạn
 
 - Phần nhập chuyển động đọc xương người hai chân trong GLB 2.0, glTF kèm BIN và BVH. Cần có động tác. Thử **samples/Run.glb**, đặt 10 khung rồi bấm số độ để chuyển sang 90°. Kéo ngang trên khung xem trước để đổi góc chung. Có thể sửa lại bảng khớp nếu tên xương lạ. Nếu có FBX, có thể dùng Blender xuất GLB kèm Animation.
+- Mẫu bốn chân có chuyển động riêng. Bạn có thể chỉnh bằng mốc xương, ghim chân và tạo động tác mới từ một tư thế. Phần nhập GLB, glTF và BVH hiện dành cho khung người.
 - Tệp ảnh nguyên nhân vật cần tách thành từng mảnh trước. Hình 2D phẳng không tự sinh các chi tiết khuất ở góc nhìn mới.
-- Dự án có tối đa 100 mảnh và 70 động tác. Một động tác có 2–240 khung. Khung hình vuông từ 32 đến 512 px. Khi xuất bộ lớn, ứng dụng có thể yêu cầu tách theo động tác để hạn chế bộ nhớ.
+- Dự án có tối đa 64 xương bổ sung, 100 mảnh và 70 động tác. Một động tác có 2–240 khung. Khung hình vuông từ 32 đến 512 px. Khi xuất bộ lớn, ứng dụng có thể yêu cầu tách theo động tác để hạn chế bộ nhớ.
 - GIF dùng tối đa 255 màu và trong suốt một mức. Chọn PNG khi cần giữ nguyên màu và độ trong suốt.
-- ZIP cho game có PNG nền trong và JSON liệt kê vị trí ô, thời lượng theo mili giây, nhãn động tác và tọa độ các khớp theo từng khung. Gốc tọa độ nằm ở góc trên trái của ô. Đặt bộ lọc của game về Nearest để giữ nét pixel.
+- ZIP cho game có PNG nền trong và JSON liệt kê vị trí ô, thời lượng theo mili giây, nhãn động tác và tọa độ các khớp theo từng khung. Mục `khop.bones` liệt kê xương bổ sung, xương cha và tên các điểm đầu, cuối trong `khop.joints`. Gốc tọa độ nằm ở góc trên trái của ô. Đặt bộ lọc của game về Nearest để giữ nét pixel.
 - Giữ tệp .khop khi cần chỉnh tiếp. Tệp .aseprite đã chuyển động tác thành ảnh trên từng lớp.
 
 ## Dựng lại từ mã nguồn
@@ -90,20 +121,22 @@ node tools/build.mjs .
 node tests/motion.mjs
 node tests/tracks.mjs
 node tests/contacts.mjs
+node tests/rigs.mjs
 python -X utf8 tests/art-review.py
 python -X utf8 tests/interaction.py Khop2D.html
 python -X utf8 tests/reassembly.py Khop2D.html
 python -X utf8 tests/paint.py Khop2D.html
 python -X utf8 tests/studios.py Khop2D.html
 python -X utf8 tests/contacts.py Khop2D.html
+python -X utf8 tests/rigs.py Khop2D.html
 python -X utf8 tests/compatibility.py Khop2D.html
 python -X utf8 tests/formats.py
 python -X utf8 tools/example.py Khop2D.html
-python -X utf8 tools/package.py 1.3
-python -X utf8 tests/release.py build/Khop2D-1.3.zip
+python -X utf8 tools/package.py 1.4
+python -X utf8 tests/release.py build/Khop2D-1.4.zip
 ```
 
-Phép kiểm cuối giải nén gói vào thư mục tạm, ngắt kết nối mạng của phiên thử rồi chạy lại trên cả Chrome và Edge. Để ghi hướng dẫn ghim chân trong cửa sổ thử, dùng `python -X utf8 tools/record.py build/Khop2D-1.3/Khop2D.html --ik` với FFmpeg và FFprobe có trong PATH. Video được lưu tại `checks/recording/Khop2D-IK.mp4`.
+Phép kiểm cuối giải nén gói vào thư mục tạm, ngắt kết nối mạng của phiên thử rồi chạy lại trên cả Chrome và Edge. Để ghi hướng dẫn ghim chân trong cửa sổ thử, dùng `python -X utf8 tools/record.py build/Khop2D-1.4/Khop2D.html --ik` với FFmpeg và FFprobe có trong PATH. Video được lưu tại `checks/recording/Khop2D-IK.mp4`. Đổi `--ik` thành `--rigs` để ghi cách thêm tóc, xoay hướng và chỉnh chân cho cáo trong `checks/recording/Khop2D-rigs.mp4`.
 
 ## Tài liệu định dạng
 

@@ -1,4 +1,5 @@
 async function importDialog(files){
+  checkOk(!isBeast(S),'Dữ liệu nhập hiện dùng khớp người. Với thú bốn chân, dùng dấu + để tạo động tác từ tư thế đang xem.');
   toast('Đang đọc chuyển động trên máy…');
   const source=await parseMotionFiles(files);$('toast').hidden=true;
   const choices=Object.fromEntries(source.animations.map((v,i)=>[i,v.name+' · '+fmt(v.duration)+' s']));
@@ -160,8 +161,8 @@ function helpDialog(){
     '<li><b>Tạo động tác.</b> Dừng ở tư thế muốn dùng rồi bấm dấu + cạnh Nhập động tác. Đặt các mốc và bấm Tạo động tác. Khi đầu hoặc cuối không có mốc, xương trở về tư thế gốc. Bật Nối cuối với đầu để chuyển liền qua vòng tiếp theo.</li>'+
     '<li><b>Ghim chân (I).</b> Chọn bàn chân, kéo trên hàng thời gian để chọn khoảng, sau đó bấm Ghim. Vòng P là chân phải, T là chân trái. Kéo vòng để đặt bàn chân, đầu gối tự gập. Tìm chạm đất chỉ gợi ý một khoảng. Dùng Cả bài và Ghim đôi để thử hạ hông trong Mốc xương.</li>'+
     '<li><b>Tự tạo bước đi.</b> Bấm dấu + cạnh Nhập động tác. Trong Ghim chân, ghim một đoạn đầu, bật Nối bước tới ghim sau rồi kéo bàn chân ở khung sau. Chỉnh Nhấc để thay đổi độ cao. Khi thấy Quá tầm, đưa hai ghim về gần nhau hơn.</li>'+
-    '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
-    '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+
+    '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo PNG, GIF hoặc bộ ảnh cho game.</li></ol>'+
+    '<p class="message">Tạo xương (R) để thêm xương con, tóc hoặc đuôi và thử mẫu bốn chân. Chọn Lò xo để tóc hoặc khăn chuyển động theo. Ảnh theo hướng đổi mảnh trước, nghiêng và sau khi xoay góc nhìn. Dữ liệu chỉ xử lý trên máy.</p>'+
     '<h3>Phím tắt</h3><div class="helpKeys"><span><kbd>Space</kbd> Phát / dừng</span><span><kbd>←</kbd> <kbd>→</kbd> Qua từng khung</span>'+
     '<span><kbd>X</kbd> Xương</span><span><kbd>O</kbd> Bóng khung lân cận</span><span><kbd>F</kbd> Mở rộng vùng xem</span><span><kbd>G</kbd> Lưới</span>'+
     '<span><kbd>Ctrl Z</kbd> Hoàn tác</span><span><kbd>Ctrl Y</kbd> Làm lại</span><span><kbd>Ctrl S</kbd> Lưu dự án</span><span><kbd>Ctrl E</kbd> Xuất ảnh</span></div>'+

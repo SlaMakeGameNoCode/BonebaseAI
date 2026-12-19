@@ -1,6 +1,7 @@
 // Original, fixed-palette pixel sprites. A and B are local attachment pins.
 const ART=new Map();
 const colors={
+  N:'382756', B:'694494', D:'9b65cb', G:'d397ec',
   '#':'160f25', n:'21223d', b:'383956', d:'535879',g:'8790ae',s:'b9c2d6',w:'f8f3db',
   t:'886154',u:'ce9768',j:'f2bd66',y:'ffe58e', f:'fff5bf',
   v:'5c233a',m:'ad3043',r:'ef4938',o:'ff814b',p:'ffb557',
@@ -277,7 +278,7 @@ function makeArt(id,canvas){
   return ART.get(id);
 }
 function createArt() {
-  for(const [id,def] of Object.entries(pixelArt))for(const [theme,pal] of [['ember',colors],['tide',cool]]) {
+  for(const [id,def] of Object.entries(pixelArt))for(const [theme,pal] of (Object.hasOwn(extrasArt,id)&&id!=='ponytail'&&!id.startsWith('hood')?[['fox',copper]]:[['ember',colors],['tide',cool]])) {
     const rows=def[4],w=Math.max(...rows.map(line=>line.length)),c=newCanvas(w,rows.length);
     const ctx=c.getContext('2d',{willReadFrequently:true});
     rows.forEach((row,y)=>[...row].forEach((symbol,x)=>{
@@ -292,8 +293,9 @@ function makePart(id,bone,asset,name,attach,options={}){
   return {id,bone,asset,name,ax:attach[0],ay:attach[1],bx:attach[2],by:attach[3],
     mode:'span',dx:0,dy:0,rotate:0,scale:1,z:0,mirror:false,hidden:false,opacity:1,...options};
 }
-const OUTFITS={ember:'Cáo Lửa',tide:'Vệ Binh',empty:'Xương trống'};
+const OUTFITS={ember:'Cáo Lửa',tide:'Vệ Binh',empty:'Xương trống',fox:'Cáo đồng'};
 function kit(theme){
+  if(theme==='fox')return foxKit();
   const parts=[];
   const addPart=(bone,id,options={},label='')=>{
     parts.push(makePart(bone,bone,theme==='empty'?null:theme+'/'+id,label||BONES[bone][0],pixelArt[id],options));

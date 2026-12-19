@@ -6,7 +6,7 @@ from playwright.sync_api import sync_playwright, expect
 import base64, json, sys
 
 ROOT=Path(__file__).resolve().parents[1]
-release=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'build/Khop2D-1.3.zip')
+release=ROOT/(sys.argv[1] if len(sys.argv)>1 else 'build/Khop2D-1.4.zip')
 with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
     folder=Path(d)
     with ZipFile(release) as z:
@@ -94,6 +94,51 @@ with TemporaryDirectory(prefix='Khớp 2D ') as d, sync_playwright() as pw:
             expect(page.locator('.ikPanel')).to_be_visible()
             expect(page.locator('.planted')).to_have_count(pinned)
             page.click('[data-do=cancelModal]')
+        for name,slot,count,pins in [('Ponytail','extra-hair',2,36),('Fox','bone-plume',4,16)]:
+            f=samples/(name+'.khop')
+            data=json.loads(f.read_text('utf-8'))
+            assert data['version']==4 and not data['assets']
+            assert (samples/(name+'.gif')).read_bytes().startswith(b'GIF89a')
+            page.set_input_files('#projectInput',f)
+            page.wait_for_selector('[data-part="'+slot+'"]')
+            page.click('[data-do=first]')
+            page.keyboard.press('i')
+            expect(page.locator('[data-leg]')).to_have_count(count)
+            expect(page.locator('.planted')).to_have_count(pins)
+            page.click('[data-do=cancelModal]')
+            page.click('[data-part="'+slot+'"]')
+            page.click('[data-do=springs]')
+            expect(page.locator('#springOn')).to_be_checked()
+            page.click('[data-do=cancelModal]')
+            page.click('[data-part=head]');page.click('[data-do=views]')
+            page.click('[data-turn=back]')
+            expect(page.locator('#activeView')).to_contain_text('Sau')
+            page.click('[data-do=cancelModal]')
+            if name=='Ponytail':
+                page.click('[data-do=export]');page.select_option('#type','parts')
+                with page.expect_download() as outfit:page.click('#acceptModal')
+                outfit.value.save_as(folder/'hair.parts.zip')
+            else:
+                page.click('[data-do=outfits]');page.click('[data-outfit=empty]')
+                expect(page.locator('#partCount')).to_have_text('0/16')
+                page.click('[data-do=contacts]')
+                expect(page.locator('.planted')).to_have_count(16)
+                page.click('[data-do=cancelModal]')
+        # The artist can transfer a full kit onto mocap without losing the source or the planted intervals.
+        page.set_input_files('#projectInput',samples/'Run-IK.khop')
+        page.wait_for_selector('[data-clip=demo-run-ik]')
+        page.set_input_files('#batchInput',folder/'hair.parts.zip')
+        page.wait_for_selector('#outfitPreview');page.click('#acceptModal')
+        expect(page.locator('[data-part=extra-hair]')).to_be_visible()
+        page.click('[data-do=contacts]')
+        expect(page.locator('.planted')).to_have_count(6)
+        page.click('[data-do=cancelModal]')
+        with page.expect_download() as combined:page.click('[data-do=save]')
+        actual=json.loads(combined.value.path().read_text('utf-8'))['project']
+        source=json.loads((samples/'Run-IK.khop').read_text('utf-8'))['project']
+        assert source['clips']==actual['clips']
+        assert set(actual['springs'])=={'scarf','bone-hair'}
+        assert set(actual['parts'][0]['views'])=={'side','back'}
         assert not errors,errors
         browser.close()
-        print('PASS',browser_name,'offline from ZIP, 17 images + 7 clips, 33 sample keys preserved across sheet import, GLB run at 90 degrees and 3 foot IK projects.',flush=True)
+        print('PASS',browser_name,'offline from ZIP, 17 images + 7 clips, 33 sample keys preserved across sheet import, GLB run at 90 degrees and 5 IK projects including hair, four legs, directional images and a full kit transferred onto mocap.',flush=True)

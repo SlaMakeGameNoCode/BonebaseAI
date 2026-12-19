@@ -1,8 +1,8 @@
 // Modal pixel editor. A private working copy provides live motion feedback; Cancel discards it.
 function paintDialog(){
-  const part=selected(),source=ART.get(part.asset);
+  const owner=selected(),face=viewName(owner,S.camera,current()),part=resolvedPart(owner),source=ART.get(part.asset);
   const w0=source?.w||Math.max(24,Math.ceil(part.ax+4),Math.ceil(part.bx+4)),h0=source?.h||Math.max(24,Math.ceil(part.ay+4),Math.ceil(part.by+4));
-  checkOk(w0*h0<=1024*1024,'Mảnh này lớn hơn 1 triệu điểm ảnh. Bạn có thể chỉnh ngoài bằng Aseprite rồi chọn Thay ảnh.');
+  checkOk(w0*h0<=1024*1024,'Mảnh này lớn hơn 1 triệu điểm ảnh. Hãy giảm kích thước rồi chọn Thay ảnh.');
   const tools=[['draw','Vẽ'],['erase','Tẩy'],['fill','Tô vùng'],['sample','Hút màu']];
   const controls=tools.map(([k,v])=>'<button data-brush="'+k+'">'+v+'</button>').join('');
   const markup='<div class="paintLayout"><section><div class="row inkTools">'+controls+'<span class="flex"></span>'+
@@ -18,11 +18,14 @@ function paintDialog(){
   let draft,ctx,w=w0,h=h0,dots,zoom=1,mode='draw',lastPoint,play=true,frame=V.frame,clip=current(),last=0;
   const past=[],future=[];
   const project={...S,parts:S.parts.map(p=>p.id===part.id?copy:p),size:96};
-  modal('Vẽ điểm ảnh · '+part.name,markup,'Dùng hình này',()=>{
+  modal('Vẽ điểm ảnh · '+part.name+(owner.views?' · '+VIEW_NAMES[face]:''),markup,'Dùng hình này',()=>{
     checkOk(dots.some(v=>(v>>>24)>0),'Mảnh đang trống. Vẽ thêm nét hoặc chọn Hủy.');
     const can=newCanvas(w,h);can.getContext('2d',{willReadFrequently:true}).drawImage(draft,0,0);
     const asset=makeArt('image-'+uid(),can);
-    change(()=>{Object.assign(part,copy,{asset:asset.id,opacity:part.opacity||1})});
+    const edited=structuredClone(owner);
+    setPartImage(edited,face,{...copy,asset:asset.id});
+    checkImageLimits(S.parts.map(p=>p===owner?edited:p));
+    change(()=>{Object.assign(owner,edited,{hidden:false,opacity:owner.opacity||1})});
     return 'Đã cập nhật '+part.name.toLowerCase()+' cho '+S.clips.length+' động tác.';
   },800);
   const pad=$('paintPad'),swatches=$('swatches');

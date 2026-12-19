@@ -2,14 +2,14 @@
 // underlying procedural motion remain immutable when adding or moving keys.
 function newMotionDialog(){
   checkOk(S.clips.length<70,'Mỗi dự án có thể lưu tối đa 70 động tác.');
-  const src=current(),frame=V.frame,pose=poseAt(src,frame,S);
+  const src=current(),frame=V.frame,capture=capturePose(S,src,frame);
   modal('Tạo động tác từ tư thế này',
     '<div class="newMotion"><canvas id="motionStill"></canvas><div>'+textField('actionName','Tên','Động tác mới')+
     numberField('actionLength','Số khung',16,2,240)+numberField('actionRate','Khung / giây',12,1,60)+'</div></div>'+
     '<p class="message">Dùng khung '+(frame+1)+' của '+escapeHTML(src.name)+' làm tư thế ban đầu. Đặt mốc cho các xương rồi bấm Tạo động tác để thêm vào dự án.</p>',
     'Đặt mốc xương',()=>{
       const clip={kind:'pose',id:uid(),name:plainLabel($('actionName').value,'Động tác mới'),
-        fixedPose:pose,fixedShape:{...S.shape},frames:numeric('actionLength'),fps:numeric('actionRate'),start:0,end:1,yaw:src.yaw||0};
+        ...capture,fixedShape:{...S.shape},frames:numeric('actionLength'),fps:numeric('actionRate'),start:0,end:1,yaw:src.yaw||0};
       tracksDialog(clip);
     },565);
   previewPixels($('motionStill'),renderPlan(S,src,frame));$('actionName').select();
@@ -22,6 +22,7 @@ function tracksDialog(created=null,startIK=false){
   clip.edits=structuredClone(clip.edits||{});
   clip.ik=structuredClone(clip.ik||{});
   let id=selected().bone;
+  const tracks=trackMap(S),trackIds=Object.keys(tracks);
   const project={...S,camera:{...S.camera},clips:created?[...S.clips,clip]:S.clips.map(c=>c.id===clip.id?clip:c)};
   const base={...clip,tracks:null,edits:null,ik:null};
   const param=i=>'<div class="axis"><label for="keyValue'+i+'"></label><input type="range" id="keySlide'+i+'">'+
@@ -105,18 +106,18 @@ function tracksDialog(created=null,startIK=false){
       el.classList.toggle('keyed',!!key);
       el.classList.toggle('hold',key?.curve==='hold');
       el.classList.toggle('linked',!key&&!!list.length&&(clip.wrapTracks||(i>list[0].frame&&i<list.at(-1).frame)));
-      el.title=TRACKS[name][0]+' · Khung '+(i+1)+(key?' · '+CURVES[key.curve]+' · Kéo để dời':' · Nháy đúp để đặt mốc');
+      el.title=tracks[name][0]+' · Khung '+(i+1)+(key?' · '+CURVES[key.curve]+' · Kéo để dời':' · Nháy đúp để đặt mốc');
       if(supports?.isLeg(name))supports.mark(el,name,i);
     }
   }
   function buildRows(){
-    rows.innerHTML=TRACK_IDS.map(name=>{
-      const info=TRACKS[name],side=name.endsWith('R')?'right':name.endsWith('L')?'left':'center';
+    rows.innerHTML=trackIds.map(name=>{
+      const info=tracks[name],side=name.endsWith('R')?'right':name.endsWith('L')?'left':'center';
       return '<div class="trackLine '+side+'" data-track="'+name+'"><button class="trackCaption" data-pick="'+name+'">'+
-        '<i></i>'+info[0]+'<small></small></button>'+
-        Array.from({length:clip.frames},(_,f)=>'<button tabindex="-1" class="trackCell" data-step="'+f+'" aria-label="'+info[0]+', khung '+(f+1)+'"></button>').join('')+'</div>';
+        '<i></i>'+escapeHTML(info[0])+'<small></small></button>'+
+        Array.from({length:clip.frames},(_,f)=>'<button tabindex="-1" class="trackCell" data-step="'+f+'" aria-label="'+escapeHTML(info[0])+', khung '+(f+1)+'"></button>').join('')+'</div>';
     }).join('');
-    for(const name of TRACK_IDS)refreshRow(name);
+    for(const name of trackIds)refreshRow(name);
     selectedRow=null;lastId=null;lastFrame=-1;
     $('keyWrap').checked=clip.wrapTracks;
     updateRuler();
@@ -163,7 +164,7 @@ function tracksDialog(created=null,startIK=false){
   }
   function syncFields(frame){
     const now=valueAt(frame),at=keyAt(id,frame);
-    badge('trackTitle',TRACKS[id][0]);badge('trackBadge',at?'◆ Mốc '+(frame+1):'Khung '+(frame+1));
+    badge('trackTitle',tracks[id][0]);badge('trackBadge',at?'◆ Mốc '+(frame+1):'Khung '+(frame+1));
     $('trackBadge').classList.toggle('marked',!!at);
     const labels=isRoot()?['Ngang','Dọc','Độ sâu']:['Xoay °','Gật °','Quay °'];
     for(let i=0;i<3;i++){
@@ -183,7 +184,7 @@ function tracksDialog(created=null,startIK=false){
     $('clearExact').hidden=!clip.edits[frame];
     badge('keyCount',keys().length+' mốc');
     badge('poseBadge',clip.name+'  ·  '+(frame+1)+' / '+clip.frames);
-    badge('poseTip',isRoot()?'Kéo hông để di chuyển nhân vật':'Kéo chấm xanh để xoay '+TRACKS[id][0].toLowerCase());
+    badge('poseTip',isRoot()?'Kéo hông để di chuyển nhân vật':'Kéo chấm xanh để xoay '+tracks[id][0].toLowerCase());
     $('poseTip').hidden=clock.playing;
   }
   function render(frame){
@@ -203,7 +204,7 @@ function tracksDialog(created=null,startIK=false){
   }
   // Canvas helpers work in output-image coordinates, independent of display scale.
   function endpoints(name){
-    const [,a,b]=TRACKS[name],start=plan.joints[a],end=plan.joints[b];
+    const [,a,b]=tracks[name],start=plan.joints[a],end=plan.joints[b];
     if(name==='root')return [start,start];
     const min=22*plan.size/Math.max(1,cv.clientWidth),d=Math.hypot(end[0]-start[0],end[1]-start[1]);
     if(d>=min)return [start,end];
@@ -238,8 +239,8 @@ function tracksDialog(created=null,startIK=false){
     if(dist(endpoints(id)[1])<13)return id;
     if(dist(plan.joints.hips)<7)return 'root';
     let best=9,name;
-    for(const k of TRACK_IDS.slice(1)){
-      const [,a,b]=TRACKS[k],p=plan.joints[a],q=plan.joints[b],u=q[0]-p[0],v=q[1]-p[1];
+    for(const k of trackIds.slice(1)){
+      const [,a,b]=tracks[k],p=plan.joints[a],q=plan.joints[b],u=q[0]-p[0],v=q[1]-p[1];
       const t=clamp(((x-p[0])*u+(y-p[1])*v)/(u*u+v*v+.001),.2,1);
       const d=dist([p[0]+t*u,p[1]+t*v]);
       if(d<best){best=d;name=k}
@@ -280,7 +281,7 @@ function tracksDialog(created=null,startIK=false){
   $('keyCurve').onchange=()=>edit(()=>putTrackKey(clip.tracks,id,{...valueAt(),curve:$('keyCurve').value}));
   $('keyWrap').onchange=()=>edit(()=>{
     clip.wrapTracks=$('keyWrap').checked;
-    for(const k of TRACK_IDS)refreshRow(k);
+    for(const k of trackIds)refreshRow(k);
   });
   $('keyAdd').onclick=()=>edit(()=>putTrackKey(clip.tracks,id,valueAt()));
   $('keyZero').onclick=()=>edit(()=>putTrackKey(clip.tracks,id,neutralKey(clock.frame,valueAt().curve)));
@@ -289,14 +290,14 @@ function tracksDialog(created=null,startIK=false){
   $('clearExact').onclick=()=>edit(()=>{delete clip.edits[clock.frame];updateRuler()});
   $('keyCopy').onclick=()=>{
     copied={key:valueAt(),root:isRoot()};
-    $('keyPaste').title='Dán '+TRACKS[id][0].toLowerCase()+' từ khung '+(clock.frame+1)+' (Ctrl + V)';
+    $('keyPaste').title='Dán '+tracks[id][0].toLowerCase()+' từ khung '+(clock.frame+1)+' (Ctrl + V)';
     $('keyPaste').disabled=false;
     badge('studioHint','Đã chép mốc ở khung '+(clock.frame+1)+'. Chọn ô đích rồi nhấn Ctrl + V.');
   };
   $('keyPaste').onclick=()=>{
     if(!copied||copied.root!==isRoot())return;
     edit(()=>putTrackKey(clip.tracks,id,{...structuredClone(copied.key),frame:clock.frame}));
-    badge('studioHint','Đã dán vào '+TRACKS[id][0].toLowerCase()+' ở khung '+(clock.frame+1)+'.');
+    badge('studioHint','Đã dán vào '+tracks[id][0].toLowerCase()+' ở khung '+(clock.frame+1)+'.');
   };
   $('keyPrev').onclick=()=>clock.seek((keys().findLast(k=>k.frame<clock.frame)||keys().at(-1)).frame);
   $('keyNext').onclick=()=>clock.seek((keys().find(k=>k.frame>clock.frame)||keys()[0]).frame);
@@ -411,7 +412,7 @@ function tracksDialog(created=null,startIK=false){
       ({k:'keyAdd',delete:'keyDelete',backspace:'keyDelete','[':'keyPrev',']':'keyNext',x:'keyShowBones',o:'keyShowGhost'})[key];
     if(action){e.preventDefault();$(action).click();return}
     if(key==='arrowup'||key==='arrowdown'){
-      e.preventDefault();choose(TRACK_IDS[clamp(TRACK_IDS.indexOf(id)+(key==='arrowdown'?1:-1),0,TRACK_IDS.length-1)]);
+      e.preventDefault();choose(trackIds[clamp(trackIds.indexOf(id)+(key==='arrowdown'?1:-1),0,trackIds.length-1)]);
     }
     if(key==='home'||key==='end'){e.preventDefault();clock.seek(key==='home'?0:clip.frames-1)}
   };

@@ -6,6 +6,7 @@ const fmt=n=>Number(n.toFixed(2));
 const slug=v=>String(v).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[đĐ]/g,'d').replace(/[^a-z0-9]+/gi,'_').replace(/^_+|_+$/g,'').toLowerCase()||'khop';
 const DEFAULT_SHAPE={arms:1,legs:1,torso:1,shoulders:1};
 function newProject(theme='ember'){
+  if(theme==='fox')return foxProject();
   const project={name:'Lữ khách',size:96,theme,shape:{...DEFAULT_SHAPE},parts:kit(theme),clips:clipDefaults(),
     active:'run',camera:{yaw:55,tilt:0,scale:1,x:0,y:0,flip:false}};
   project.camera=fitAll(project,project.clips);
@@ -18,8 +19,8 @@ const current=()=>S.clips.find(c=>c.id===S.active)||S.clips[0];
 const selected=()=>S.parts.find(p=>p.id===V.selected)||S.parts[0];
 const undoStack=[],redoStack=[];
 function snapshot(){
-  return {s:{...S,camera:{...S.camera},shape:{...S.shape},clips:S.clips.map(c=>({...c,ik:structuredClone(c.ik),edits:c.edits?structuredClone(c.edits):undefined,tracks:c.tracks?structuredClone(c.tracks):undefined})),
-    parts:S.parts.map(p=>({...p}))},selected:V.selected,frame:V.frame};
+  return {s:{...S,camera:{...S.camera},shape:{...S.shape},rig:structuredClone(S.rig),springs:structuredClone(S.springs),clips:S.clips.map(c=>({...c,ik:structuredClone(c.ik),fixedExtras:structuredClone(c.fixedExtras),edits:c.edits?structuredClone(c.edits):undefined,tracks:c.tracks?structuredClone(c.tracks):undefined})),
+    parts:structuredClone(S.parts)},selected:V.selected,frame:V.frame};
 }
 function markDirty(yes=true){
   V.dirty=yes;$('dirty').textContent=yes?'•':'';
@@ -30,7 +31,7 @@ function syncHistory(){
   document.querySelector('[data-do="redo"]').disabled=!redoStack.length;
 }
 function collectImages(){
-  const used=new Set([S,...undoStack.map(s=>s.s),...redoStack.map(s=>s.s)].flatMap(pr=>pr.parts.map(p=>p.asset)));
+  const used=new Set([S,...undoStack.map(s=>s.s),...redoStack.map(s=>s.s)].flatMap(pr=>pr.parts.flatMap(p=>imagesOf(p).map(v=>v.asset))));
   for(const id of ART.keys())if(id.startsWith('image-')&&!used.has(id))ART.delete(id);
 }
 function checkpoint(state=snapshot()){
@@ -56,8 +57,9 @@ function download(blob,filename){
 const canvasBlob=can=>new Promise((resolve,reject)=>can.toBlob(x=>x?resolve(x):reject(new Error('Không tạo được ảnh PNG. Hãy giảm kích thước xuất.')),'image/png'));
 function saveProject(){
   const assets=Object.create(null);
-  for(const p of S.parts)if(p.asset?.startsWith('image-')&&!assets[p.asset])assets[p.asset]=ART.get(p.asset).canvas.toDataURL('image/png');
-  const version=S.clips.some(c=>c.ik&&Object.keys(c.ik).length)?3:S.clips.some(c=>c.kind==='pose'||c.tracks)?2:1;
+  checkImageLimits(S.parts);
+  for(const p of S.parts.flatMap(imagesOf))if(p.asset?.startsWith('image-')&&!assets[p.asset])assets[p.asset]=ART.get(p.asset).canvas.toDataURL('image/png');
+  const version=hasStudioData(S)?4:S.clips.some(c=>c.ik&&Object.keys(c.ik).length)?3:S.clips.some(c=>c.kind==='pose'||c.tracks)?2:1;
   const json=JSON.stringify({format:'Khop2D',version,project:S,assets});
   download(new Blob([json],{type:'application/json'}),slug(S.name)+'.khop');
   markDirty(false);toast('Đã tạo tệp dự án .khop gồm hình và chuyển động.');
@@ -66,21 +68,30 @@ function safeId(s){return typeof s==='string'&&/^[a-zA-Z0-9_-]{1,110}$/.test(s)}
 function checkValues(obj,props,min,max){
   props.forEach(k=>checkOk(validNumber(obj[k],min,max),'Giá trị không hợp lệ trong dự án.'));
 }
-function validateParts(parts,validImage){
+function validateParts(parts,validImage,project){
+  const map=boneMap(project);
   checkOk(Array.isArray(parts)&&parts.length&&parts.length<=100,'Mỗi bộ hình cần có 1 đến 100 vị trí gắn.');
   const ids=new Set();
   for(const p of parts){
-    checkOk(p&&safeId(p.id)&&!ids.has(p.id)&&Object.hasOwn(BONES,p.bone)&&['span','rigid','upright'].includes(p.mode),'Bộ phận hoặc khớp không hợp lệ.');
+    checkOk(p&&safeId(p.id)&&!ids.has(p.id)&&Object.hasOwn(map,p.bone)&&['span','rigid','upright'].includes(p.mode),'Bộ phận hoặc khớp không hợp lệ.');
     ids.add(p.id);
     checkValues(p,['ax','ay','bx','by','dx','dy'],-10000,10000);
     checkValues(p,['rotate'],-360,360);checkValues(p,['scale'],.025,10);checkValues(p,['z'],-250,250);checkValues(p,['opacity'],0,1);
     checkOk(typeof p.hidden==='boolean'&&typeof p.mirror==='boolean');
     checkOk(p.asset===null||typeof p.asset==='string'&&validImage(p.asset,p),'Thiếu ảnh hoặc tên ảnh không hợp lệ.');
+    if(p.views!=null){
+      checkOk(p.asset&&typeof p.views==='object'&&!Array.isArray(p.views),'Cần ảnh trước khi thêm góc nhìn.');
+      for(const [key,v] of Object.entries(p.views)){
+        checkOk(['side','back'].includes(key)&&v&&typeof v.asset==='string'&&validImage(v.asset,p,key),'Thiếu ảnh theo hướng.');
+        checkValues(v,['ax','ay','bx','by'],-10000,10000);
+        p.views[key]=imageRecord(v);
+      }
+    }
     p.name=plainLabel(p.name);
   }
 }
 function validateProject(saved){
-  checkOk(saved?.format==='Khop2D'&&[1,2,3].includes(saved?.version),'Tệp không đúng định dạng dự án Khớp 2D.');
+  checkOk(saved?.format==='Khop2D'&&[1,2,3,4].includes(saved?.version),'Tệp không đúng định dạng dự án Khớp 2D.');
   const pr=saved.project;
   checkOk(pr&&Number.isInteger(pr.size)&&pr.size>=16&&pr.size<=512);
   pr.name=plainLabel(pr.name,'Nhân vật');
@@ -88,17 +99,19 @@ function validateProject(saved){
   check(pr.camera,['yaw'],-180,180);check(pr.camera,['tilt'],-75,75);check(pr.camera,['scale'],.01,8);check(pr.camera,['x','y'],-100000,100000);
   check(pr.shape,Object.keys(DEFAULT_SHAPE),.2,3);
   checkOk(Object.hasOwn(OUTFITS,pr.theme));
+  validateRig(pr.rig);validateSprings(pr);
+  checkOk(pr.theme!=='fox'||isBeast(pr),'Cần bộ xương bốn chân cho mẫu Cáo đồng.');
   checkOk(Array.isArray(pr.clips)&&pr.clips.length&&pr.clips.length<=70);
   checkOk(new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
-  validateParts(pr.parts,id=>id.startsWith('image-')?safeId(id)&&Object.hasOwn(saved.assets,id):ART.has(id));
+  validateParts(pr.parts,id=>id.startsWith('image-')?safeId(id)&&Object.hasOwn(saved.assets,id):ART.has(id),pr);
   for(const c of pr.clips){
     checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import','pose'].includes(c.kind));
     c.name=plainLabel(c.name);
     check(c,['fps'],1,60);check(c,['frames'],2,240);check(c,['start','end'],0,1);
     checkOk(c.end>c.start&&Number.isInteger(c.frames)&&Number.isInteger(c.fps));
     if(c.yaw!=null)check(c,['yaw'],-360,360);
-    validateTracks(c);validateContacts(c,pr);
-    if(c.kind==='import')checkOk(Array.isArray(c.samples)&&c.samples.length>=2&&c.samples.length<=800&&c.samples.every(a=>Array.isArray(a)&&a.length===JOINTS.length*3&&a.every(x=>validNumber(x,-1e6,1e6))));
+    validateTracks(c,pr);validateContacts(c,pr);
+    if(c.kind==='import')checkOk(!isBeast(pr)&&Array.isArray(c.samples)&&c.samples.length>=2&&c.samples.length<=800&&c.samples.every(a=>Array.isArray(a)&&a.length===JOINTS.length*3&&a.every(x=>validNumber(x,-1e6,1e6))));
     if(c.edits)for(const [i,mods] of Object.entries(c.edits)){
       checkOk(/^\d+$/.test(i)&&Number(i)<c.frames);
       for(const [k,v] of Object.entries(mods))
@@ -121,7 +134,7 @@ async function loadProject(file){
   checkOk(file.size<100000000,'Tệp dự án vượt quá 100 MB.');
   const pack=JSON.parse(await file.text()),next=validateProject(pack);
   let total=0;const map=new Map();
-  for(const p of next.parts)if(p.asset?.startsWith('image-')){
+  for(const p of next.parts.flatMap(imagesOf))if(p.asset?.startsWith('image-')){
     if(!map.has(p.asset)){
       const url=pack.assets[p.asset];
       checkOk(typeof url==='string'&&url.startsWith('data:image/png;base64,'));
@@ -131,7 +144,7 @@ async function loadProject(file){
     }
     p.asset=map.get(p.asset);
   }
-  checkpoint();S=next;V.selected=next.parts[0].id;V.frame=0;V.tab='part';V.editPose=false;V.bones=!S.parts.some(p=>p.asset);
+  checkImageLimits(next.parts);checkpoint();S=next;V.selected=next.parts[0].id;V.frame=0;V.tab='part';V.editPose=false;V.bones=!S.parts.some(p=>p.asset);
   V.play=true;$('partSearch').value='';resetZoom();markDirty(false);refresh();toast('Đã mở '+S.name+'. Ctrl + Z để quay về dự án trước.');
 }
 const nameHints={
@@ -155,7 +168,7 @@ function guessPart(file){
 async function replacePart(file,id){
   const p=S.parts.find(p=>p.id===id);if(!p)return;
   const image=await decodeImage(file);
-  change(()=>{attachImage(p,image); V.selected=p.id;V.tab='part';V.editPose=false});
+  change(()=>{replaceShown(p,image); V.selected=p.id;V.tab='part';V.editPose=false});
   toast('Đã thay '+p.name.toLowerCase()+' trên cả '+S.clips.length+' động tác.');
 }
 function setFrames(c,value){

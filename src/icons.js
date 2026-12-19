@@ -1,5 +1,6 @@
 // Compact line icons drawn in a 24-unit grid.
 const lines={
+  spring:'M3 4h3l2 16 4-16 4 16 2-16h3',
   pin:'M6 3h12l-2 3v4l4 5H4l4-5V6zM12 15v7',
   step:'M4 16c0-6 2-10 4-10 3 0 4 5 3 7L9 16zM5 19h4v2H5zM14 10c0-4 2-8 4-8 2 0 3 5 3 8l-2 2zM14 14l4 1v2l-4-1z',
   sheet:'M4 3h6v6H4zM14 3h6v6h-6zM4 13h6v7H4zM13 20l1-4 6-6 2 2-6 6z',

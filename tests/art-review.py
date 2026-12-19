@@ -4,7 +4,7 @@ from playwright.sync_api import sync_playwright
 root = Path(__file__).resolve().parents[1]
 out = root / 'checks'
 out.mkdir(exist_ok=True)
-source = '\n'.join((root / 'src' / (name+'.js')).read_text('utf8') for name in ['motion','art','render'])
+source = '\n'.join((root / 'src' / (name+'.js')).read_text('utf8') for name in ['motion','tracks','rig','quadruped','contacts','springs','art','skins','variants','render'])
 with sync_playwright() as engine:
     browser = engine.chromium.launch(channel='chrome', headless=True)
     page = browser.new_page(viewport={'width': 1660, 'height': 1230})

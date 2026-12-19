@@ -1,0 +1,94 @@
+/* Model-space authoring, motion follow and view-dependent images. */
+.rigActions button,.viewActions button{flex:1;padding-inline:5px;white-space:nowrap;gap:4px}
+.rigActions button{font-size:12px}
+.outfitCards{grid-template-columns:repeat(2,1fr)}
+.outfitCards canvas{width:104px;height:104px}
+.rigEditor,.viewEditor,.springEditor{max-width:95vw;--squares:conic-gradient(#262e3b 25%,#30394a 0 50%,#262e3b 0 75%,#30394a 0)}
+dialog.rigEditor{max-height:97vh}
+.rigEditor .modalBody,.springEditor .modalBody,.viewEditor .modalBody{padding:0}
+.rigLayout,.springLayout,.viewLayout{display:grid;grid-template-columns:minmax(0,1fr) minmax(342px,40%);min-height:0}
+.rigLayout{height:min(622px,calc(94vh - 140px))}
+.rigLayout section,.springLayout section,.spinPreview,.viewSettings{min-width:0;padding:17px 19px;min-height:0}
+.rigCanvas,.spinPreview,.springLayout>section:first-child{border-right:1px solid var(--line2);background:#10161f}
+.rigCanvas,.rigSettings,.spinPreview,.springSettings,.viewSettings{display:flex;flex-direction:column;gap:12px}
+.rigSettings{overflow:auto;background:#1c232e}
+.rigSettings>*,.springSettings>*{flex-shrink:0}
+.rigTop{height:34px}
+.rigCanvasStack,.viewSurface,.springPair figure{background:var(--squares);background-size:22px 22px;border:1px solid #475469;aspect-ratio:1;position:relative}
+.rigSurface{position:relative;display:grid;place-items:center;container-type:size;min-width:0;min-height:0;flex:1}
+.rigCanvasStack{width:min(100cqw,100cqh);min-width:0}
+.rigCanvasStack canvas,.viewSurface canvas{position:absolute;inset:0;width:100%;height:100%}
+#rigOverlay{cursor:crosshair;touch-action:none;image-rendering:auto}
+#rigOverlay:active{cursor:grabbing}
+.cameraView{justify-content:space-between;color:#b7c6d9;font-size:12px;gap:12px}
+.cameraView input{flex:1;min-width:0}
+.cameraView b{min-width:46px;text-align:right;color:var(--fg)}
+.rigLayout small,.springLayout small,.viewLayout small,.viewSettings p{font-size:12px;line-height:1.55;color:#a6b6c8}
+.rigLayout h3,.viewLayout h3{margin:0}
+.rigSettings .presets{display:grid;grid-template-columns:1.22fr 1fr 1fr;gap:6px}
+.rigPreset{display:grid;grid-template-columns:16px auto;gap:4px;justify-content:center;align-items:center;min-height:63px;height:auto;font-weight:650;background:#26313e;border-color:#374658;color:#91edd7;padding:8px 5px;font-size:12px}
+.rigPreset:hover{background:#2e494b}
+.rigPreset small{grid-column:1/3;font-weight:400;font-size:11px}
+#boneRows{display:flex;flex-direction:column;gap:4px;max-height:121px;overflow:auto;padding:4px;background:#141922;border:1px solid #323c4b;border-radius:7px}
+#boneRows>small{padding:6px}
+#boneRows button{flex-shrink:0;justify-content:start;gap:8px;padding-inline:9px}
+#boneRows button span,#boneRows button small{max-width:48%;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;display:block}
+#boneRows button small{max-width:39%;margin-left:auto;font-weight:400}
+#boneParams .field,.springSettings .field{grid-template-columns:94px minmax(0,1fr);min-height:37px}
+#boneParams .axis{grid-template-columns:94px minmax(0,1fr) 63px;min-height:32px}
+#boneParams .axis b{font-size:12px;text-align:right}
+#boneParams .row{margin-block:5px}
+#boneParams .check,.springSettings .check{margin:3px 0}
+#boneNote{font-size:11px}
+#rigNotice{font-size:12px;color:#bcd6da;padding:9px 11px;border-radius:7px;line-height:1.55;background:#21323b;margin-top:auto}
+.viewLayout{grid-template-columns:36% 1fr}
+.viewSurface{width:min(100%,315px);align-self:center}
+.viewSettings p{margin:0;padding:10px 12px;background:#22323c;color:#c1dde4;border-radius:7px}
+.viewCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.viewCards>section{min-width:0;display:grid;gap:6px}
+.viewCards>section>button{border:1px solid var(--line2);height:auto;padding:7px 5px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;align-items:center;background:#262f3c}
+.viewCards>section>button.active{box-shadow:inset 0 0 0 1px #79e4c3;border-color:#79e4c3;background:#203d3d;color:#8ef1d3}
+.viewCards canvas{width:100%;height:110px;object-fit:contain;grid-column:1/3;background:var(--squares);background-size:16px 16px}
+.viewCards>section>div{display:flex;justify-content:center;gap:3px}
+.viewCards>section>div .toolLabel{flex:1;white-space:nowrap;padding-inline:3px;gap:4px;font-size:12px}
+#activeView{color:#8fe4ca}
+.springLayout{grid-template-columns:minmax(0,1fr) 320px}
+.springPair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:10px}
+.springPair figure{margin:0;display:flex;flex-direction:column}
+.springPair canvas{width:100%;aspect-ratio:1}
+.springPair figcaption{text-align:center;padding:5px 3px;color:#c4d1e5;background:#1c2530}
+.springPair figure+figure figcaption{color:var(--mint)}
+.springPair .clipRisk{outline:2px solid var(--orange)}
+.springLayout .transport{padding:6px 0;gap:9px}
+.springLayout .transport input{flex:1}
+.springKnob{display:grid;grid-template-columns:66px minmax(0,1fr) 40px;align-items:center;gap:9px}
+.springKnob b{text-align:right;font-size:12px}
+.springSettings{gap:14px}
+.springSettings #springTip{border-top:1px solid var(--line2);padding-top:9px}
+#springCount{color:var(--mint)}
+#keyTable .trackCaption{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1350px){
+ .top .studioLinks button{padding:0 7px}
+ .rigActions button svg{display:none}
+}
+@media(max-width:1200px){
+ .top .studioLinks button{padding:0 5px;font-size:12px}
+ .top .studioLinks button svg{display:none}
+ .top #projectName{width:114px}
+ .rigActions button{font-size:11.5px}
+}
+@media(max-width:1060px){
+ .top .nameBlock,.top #projectName{max-width:90px}
+ .top .studioLinks button{font-size:11.5px;padding:0 4px}
+ .viewActions button svg{display:none}
+ .top .vline{margin-inline:2px}
+}
+@media(max-height:770px){
+ .rigEditor .modalHead,.rigEditor .modalFoot{padding-block:9px}
+ .rigLayout{height:min(550px,calc(95vh - 119px))}
+ .rigLayout section{padding:10px 13px;gap:7px}
+ #boneRows{max-height:82px}
+ .rigPreset{min-height:53px;padding-block:4px}
+ .rigSettings .field{min-height:34px}
+ #rigNotice{font-size:11px}
+}

@@ -35,16 +35,28 @@ function numeric(id){
   return +v.value;
 }
 function outfitDialog(){
-  modal('Chọn bộ hình','<p>Đổi toàn bộ hình và giữ các động tác. Bạn có thể hoàn tác bằng Ctrl + Z.</p><div class="cards">'+Object.entries(OUTFITS).map(([id,label])=>
-    '<button class="card'+(S.theme===id?' selected':'')+'" data-outfit="'+id+'"><canvas width="96" height="96"></canvas>'+label+'</button>').join('')+'</div>'+
-    '<p class="message">Chọn <b>Xương trống</b> để lắp ảnh riêng. Từ nút <b>Gắn ảnh 2D</b>, bạn có thể chọn nhiều ảnh cùng lúc.</p>','',null,580);
+  modal('Chọn bộ hình','<p>Đổi bộ hình cùng loại để giữ động tác. Chọn mẫu khác loại để bắt đầu với bộ xương mới. Ctrl + Z để quay lại.</p><div class="cards outfitCards">'+Object.entries(OUTFITS).map(([id,label])=>
+    '<button class="card'+(S.theme===id?' selected':'')+'" data-outfit="'+id+'"><canvas width="96" height="96"></canvas>'+label+(id==='fox'?' · Bốn chân':'')+'</button>').join('')+'</div>'+
+    '<p class="message">Chọn <b>Xương trống</b> để bỏ hình, giữ bộ xương hiện tại và lắp ảnh riêng. Từ nút <b>Gắn ảnh 2D</b>, bạn có thể chọn nhiều ảnh cùng lúc.</p>','',null,580);
   for(const el of $$('[data-outfit]')){
     const theme=el.dataset.outfit,can=el.firstElementChild,p=newProject(theme);
-    if(theme==='empty')drawWire(can,builtin('run',.6),43);
+    if(theme==='empty')drawWire(can,poseAt(current(),V.frame,S),isBeast(S)?75:43,S);
     else can.getContext('2d').drawImage(frameCanvas(p,p.clips[2],7),0,0);
     el.onclick=()=>{
+      if(theme!=='empty'&&((theme==='fox')!==isBeast(S)||theme==='fox'&&!extensions(S).some(b=>b.id==='bone-plume'))){
+        rigDialog(p);return;
+      }
       change(()=>{
-        S.parts=kit(theme);S.theme=theme;V.selected='head';V.tab='part';V.bones=theme==='empty';V.editPose=false;
+        if(theme==='empty'&&isBeast(S)){
+          for(const p of S.parts){p.asset=null;p.hidden=false;delete p.views}
+          S.theme=theme;V.selected=S.parts[0].id;V.tab='part';V.bones=true;V.editPose=false;
+          $('partSearch').value='';return;
+        }
+        const next=kit(theme),free=new Set(next.map(p=>p.id));
+        const kept=S.parts.filter(part=>extended(part.bone)&&!free.has(part.id));
+        checkOk(next.length+kept.length<=100,'Bộ hình mới và các mảnh bổ sung vượt 100 vị trí.');
+        if(theme==='empty')for(const p of kept){p.asset=null;delete p.views}
+        S.parts=[...next,...kept];S.theme=theme;V.selected='head';V.tab='part';V.bones=theme==='empty';V.editPose=false;
         $('partSearch').value='';if(theme!=='empty')S.camera=fitAll(S,S.clips);
       });
       closeModal();toast('Đã đổi bộ hình. Giữ nguyên '+S.clips.length+' động tác.');
@@ -54,7 +66,8 @@ function outfitDialog(){
 function stockDialog(){
   const p=selected(),type=p.bone.replace(/[RL]$/,'');
   const pref=type==='head'?['ember/hood','tide/helm']:type==='weapon'?['ember/sword','tide/axe','tide/sword','ember/axe']:['ember/'+type,'tide/'+type];
-  const choices=Array.from(new Set([...pref,...S.parts.map(p=>p.asset).filter(k=>k?.startsWith('image-'))]));
+  if(extended(type)||isBeast(S))pref.unshift('ember/ponytail','fox/foxTail','fox/plume','ember/scarf');
+  const choices=Array.from(new Set([...pref,...S.parts.flatMap(imagesOf).map(p=>p.asset).filter(k=>k?.startsWith('image-'))])).filter(id=>ART.has(id));
   modal('Chọn ảnh cho '+p.name.toLowerCase(),'<p>Ảnh mới sẽ theo bộ phận này trên mọi động tác.</p><div class="cards">'+
     choices.map((v,i)=>'<button class="card" data-stock="'+i+'"><canvas width="94" height="94"></canvas>'+
       escapeHTML(v.startsWith('image-')?'Ảnh '+(i+1):OUTFITS[v.split('/')[0]]+(v.endsWith('/axe')?' · Rìu':v.endsWith('/sword')?' · Kiếm':''))+'</button>').join('')+'</div>','',null,530);
@@ -62,7 +75,11 @@ function stockDialog(){
     const id=choices[el.dataset.stock];thumb(ART.get(id),el.firstElementChild);
     el.onclick=()=>{
       change(()=>{
+        const view=viewName(p,S.camera,current());
         const original=pixelArt[id.split('/')[1]];
+        if(view!=='front'){
+          setPartImage(p,view,original?stockView(id):imageRecord(refit(p,id)));p.hidden=false;return;
+        }
         if(original){
           const [ax,ay,bx,by]=original;Object.assign(p,{asset:id,ax,ay,bx,by,hidden:false,opacity:1,dx:0,dy:0,rotate:0,scale:1,mirror:false});
         }else Object.assign(p,refit(p,id));
@@ -75,11 +92,11 @@ function newPartDialog(duplicate=false){
   if(S.parts.length>=100){toast('Mỗi dự án có tối đa 100 bộ phận.',true);return}
   const base=selected();
   modal(duplicate?'Nhân đôi bộ phận':'Thêm phụ kiện',textField('newName','Tên',duplicate?base.name+' 2':'Phụ kiện')+
-    selectField('newBone','Gắn vào',Object.fromEntries(Object.entries(BONES).map(([k,v])=>[k,v[0]])),base.bone)+
+    selectField('newBone','Gắn vào',boneLabels(S),base.bone)+
     '<p class="message">Bạn có thể gắn nhiều mảnh vào cùng một khớp, chẳng hạn tóc và mũ trên đầu.</p>',duplicate?'Nhân đôi':'Thêm mảnh',()=>{
       const id='extra-'+uid(),bone=$('newBone').value,name=plainLabel($('newName').value,'Phụ kiện');
       change(()=>{
-        const part=duplicate?{...base,id,bone,name}:makePart(id,bone,null,name,[0,0,0,10],{mode:'rigid'});
+        const part=duplicate?{...structuredClone(base),id,bone,name}:makePart(id,bone,null,name,[0,0,0,10],{mode:'rigid'});
         S.parts.push(part);V.selected=id;V.tab='part';$('partSearch').value='';
       });choosePart(id,true);
       if(!duplicate)return 'Đã tạo vị trí gắn. Dùng Thay ảnh hoặc kéo PNG vào ô trống.';
@@ -99,17 +116,17 @@ async function batchDialog(files){
   if(images.length===1&&!images[0].slot)images[0].slot=selected().id;
   modal('Ghép ảnh theo bộ phận','<p>'+prefix+'</p><div id="mappings">'+images.map(({name,slot},i)=>
     '<div class="mapping"><canvas width="42" height="42"></canvas><span>'+escapeHTML(name)+'</span><select aria-label="Ghép '+escapeHTML(name)+'" data-index="'+i+'">'+options(choices,slot)+'</select></div>').join('')+
-    '</div><div class="message" id="mapSummary"></div>'+checkField('keepPins','Dùng mốc A và B của ảnh cũ hoặc ảnh mẫu cùng cỡ',true)+
+    '</div><div class="message" id="mapSummary"></div>'+checkField('keepPins','Dùng mốc A và B của ảnh cùng cỡ. Ảnh mới thay mọi hướng của mảnh.',true)+
     checkField('clearRest','Gỡ hình ở những vị trí không được ghép',false),'Gắn vào mọi động tác',()=>{
       const list=$$('#mappings select').filter(s=>s.value);
       checkOk(list.length,'Hãy chọn ít nhất một bộ phận trong danh sách.');
       checkOk(new Set(list.map(s=>s.value)).size===list.length,'Có hai ảnh cùng gắn vào một bộ phận. Chọn lại một ảnh hoặc bỏ qua.');
       const attached=new Set(list.map(s=>s.value));
       change(()=>{
-        if($('clearRest').checked)for(const part of S.parts)if(!attached.has(part.id))part.asset=null;
+        if($('clearRest').checked)for(const part of S.parts)if(!attached.has(part.id)){part.asset=null;delete part.views}
         for(const sel of list){
           const p=S.parts.find(p=>p.id===sel.value),img=images[sel.dataset.index].image;
-          attachImage(p,img,$('keepPins').checked);
+          attachImage(p,img,$('keepPins').checked);delete p.views;
         }
         V.selected=list[0].value;V.tab='part';V.editPose=false;V.bones=false;S.camera=fitAll(S,S.clips);$('partSearch').value='';
       });

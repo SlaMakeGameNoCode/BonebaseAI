@@ -141,8 +141,15 @@ async function sheetExport(project,{frames,tags},columns,name,zip){
   const sheet=newCanvas(cols*cell,rows*cell),ctx=sheet.getContext('2d');
   const json={frames:[],meta:{app:'Khop 2D',image:name+'.png',format:'RGBA8888',size:{w:sheet.width,h:sheet.height},scale:'1',frameTags:tags},
     khop:{unit:'px',origin:'top-left of frame',joints:{handR:[],handL:[],head:[],hips:[],ankleR:[],ankleL:[]}}};
+  if(extensions(project).length){
+    json.khop.bones=extensions(project).map(({id,parent,name})=>({id,name,parent,from:boneStart(id),to:boneEnd(id)}));
+    for(const b of json.khop.bones){
+      json.khop.joints[b.from]=[];json.khop.joints[b.to]=[];
+    }
+  }
+  if(isBeast(project))json.khop.skeleton='quadruped';
   if(frames.some(f=>f.clip.ik)){
-    for(const side of sides)for(const key of ['hip','knee','toe'])json.khop.joints[key+side]=[];
+    for(const side of sides)for(const key of (isBeast(project)?['hip','knee','toe','shoulder','elbow','tip']:['hip','knee','toe']))json.khop.joints[key+side]=[];
   }
   for(const f of frames){
     const plan=renderPlan(project,f.clip,f.frame);
@@ -159,12 +166,17 @@ async function sheetExport(project,{frames,tags},columns,name,zip){
   return archive([[name+'.png',new Uint8Array(await png.arrayBuffer())],[name+'.json',utf(JSON.stringify(json,null,2))]]);
 }
 async function partsExport(project){
-  const list=[],manifest=[];
-  for(const p of project.parts){
-    if(!p.asset){manifest.push({...p});continue}
-    const name=p.id+'.png';const blob=await canvasBlob(ART.get(p.asset).canvas);
-    list.push([name,new Uint8Array(await blob.arrayBuffer())]);
-    manifest.push({...p,asset:name});
+  const list=[],manifest=structuredClone(project.parts),used=new Set();
+  const include=async(record,name)=>{
+    if(!record.asset)return;
+    checkOk(!used.has(name),'Hai ảnh có cùng tên khi đóng gói.');
+    used.add(name);const blob=await canvasBlob(ART.get(record.asset).canvas);
+    list.push([name,new Uint8Array(await blob.arrayBuffer())]);record.asset=name;
+  };
+  for(const p of manifest){
+    await include(p,p.id+'.png');
+    for(const [face,image] of Object.entries(p.views||{}))await include(image,p.id+'--'+face+'.png');
   }
-  list.push(['parts.json',utf(JSON.stringify(manifest,null,2))]);return archive(list);
+  const body=hasStudioData(project)?{format:'KhopParts',version:2,parts:manifest,rig:project.rig,springs:project.springs}:manifest;
+  list.push(['parts.json',utf(JSON.stringify(body,null,2))]);return archive(list);
 }

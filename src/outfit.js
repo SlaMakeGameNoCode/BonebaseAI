@@ -8,7 +8,7 @@ async function outfitFiles(file){
   while(end>=Math.max(0,raw.length-65557)&&dword(end)!==0x06054b50)end--;
   checkOk(end>=0&&dword(end)===0x06054b50&&end+22+word(end+20)===raw.length,error);
   const count=word(end+10),offset=dword(end+16),decoder=new TextDecoder();
-  checkOk(dword(end+4)===0&&word(end+8)===count&&count<=220&&offset+dword(end+12)===end,error);
+  checkOk(dword(end+4)===0&&word(end+8)===count&&count<=330&&offset+dword(end+12)===end,error);
   const entries=new Map();
   let pos=offset,total=0;
   for(let i=0;i<count;i++){
@@ -19,7 +19,7 @@ async function outfitFiles(file){
     checkOk(next<=end,error);
     const path=decoder.decode(raw.subarray(pos+46,pos+46+n)),name=path.split('/').pop();
     pos=next;
-    if(name!=='parts.json'&&!/^[a-zA-Z0-9_-]{1,110}\.png$/.test(name))continue;
+    if(name!=='parts.json'&&!/^[a-zA-Z0-9_-]{1,126}\.png$/.test(name))continue;
     checkOk(!entries.has(name)&&!(flags&1)&&(method===0||method===8),'Mỗi mảnh cần tên khác nhau. Dùng ZIP thông thường, không đặt mật khẩu.');
     checkOk(local+30<=offset&&dword(local)===0x04034b50&&word(local+8)===method,error);
     const start=local+30+word(local+26)+word(local+28);
@@ -60,28 +60,41 @@ async function outfitDialogFromFiles(files){
   }
   const manifest=await entries.get('parts.json')();
   checkOk(manifest.size<=1000000,'Tệp parts.json vượt 1 MB.');
-  const parts=JSON.parse(await manifest.text());
-  validateParts(parts,(name,p)=>name===p.id+'.png'&&entries.has(name));
+  const data=JSON.parse(await manifest.text()),legacy=Array.isArray(data);
+  checkOk(legacy||data?.format==='KhopParts'&&data.version===2,'Định dạng bộ ảnh không được hỗ trợ.');
+  const parts=legacy?data:data.parts;
+  const source=legacy?{}:{rig:data.rig,springs:data.springs};
+  validateRig(source.rig);validateSprings(source);
+  checkOk(isBeast(S)===isBeast(source),isBeast(S)?'Bộ ảnh này dùng khung người. Mở mẫu người trước khi gắn.':'Bộ ảnh này dùng khung bốn chân. Mở mẫu Cáo đồng trước khi gắn.');
+  validateParts(parts,(name,p,key)=>name===p.id+(key?'--'+key:'')+'.png'&&entries.has(name),source);
+  const candidate={...S,parts};
+  const extra=extensions(source).filter(b=>!extensions(S).some(t=>t.id===b.id));
+  if(extra.length){
+    candidate.rig={type:isBeast(S)?'fox':'human',bones:orderBones([...structuredClone(extensions(S)),...extra])};
+    validateRig(candidate.rig);
+  }
+  if(source.springs)candidate.springs={...source.springs,...S.springs};
+  validateSprings(candidate);
   const filled=parts.filter(p=>p.asset);
   checkOk(filled.length,'Bộ hình chưa có mảnh ảnh.');
   let pixels=0;
   const loaded=[];
   try{
-    for(const p of filled){
+    for(const p of filled.flatMap(imagesOf)){
       const file=await entries.get(p.asset)();
       const img=await decodeImage(file);
       loaded.push(img.id);pixels+=img.w*img.h;
       checkOk(pixels<=24000000,'Bộ hình vượt 24 triệu điểm ảnh.');
       p.asset=img.id;
     }
-    const candidate={...S,parts};
+    checkImageLimits(parts);
     candidate.camera=fitAll(candidate,candidate.clips);
     modal('Gắn bộ ảnh đã căn','<p>'+filled.length+' mảnh · Giữ các mốc nối, góc xoay, kích thước và thứ tự lớp.</p>'+
       '<canvas class="previewBox" id="outfitPreview" width="480" height="250"></canvas>'+
-      '<p class="message">Bộ ảnh này sẽ thay toàn bộ hình hiện tại. Giữ nguyên xương và '+S.clips.length+' động tác. Bạn có thể hoàn tác bằng Ctrl + Z.</p>',
+      '<p class="message">Bộ ảnh này thay toàn bộ hình hiện tại. '+(extra.length?'Thêm '+extra.length+' xương con. ':'')+'Giữ '+S.clips.length+' động tác. Bạn có thể hoàn tác bằng Ctrl + Z.</p>',
       'Gắn bộ ảnh',()=>{
         change(()=>{
-          S.parts=parts;S.camera=candidate.camera;S.theme='empty';
+          S.parts=parts;S.rig=candidate.rig;S.springs=candidate.springs;S.camera=candidate.camera;S.theme=isBeast(S)?'fox':'empty';
           V.selected=filled[0].id;V.tab='part';V.editPose=false;V.bones=false;$('partSearch').value='';
         });
         return 'Đã gắn '+filled.length+' mảnh vào '+S.clips.length+' động tác.';

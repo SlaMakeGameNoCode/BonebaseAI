@@ -105,13 +105,14 @@ function extras(p,t,kind){
   return p;
 }
 function poseAt(clip,frame,rig){
-  const p=basePoseAt(clip,frame,rig);
-  if(clip.ik)solveContacts(p,clip,frame,rig);
-  return p;
+  if(rig.rig||rig.springs||clip.ik)return extendedPose(clip,frame,rig);
+  return basePoseAt(clip,frame,rig);
 }
 function basePoseAt(clip,frame,rig){
-  const n=clip.frames, f=clip.kind==='import'&&!clip.cyclic?frame/Math.max(n-1,1):frame/n;
-  const t=mix(clip.start,clip.end,clip.reverse?1-f:f);
+  // Reverse the discrete frame sequence with the same index as keys and contacts.
+  // A looping clip omits the duplicate end pose, so 1 - t is one frame late.
+  const n=clip.frames,i=clip.reverse?n-1-frame:frame;
+  const t=mix(clip.start,clip.end,i/(clip.kind==='import'&&!clip.cyclic?Math.max(n-1,1):n));
   let p;
   if(clip.kind==='import'){
     const samples=clip.samples,x=clamp(t,0,1)*(samples.length-1),i=Math.floor(x),j=Math.min(i+1,samples.length-1),l=x-i;
@@ -136,6 +137,7 @@ function basePoseAt(clip,frame,rig){
     }
     extras(p,t,clip.kind);
   } else if(clip.kind==='pose')p={...clip.fixedPose};
+  else if(rig.rig?.type==='fox')return foxWithEdits(clip,t,frame,rig);
   else p=builtin(clip.kind,t);
   let cfg=rig.shape;
   if(cfg&&clip.kind==='pose'&&clip.fixedShape){
@@ -154,7 +156,7 @@ function basePoseAt(clip,frame,rig){
     for(const key of ['chest','neck','head','top','tail',...sides.flatMap(s=>['shoulder','elbow','hand','tip','blade'].map(k=>k+s))])
       p[key]=add(p[key],rise);
   }
-  if(clip.tracks)applyTracks(p,clip,frame);
+  if(clip.tracks)applyTracks(p,clip,frame,rig);
   if(clip.edits) {
     const mods=clip.edits[frame];
     if(mods)for(const [key,delta] of Object.entries(mods))if(p[key])p[key]=add(p[key],delta);
