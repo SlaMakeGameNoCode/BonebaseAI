@@ -1,0 +1,19 @@
+# Local records and personal projects
+/docs/trang/
+/docs/bonebase-evidence/
+/checks/
+/scratch/
+/personal/
+/build/
+*.khop
+*.khop.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.env*
+*.key
+*.pfx
+*.pem
