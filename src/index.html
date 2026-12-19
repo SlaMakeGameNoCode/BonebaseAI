@@ -31,7 +31,7 @@
    </button>
    <label class="search"><i data-i="search"></i><input id="partSearch" type="search" autocomplete="off" placeholder="Tìm bộ phận" aria-label="Tìm bộ phận"></label>
    <div id="parts" tabindex="0"></div>
-   <div class="dropSlot" id="dropMany"><button data-do="batch" data-i="imagePlus">Gắn ảnh 2D</button><small>Thả một hoặc nhiều ảnh PNG</small></div>
+   <div class="dropSlot" id="dropMany"><button data-do="batch" data-i="imagePlus">Gắn ảnh 2D</button><small>Thả ảnh PNG hoặc bộ .parts.zip</small></div>
  </aside>
  <div class="workspace">
   <section id="stage" class="panel">
@@ -85,9 +85,9 @@
    <div id="inspectorBody"></div>
  </aside>
 </main>
-<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.0</span></footer>
+<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.1</span></footer>
 <input type="file" id="imageInput" accept=".png,.webp,.jpg,.jpeg" hidden>
-<input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg" multiple hidden>
+<input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg,.zip,.json" multiple hidden>
 <input type="file" id="projectInput" accept=".khop,.json" hidden>
 <input type="file" id="motionInput" accept=".glb,.gltf,.bin,.bvh" multiple hidden>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>

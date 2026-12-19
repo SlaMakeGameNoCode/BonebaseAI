@@ -4,7 +4,7 @@ import {fileURLToPath} from 'node:url';
 import {Script} from 'node:vm';
 const root=fileURLToPath(new URL('..',import.meta.url));
 const get=name=>readFileSync(join(root,'src',name),'utf8').replace(/\r\n/g,'\n');
-const entries=['motion','art','render','import','retarget','formats','project','icons','editor','dialogs','paint','workflows','events'];
+const entries=['motion','art','render','import','retarget','formats','project','icons','editor','dialogs','outfit','paint','workflows','events'];
 const code=entries.map(n=>'// '+n+'\n'+get(n+'.js')).join('\n');
 new Script('(()=>{\n'+code+'\n})();');
 if(/<\/script/i.test(code))throw new Error('Unsafe closing tag');

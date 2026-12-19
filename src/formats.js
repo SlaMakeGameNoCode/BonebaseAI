@@ -158,7 +158,7 @@ async function sheetExport(project,{frames,tags},columns,name,zip){
 async function partsExport(project){
   const list=[],manifest=[];
   for(const p of project.parts){
-    if(!p.asset)continue;
+    if(!p.asset){manifest.push({...p});continue}
     const name=p.id+'.png';const blob=await canvasBlob(ART.get(p.asset).canvas);
     list.push([name,new Uint8Array(await blob.arrayBuffer())]);
     manifest.push({...p,asset:name});

@@ -62,25 +62,34 @@ function saveProject(){
   markDirty(false);toast('Đã tạo tệp dự án .khop gồm hình và chuyển động.');
 }
 function safeId(s){return typeof s==='string'&&/^[a-zA-Z0-9_-]{1,110}$/.test(s)}
+function checkValues(obj,props,min,max){
+  props.forEach(k=>checkOk(validNumber(obj[k],min,max),'Giá trị không hợp lệ trong dự án.'));
+}
+function validateParts(parts,validImage){
+  checkOk(Array.isArray(parts)&&parts.length&&parts.length<=100,'Mỗi bộ hình cần có 1 đến 100 vị trí gắn.');
+  const ids=new Set();
+  for(const p of parts){
+    checkOk(p&&safeId(p.id)&&!ids.has(p.id)&&Object.hasOwn(BONES,p.bone)&&['span','rigid','upright'].includes(p.mode),'Bộ phận hoặc khớp không hợp lệ.');
+    ids.add(p.id);
+    checkValues(p,['ax','ay','bx','by','dx','dy'],-10000,10000);
+    checkValues(p,['rotate'],-360,360);checkValues(p,['scale'],.025,10);checkValues(p,['z'],-250,250);checkValues(p,['opacity'],0,1);
+    checkOk(typeof p.hidden==='boolean'&&typeof p.mirror==='boolean');
+    checkOk(p.asset===null||typeof p.asset==='string'&&validImage(p.asset,p),'Thiếu ảnh hoặc tên ảnh không hợp lệ.');
+    p.name=plainLabel(p.name);
+  }
+}
 function validateProject(saved){
   checkOk(saved?.format==='Khop2D'&&saved?.version===1,'Tệp không đúng định dạng Khớp 2D phiên bản 1.');
   const pr=saved.project;
   checkOk(pr&&Number.isInteger(pr.size)&&pr.size>=16&&pr.size<=512);
   pr.name=plainLabel(pr.name,'Nhân vật');
-  const check=(obj,props,min,max)=>props.forEach(k=>checkOk(validNumber(obj[k],min,max),'Giá trị không hợp lệ trong dự án.'));
+  const check=checkValues;
   check(pr.camera,['yaw'],-180,180);check(pr.camera,['tilt'],-75,75);check(pr.camera,['scale'],.01,8);check(pr.camera,['x','y'],-100000,100000);
   check(pr.shape,Object.keys(DEFAULT_SHAPE),.2,3);
   checkOk(Object.hasOwn(OUTFITS,pr.theme));
-  checkOk(Array.isArray(pr.clips)&&pr.clips.length&&pr.clips.length<=70&&Array.isArray(pr.parts)&&pr.parts.length&&pr.parts.length<=100);
-  checkOk(new Set(pr.parts.map(p=>p.id)).size===pr.parts.length&&new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
-  for(const p of pr.parts){
-    checkOk(safeId(p.id)&&Object.hasOwn(BONES,p.bone)&&['span','rigid','upright'].includes(p.mode));
-    check(p,['ax','ay','bx','by','dx','dy'],-10000,10000);
-    check(p,['rotate'],-360,360);check(p,['scale'],.025,10);check(p,['z'],-250,250);check(p,['opacity'],0,1);
-    checkOk(p.asset===null||typeof p.asset==='string'&&((p.asset.startsWith('image-')&&safeId(p.asset)&&Object.hasOwn(saved.assets,p.asset))||
-      (!p.asset.startsWith('image-')&&ART.has(p.asset))));
-    p.name=plainLabel(p.name);
-  }
+  checkOk(Array.isArray(pr.clips)&&pr.clips.length&&pr.clips.length<=70);
+  checkOk(new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
+  validateParts(pr.parts,id=>id.startsWith('image-')?safeId(id)&&Object.hasOwn(saved.assets,id):ART.has(id));
   for(const c of pr.clips){
     checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import'].includes(c.kind));
     c.name=plainLabel(c.name);
@@ -144,7 +153,7 @@ function guessPart(file){
 async function replacePart(file,id){
   const p=S.parts.find(p=>p.id===id);if(!p)return;
   const image=await decodeImage(file);
-  change(()=>{Object.assign(p,refit(p,image.id)); V.selected=p.id;V.tab='part';V.editPose=false});
+  change(()=>{attachImage(p,image); V.selected=p.id;V.tab='part';V.editPose=false});
   toast('Đã thay '+p.name.toLowerCase()+' trên cả '+S.clips.length+' động tác.');
 }
 function setFrames(c,value){

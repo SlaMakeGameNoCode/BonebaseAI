@@ -116,7 +116,7 @@ function exportDialog(){
     try{
       const {meta,columns,cropped}=config(),count=frame?1:meta.frames.length;
       const cols=Math.min(columns,count),n=S.size*(type==='gif'?+$('gifZoom').value:1);
-      const info=parts?'Tải từng mảnh gốc và hai mốc gắn trong parts.json.':count+' khung · '+(sheet?cols*n+' × '+Math.ceil(count/cols)*n:n+' × '+n)+' px · Nền trong suốt';
+      const info=parts?'Tải ảnh gốc và vị trí gắn từng mảnh. Thả lại bộ .parts.zip vào cửa sổ để dùng trên xương khác.':count+' khung · '+(sheet?cols*n+' × '+Math.ceil(count/cols)*n:n+' × '+n)+' px · Nền trong suốt';
       badge('exportInfo',info+(cropped?($('autofit').checked?' · Bản xuất sẽ được thu vừa.':' · Có phần vượt khung!'):''));
       $('autofit').parentElement.hidden=!cropped;
       badge('exportLimit',({ase:'Mỗi mảnh là một lớp có thể sửa trong Aseprite. Mỗi động tác có một nhãn riêng.',pack:'Tệp ZIP chứa ảnh PNG và danh sách khung, thời lượng, vị trí hai tay, chân và đầu theo từng khung.',sheet:'Đọc lần lượt từ trái qua phải, từ trên xuống dưới.',gif:'GIF có tối đa 255 màu và 1 mức trong suốt. Với ảnh nhiều màu, ưu tiên PNG.',frame:'Xuất đúng tư thế đang xem. Lưới và xương không nằm trong ảnh.',parts:'Giữ tên ảnh khi vẽ lại để ghép tự động theo tên ở lần sau.'})[type]);
@@ -132,6 +132,7 @@ function helpDialog(){
     '<ol><li><b>Chọn bộ hình.</b> Bấm vào tên nhân vật bên trái để đổi mẫu hoặc chọn Xương trống. Nút Xương bật các khớp.</li>'+
     '<li><b>Gắn mảnh ảnh.</b> Kéo ảnh PNG vào bộ phận, hoặc chọn Gắn ảnh 2D để ghép nhiều tệp theo tên. Có thể dùng các tên head, chest, upperR, lowerR, thighL, legL, footL, weaponR. Nút Vẽ cho phép sửa ngay trên từng mảnh.</li>'+
     '<li><b>Căn cho đúng.</b> Trong ô ảnh bên phải, kéo A đến điểm gắn và B theo hướng xương. Ví dụ, A ở cán kiếm, B ở mũi kiếm. Chọn Giữ độ dài cho kiếm và Co theo xương cho tay chân.</li>'+
+    '<li><b>Dùng lại bộ đã căn.</b> Bấm Xuất ảnh → Bộ ảnh gốc. Thả tệp .parts.zip vào dự án khác để gắn bộ hình và giữ chuyển động. Sau khi vẽ lại, có thể chọn parts.json cùng các PNG đã sửa và các PNG còn lại.</li>'+
     '<li><b>Thử động tác.</b> Chọn Chạy, Chém hoặc Nhập động tác từ GLB, glTF kèm BIN hay BVH của người hai chân. Trong Bộ xương, có thể chỉnh tỷ lệ hoặc kéo khớp một khung.</li>'+
     '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
     '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+

@@ -243,6 +243,7 @@ async function dropFiles(e){
   e.preventDefault();const files=[...e.dataTransfer.files],slot=dragTarget(e);clearDrop();
   if(!files.length||$('modal').open)return;
   if(files.some(f=>/\.(glb|gltf|bvh|fbx)$/i.test(f.name)))return importDialog(files);
+  if(files.some(f=>/\.zip$/i.test(f.name)||f.name==='parts.json'))return importOutfit(files);
   if(files.length===1&&/\.(khop|json)$/i.test(files[0].name))return loadProject(files[0]);
   const images=files.filter(f=>/\.(png|webp|jpe?g)$/i.test(f.name));
   checkOk(images.length,'Chọn ảnh PNG, WebP, tệp .khop hoặc động tác GLB, glTF, BVH.');
@@ -300,7 +301,7 @@ function mountEvents(){
     if(el.type==='file'){
       const files=[...el.files];el.value='';if(!files.length)return;
       if(el.id==='imageInput')return replacePart(files[0],el.dataset.target);
-      if(el.id==='batchInput')return batchDialog(files);
+      if(el.id==='batchInput')return importOutfit(files);
       if(el.id==='motionInput')return importDialog(files);
       if(el.id==='projectInput')return loadProject(files[0]);
     }

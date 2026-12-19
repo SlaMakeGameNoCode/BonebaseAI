@@ -256,7 +256,7 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
    </button>
    <label class="search"><i data-i="search"></i><input id="partSearch" type="search" autocomplete="off" placeholder="Tìm bộ phận" aria-label="Tìm bộ phận"></label>
    <div id="parts" tabindex="0"></div>
-   <div class="dropSlot" id="dropMany"><button data-do="batch" data-i="imagePlus">Gắn ảnh 2D</button><small>Thả một hoặc nhiều ảnh PNG</small></div>
+   <div class="dropSlot" id="dropMany"><button data-do="batch" data-i="imagePlus">Gắn ảnh 2D</button><small>Thả ảnh PNG hoặc bộ .parts.zip</small></div>
  </aside>
  <div class="workspace">
   <section id="stage" class="panel">
@@ -310,9 +310,9 @@ kbd{font:12px Consolas,monospace;padding:2px 6px;border-radius:4px;color:var(--f
    <div id="inspectorBody"></div>
  </aside>
 </main>
-<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.0</span></footer>
+<footer><i data-i="mouse"></i><span id="status">Thả ảnh lên bộ phận cần thay. Kéo trên nhân vật để căn lại.</span><span class="flex"></span><span class="offline"><b></b>Ngoại tuyến</span><span class="version">v1.1</span></footer>
 <input type="file" id="imageInput" accept=".png,.webp,.jpg,.jpeg" hidden>
-<input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg" multiple hidden>
+<input type="file" id="batchInput" accept=".png,.webp,.jpg,.jpeg,.zip,.json" multiple hidden>
 <input type="file" id="projectInput" accept=".khop,.json" hidden>
 <input type="file" id="motionInput" accept=".glb,.gltf,.bin,.bvh" multiple hidden>
 <dialog id="modal" aria-labelledby="modalTitle"></dialog>
@@ -804,6 +804,26 @@ function refit(part,asset){
   else pins=w>h*1.25?[x+w*.12,cy,r-w*.12,cy]:[cx,y+h*.13,cx,b-h*.13];
   const [ax,ay,bx,by]=pins;
   return {...part,asset,ax,ay,bx,by,scale:1,rotate:0,dx:0,dy:0,mirror:false,hidden:false,opacity:1};
+}
+// A slot without artwork still has a known bind pose. Prefer the user's pins
+// when repainting a part, then look for an exact template of the same size.
+function attachImage(part,image,keepPins=true){
+  const matches=art=>art&&art.w===image.w&&art.h===image.h;
+  if(keepPins){
+    if(matches(ART.get(part.asset))){
+      Object.assign(part,{asset:image.id,hidden:false});
+      return;
+    }
+    for(const theme of ['ember','tide']){
+      const template=kit(theme).find(candidate=>candidate.bone===part.bone);
+      if(template&&matches(ART.get(template.asset))){
+        const {ax,ay,bx,by}=template;
+        Object.assign(part,{asset:image.id,ax,ay,bx,by,hidden:false});
+        return;
+      }
+    }
+  }
+  Object.assign(part,refit(part,image.id));
 }
 
 // render
@@ -1450,7 +1470,7 @@ async function sheetExport(project,{frames,tags},columns,name,zip){
 async function partsExport(project){
   const list=[],manifest=[];
   for(const p of project.parts){
-    if(!p.asset)continue;
+    if(!p.asset){manifest.push({...p});continue}
     const name=p.id+'.png';const blob=await canvasBlob(ART.get(p.asset).canvas);
     list.push([name,new Uint8Array(await blob.arrayBuffer())]);
     manifest.push({...p,asset:name});
@@ -1523,25 +1543,34 @@ function saveProject(){
   markDirty(false);toast('Đã tạo tệp dự án .khop gồm hình và chuyển động.');
 }
 function safeId(s){return typeof s==='string'&&/^[a-zA-Z0-9_-]{1,110}$/.test(s)}
+function checkValues(obj,props,min,max){
+  props.forEach(k=>checkOk(validNumber(obj[k],min,max),'Giá trị không hợp lệ trong dự án.'));
+}
+function validateParts(parts,validImage){
+  checkOk(Array.isArray(parts)&&parts.length&&parts.length<=100,'Mỗi bộ hình cần có 1 đến 100 vị trí gắn.');
+  const ids=new Set();
+  for(const p of parts){
+    checkOk(p&&safeId(p.id)&&!ids.has(p.id)&&Object.hasOwn(BONES,p.bone)&&['span','rigid','upright'].includes(p.mode),'Bộ phận hoặc khớp không hợp lệ.');
+    ids.add(p.id);
+    checkValues(p,['ax','ay','bx','by','dx','dy'],-10000,10000);
+    checkValues(p,['rotate'],-360,360);checkValues(p,['scale'],.025,10);checkValues(p,['z'],-250,250);checkValues(p,['opacity'],0,1);
+    checkOk(typeof p.hidden==='boolean'&&typeof p.mirror==='boolean');
+    checkOk(p.asset===null||typeof p.asset==='string'&&validImage(p.asset,p),'Thiếu ảnh hoặc tên ảnh không hợp lệ.');
+    p.name=plainLabel(p.name);
+  }
+}
 function validateProject(saved){
   checkOk(saved?.format==='Khop2D'&&saved?.version===1,'Tệp không đúng định dạng Khớp 2D phiên bản 1.');
   const pr=saved.project;
   checkOk(pr&&Number.isInteger(pr.size)&&pr.size>=16&&pr.size<=512);
   pr.name=plainLabel(pr.name,'Nhân vật');
-  const check=(obj,props,min,max)=>props.forEach(k=>checkOk(validNumber(obj[k],min,max),'Giá trị không hợp lệ trong dự án.'));
+  const check=checkValues;
   check(pr.camera,['yaw'],-180,180);check(pr.camera,['tilt'],-75,75);check(pr.camera,['scale'],.01,8);check(pr.camera,['x','y'],-100000,100000);
   check(pr.shape,Object.keys(DEFAULT_SHAPE),.2,3);
   checkOk(Object.hasOwn(OUTFITS,pr.theme));
-  checkOk(Array.isArray(pr.clips)&&pr.clips.length&&pr.clips.length<=70&&Array.isArray(pr.parts)&&pr.parts.length&&pr.parts.length<=100);
-  checkOk(new Set(pr.parts.map(p=>p.id)).size===pr.parts.length&&new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
-  for(const p of pr.parts){
-    checkOk(safeId(p.id)&&Object.hasOwn(BONES,p.bone)&&['span','rigid','upright'].includes(p.mode));
-    check(p,['ax','ay','bx','by','dx','dy'],-10000,10000);
-    check(p,['rotate'],-360,360);check(p,['scale'],.025,10);check(p,['z'],-250,250);check(p,['opacity'],0,1);
-    checkOk(p.asset===null||typeof p.asset==='string'&&((p.asset.startsWith('image-')&&safeId(p.asset)&&Object.hasOwn(saved.assets,p.asset))||
-      (!p.asset.startsWith('image-')&&ART.has(p.asset))));
-    p.name=plainLabel(p.name);
-  }
+  checkOk(Array.isArray(pr.clips)&&pr.clips.length&&pr.clips.length<=70);
+  checkOk(new Set(pr.clips.map(p=>p.id)).size===pr.clips.length);
+  validateParts(pr.parts,id=>id.startsWith('image-')?safeId(id)&&Object.hasOwn(saved.assets,id):ART.has(id));
   for(const c of pr.clips){
     checkOk(safeId(c.id)&&['walk','run','idle','jump','slash','import'].includes(c.kind));
     c.name=plainLabel(c.name);
@@ -1605,7 +1634,7 @@ function guessPart(file){
 async function replacePart(file,id){
   const p=S.parts.find(p=>p.id===id);if(!p)return;
   const image=await decodeImage(file);
-  change(()=>{Object.assign(p,refit(p,image.id)); V.selected=p.id;V.tab='part';V.editPose=false});
+  change(()=>{attachImage(p,image); V.selected=p.id;V.tab='part';V.editPose=false});
   toast('Đã thay '+p.name.toLowerCase()+' trên cả '+S.clips.length+' động tác.');
 }
 function setFrames(c,value){
@@ -2075,7 +2104,7 @@ async function batchDialog(files){
   if(images.length===1&&!images[0].slot)images[0].slot=selected().id;
   modal('Ghép ảnh theo bộ phận','<p>'+prefix+'</p><div id="mappings">'+images.map(({name,slot},i)=>
     '<div class="mapping"><canvas width="42" height="42"></canvas><span>'+escapeHTML(name)+'</span><select aria-label="Ghép '+escapeHTML(name)+'" data-index="'+i+'">'+options(choices,slot)+'</select></div>').join('')+
-    '</div><div class="message" id="mapSummary"></div>'+checkField('keepPins','Giữ mốc A và B nếu ảnh mới cùng cỡ ảnh cũ',true)+
+    '</div><div class="message" id="mapSummary"></div>'+checkField('keepPins','Dùng mốc A và B của ảnh cũ hoặc ảnh mẫu cùng cỡ',true)+
     checkField('clearRest','Gỡ hình ở những vị trí không được ghép',false),'Gắn vào mọi động tác',()=>{
       const list=$$('#mappings select').filter(s=>s.value);
       checkOk(list.length,'Hãy chọn ít nhất một bộ phận trong danh sách.');
@@ -2084,9 +2113,8 @@ async function batchDialog(files){
       change(()=>{
         if($('clearRest').checked)for(const part of S.parts)if(!attached.has(part.id))part.asset=null;
         for(const sel of list){
-          const p=S.parts.find(p=>p.id===sel.value),img=images[sel.dataset.index].image,old=ART.get(p.asset);
-          if($('keepPins').checked&&old&&img.w===old.w&&img.h===old.h)Object.assign(p,{asset:img.id,hidden:false});
-          else Object.assign(p,refit(p,img.id));
+          const p=S.parts.find(p=>p.id===sel.value),img=images[sel.dataset.index].image;
+          attachImage(p,img,$('keepPins').checked);
         }
         V.selected=list[0].value;V.tab='part';V.editPose=false;V.bones=false;S.camera=fitAll(S,S.clips);$('partSearch').value='';
       });
@@ -2115,6 +2143,115 @@ function clipDialog(){
         setFrames(c,frames);
       });
     });
+}
+
+// outfit
+// Read only the selected part images in memory. No entry is written to disk.
+async function outfitFiles(file){
+  const error='Chọn tệp .parts.zip đã tạo bằng Xuất ảnh → Bộ ảnh gốc.';
+  checkOk(file.size>=22&&file.size<=100000000,'Tệp ZIP cần nhỏ hơn 100 MB và có parts.json.');
+  const raw=new Uint8Array(await file.arrayBuffer()),view=new DataView(raw.buffer);
+  const word=at=>view.getUint16(at,true),dword=at=>view.getUint32(at,true);
+  let end=raw.length-22;
+  while(end>=Math.max(0,raw.length-65557)&&dword(end)!==0x06054b50)end--;
+  checkOk(end>=0&&dword(end)===0x06054b50&&end+22+word(end+20)===raw.length,error);
+  const count=word(end+10),offset=dword(end+16),decoder=new TextDecoder();
+  checkOk(dword(end+4)===0&&word(end+8)===count&&count<=220&&offset+dword(end+12)===end,error);
+  const entries=new Map();
+  let pos=offset,total=0;
+  for(let i=0;i<count;i++){
+    checkOk(pos+46<=end&&dword(pos)===0x02014b50,error);
+    const flags=word(pos+8),method=word(pos+10),checksum=dword(pos+16);
+    const compressed=dword(pos+20),length=dword(pos+24),n=word(pos+28),local=dword(pos+42);
+    const next=pos+46+n+word(pos+30)+word(pos+32);
+    checkOk(next<=end,error);
+    const path=decoder.decode(raw.subarray(pos+46,pos+46+n)),name=path.split('/').pop();
+    pos=next;
+    if(name!=='parts.json'&&!/^[a-zA-Z0-9_-]{1,110}\.png$/.test(name))continue;
+    checkOk(!entries.has(name)&&!(flags&1)&&(method===0||method===8),'Mỗi mảnh cần tên khác nhau. Dùng ZIP thông thường, không đặt mật khẩu.');
+    checkOk(local+30<=offset&&dword(local)===0x04034b50&&word(local+8)===method,error);
+    const start=local+30+word(local+26)+word(local+28);
+    total+=length;
+    checkOk(start+compressed<=offset&&length<=(name==='parts.json'?1000000:16000000)&&total<=100000000,'Bộ hình quá lớn hoặc ZIP không đầy đủ.');
+    entries.set(name,async()=>{
+      const bytes=raw.subarray(start,start+compressed);
+      let result=bytes;
+      if(method===8){
+        checkOk(typeof DecompressionStream!=='undefined','Hãy giải nén rồi chọn các tệp PNG và parts.json.');
+        const reader=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+        result=new Uint8Array(length);
+        let at=0;
+        try{
+          while(true){
+            const chunk=await reader.read();if(chunk.done)break;
+            checkOk(at+chunk.value.length<=length,error);
+            result.set(chunk.value,at);at+=chunk.value.length;
+          }
+          checkOk(at===length,error);
+        }finally{await reader.cancel().catch(()=>{})}
+      }
+      checkOk(result.length===length&&crc(result)===checksum,'Tệp '+name+' trong bộ hình bị hỏng.');
+      return new Blob([result],{type:name==='parts.json'?'application/json':'image/png'});
+    });
+  }
+  checkOk(entries.has('parts.json'),error);
+  return entries;
+}
+async function outfitDialogFromFiles(files){
+  let entries;
+  if(files.some(f=>/\.zip$/i.test(f.name))){
+    checkOk(files.length===1,'Mỗi lần hãy chọn một bộ .parts.zip.');
+    entries=await outfitFiles(files[0]);
+  }else{
+    entries=new Map(files.map(file=>[file.name,async()=>file]));
+    checkOk(entries.size===files.length&&entries.get('parts.json'),'Hãy chọn parts.json cùng các mảnh PNG của bộ hình.');
+  }
+  const manifest=await entries.get('parts.json')();
+  checkOk(manifest.size<=1000000,'Tệp parts.json vượt 1 MB.');
+  const parts=JSON.parse(await manifest.text());
+  validateParts(parts,(name,p)=>name===p.id+'.png'&&entries.has(name));
+  const filled=parts.filter(p=>p.asset);
+  checkOk(filled.length,'Bộ hình chưa có mảnh ảnh.');
+  let pixels=0;
+  const loaded=[];
+  try{
+    for(const p of filled){
+      const file=await entries.get(p.asset)();
+      const img=await decodeImage(file);
+      loaded.push(img.id);pixels+=img.w*img.h;
+      checkOk(pixels<=24000000,'Bộ hình vượt 24 triệu điểm ảnh.');
+      p.asset=img.id;
+    }
+    const candidate={...S,parts};
+    candidate.camera=fitAll(candidate,candidate.clips);
+    modal('Gắn bộ ảnh đã căn','<p>'+filled.length+' mảnh · Giữ các mốc nối, góc xoay, kích thước và thứ tự lớp.</p>'+
+      '<canvas class="previewBox" id="outfitPreview" width="480" height="250"></canvas>'+
+      '<p class="message">Bộ ảnh này sẽ thay toàn bộ hình hiện tại. Giữ nguyên xương và '+S.clips.length+' động tác. Bạn có thể hoàn tác bằng Ctrl + Z.</p>',
+      'Gắn bộ ảnh',()=>{
+        change(()=>{
+          S.parts=parts;S.camera=candidate.camera;S.theme='empty';
+          V.selected=filled[0].id;V.tab='part';V.editPose=false;V.bones=false;$('partSearch').value='';
+        });
+        return 'Đã gắn '+filled.length+' mảnh vào '+S.clips.length+' động tác.';
+      },505);
+    modalClean=collectImages;
+    const ctx=$('outfitPreview').getContext('2d');ctx.imageSmoothingEnabled=false;
+    let last=-1;
+    activeModalTick=time=>{
+      const c=current(),frame=Math.floor(time*c.fps/1000)%c.frames;
+      if(frame===last)return;
+      last=frame;ctx.clearRect(0,0,480,250);
+      ctx.drawImage(frameCanvas(candidate,c,frame),115,0,250,250);
+    };
+    activeModalTick(0);
+  }catch(err){
+    for(const id of loaded)ART.delete(id);
+    throw err;
+  }
+}
+function importOutfit(files){
+  if(files.some(f=>/\.zip$/i.test(f.name)||f.name==='parts.json'))return outfitDialogFromFiles(files);
+  return batchDialog(files);
 }
 
 // paint
@@ -2368,7 +2505,7 @@ function exportDialog(){
     try{
       const {meta,columns,cropped}=config(),count=frame?1:meta.frames.length;
       const cols=Math.min(columns,count),n=S.size*(type==='gif'?+$('gifZoom').value:1);
-      const info=parts?'Tải từng mảnh gốc và hai mốc gắn trong parts.json.':count+' khung · '+(sheet?cols*n+' × '+Math.ceil(count/cols)*n:n+' × '+n)+' px · Nền trong suốt';
+      const info=parts?'Tải ảnh gốc và vị trí gắn từng mảnh. Thả lại bộ .parts.zip vào cửa sổ để dùng trên xương khác.':count+' khung · '+(sheet?cols*n+' × '+Math.ceil(count/cols)*n:n+' × '+n)+' px · Nền trong suốt';
       badge('exportInfo',info+(cropped?($('autofit').checked?' · Bản xuất sẽ được thu vừa.':' · Có phần vượt khung!'):''));
       $('autofit').parentElement.hidden=!cropped;
       badge('exportLimit',({ase:'Mỗi mảnh là một lớp có thể sửa trong Aseprite. Mỗi động tác có một nhãn riêng.',pack:'Tệp ZIP chứa ảnh PNG và danh sách khung, thời lượng, vị trí hai tay, chân và đầu theo từng khung.',sheet:'Đọc lần lượt từ trái qua phải, từ trên xuống dưới.',gif:'GIF có tối đa 255 màu và 1 mức trong suốt. Với ảnh nhiều màu, ưu tiên PNG.',frame:'Xuất đúng tư thế đang xem. Lưới và xương không nằm trong ảnh.',parts:'Giữ tên ảnh khi vẽ lại để ghép tự động theo tên ở lần sau.'})[type]);
@@ -2384,6 +2521,7 @@ function helpDialog(){
     '<ol><li><b>Chọn bộ hình.</b> Bấm vào tên nhân vật bên trái để đổi mẫu hoặc chọn Xương trống. Nút Xương bật các khớp.</li>'+
     '<li><b>Gắn mảnh ảnh.</b> Kéo ảnh PNG vào bộ phận, hoặc chọn Gắn ảnh 2D để ghép nhiều tệp theo tên. Có thể dùng các tên head, chest, upperR, lowerR, thighL, legL, footL, weaponR. Nút Vẽ cho phép sửa ngay trên từng mảnh.</li>'+
     '<li><b>Căn cho đúng.</b> Trong ô ảnh bên phải, kéo A đến điểm gắn và B theo hướng xương. Ví dụ, A ở cán kiếm, B ở mũi kiếm. Chọn Giữ độ dài cho kiếm và Co theo xương cho tay chân.</li>'+
+    '<li><b>Dùng lại bộ đã căn.</b> Bấm Xuất ảnh → Bộ ảnh gốc. Thả tệp .parts.zip vào dự án khác để gắn bộ hình và giữ chuyển động. Sau khi vẽ lại, có thể chọn parts.json cùng các PNG đã sửa và các PNG còn lại.</li>'+
     '<li><b>Thử động tác.</b> Chọn Chạy, Chém hoặc Nhập động tác từ GLB, glTF kèm BIN hay BVH của người hai chân. Trong Bộ xương, có thể chỉnh tỷ lệ hoặc kéo khớp một khung.</li>'+
     '<li><b>Lưu và xuất.</b> Lưu tạo tệp .khop gồm ảnh và động tác. Xuất ảnh tạo tệp cho game hoặc để vẽ tiếp trong Aseprite.</li></ol>'+
     '<p class="message">Hình 2D phẳng dùng chung ở mọi góc. Khi cần mặt sau khác mặt trước, hãy đổi mảnh và lưu thành một dự án riêng. Dữ liệu chỉ xử lý trên máy.</p>'+
@@ -2640,6 +2778,7 @@ async function dropFiles(e){
   e.preventDefault();const files=[...e.dataTransfer.files],slot=dragTarget(e);clearDrop();
   if(!files.length||$('modal').open)return;
   if(files.some(f=>/\.(glb|gltf|bvh|fbx)$/i.test(f.name)))return importDialog(files);
+  if(files.some(f=>/\.zip$/i.test(f.name)||f.name==='parts.json'))return importOutfit(files);
   if(files.length===1&&/\.(khop|json)$/i.test(files[0].name))return loadProject(files[0]);
   const images=files.filter(f=>/\.(png|webp|jpe?g)$/i.test(f.name));
   checkOk(images.length,'Chọn ảnh PNG, WebP, tệp .khop hoặc động tác GLB, glTF, BVH.');
@@ -2697,7 +2836,7 @@ function mountEvents(){
     if(el.type==='file'){
       const files=[...el.files];el.value='';if(!files.length)return;
       if(el.id==='imageInput')return replacePart(files[0],el.dataset.target);
-      if(el.id==='batchInput')return batchDialog(files);
+      if(el.id==='batchInput')return importOutfit(files);
       if(el.id==='motionInput')return importDialog(files);
       if(el.id==='projectInput')return loadProject(files[0]);
     }

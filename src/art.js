@@ -319,3 +319,23 @@ function refit(part,asset){
   const [ax,ay,bx,by]=pins;
   return {...part,asset,ax,ay,bx,by,scale:1,rotate:0,dx:0,dy:0,mirror:false,hidden:false,opacity:1};
 }
+// A slot without artwork still has a known bind pose. Prefer the user's pins
+// when repainting a part, then look for an exact template of the same size.
+function attachImage(part,image,keepPins=true){
+  const matches=art=>art&&art.w===image.w&&art.h===image.h;
+  if(keepPins){
+    if(matches(ART.get(part.asset))){
+      Object.assign(part,{asset:image.id,hidden:false});
+      return;
+    }
+    for(const theme of ['ember','tide']){
+      const template=kit(theme).find(candidate=>candidate.bone===part.bone);
+      if(template&&matches(ART.get(template.asset))){
+        const {ax,ay,bx,by}=template;
+        Object.assign(part,{asset:image.id,ax,ay,bx,by,hidden:false});
+        return;
+      }
+    }
+  }
+  Object.assign(part,refit(part,image.id));
+}

@@ -97,7 +97,7 @@ async function batchDialog(files){
   if(images.length===1&&!images[0].slot)images[0].slot=selected().id;
   modal('Ghép ảnh theo bộ phận','<p>'+prefix+'</p><div id="mappings">'+images.map(({name,slot},i)=>
     '<div class="mapping"><canvas width="42" height="42"></canvas><span>'+escapeHTML(name)+'</span><select aria-label="Ghép '+escapeHTML(name)+'" data-index="'+i+'">'+options(choices,slot)+'</select></div>').join('')+
-    '</div><div class="message" id="mapSummary"></div>'+checkField('keepPins','Giữ mốc A và B nếu ảnh mới cùng cỡ ảnh cũ',true)+
+    '</div><div class="message" id="mapSummary"></div>'+checkField('keepPins','Dùng mốc A và B của ảnh cũ hoặc ảnh mẫu cùng cỡ',true)+
     checkField('clearRest','Gỡ hình ở những vị trí không được ghép',false),'Gắn vào mọi động tác',()=>{
       const list=$$('#mappings select').filter(s=>s.value);
       checkOk(list.length,'Hãy chọn ít nhất một bộ phận trong danh sách.');
@@ -106,9 +106,8 @@ async function batchDialog(files){
       change(()=>{
         if($('clearRest').checked)for(const part of S.parts)if(!attached.has(part.id))part.asset=null;
         for(const sel of list){
-          const p=S.parts.find(p=>p.id===sel.value),img=images[sel.dataset.index].image,old=ART.get(p.asset);
-          if($('keepPins').checked&&old&&img.w===old.w&&img.h===old.h)Object.assign(p,{asset:img.id,hidden:false});
-          else Object.assign(p,refit(p,img.id));
+          const p=S.parts.find(p=>p.id===sel.value),img=images[sel.dataset.index].image;
+          attachImage(p,img,$('keepPins').checked);
         }
         V.selected=list[0].value;V.tab='part';V.editPose=false;V.bones=false;S.camera=fitAll(S,S.clips);$('partSearch').value='';
       });
